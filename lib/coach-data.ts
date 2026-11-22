@@ -1,4 +1,5 @@
 import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import { withoutGolfDistance } from "@/lib/golf-distance.ts";
 
 // ---------- Types ----------
 
@@ -203,7 +204,7 @@ export async function getRecentActivitySessions(
     .limit(limit)
     .get();
 
-  return snapshot.docs.map((doc) => doc.data() as ActivitySessionDoc);
+  return snapshot.docs.map((doc) => withoutGolfDistance(doc.data() as ActivitySessionDoc));
 }
 
 // ---------- Per-client aggregation for cards ----------

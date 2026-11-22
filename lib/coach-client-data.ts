@@ -4,6 +4,7 @@ import { dayFromStored, dayKey, timeZoneCandidates, type DayNum } from "@/lib/tr
 import type { ProgramDoc } from "@/lib/coach-programs.ts";
 import type { SessionDoc } from "@/lib/coach-insights.ts";
 import type { BodyFatEntry, GoalDoc } from "@/lib/coach-goals.ts";
+import { withoutGolfDistance } from "@/lib/golf-distance.ts";
 
 /**
  * Field-limited reads for the coach portal. Every query names its fields
@@ -54,7 +55,7 @@ export async function getSessions(
     .limit(limit)
     .select(...(detail === "full" ? SESSION_DETAIL : SESSION_LIGHT))
     .get();
-  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as SessionDoc) }));
+  return snap.docs.map((d) => withoutGolfDistance({ id: d.id, ...(d.data() as SessionDoc) }));
 }
 
 /** Newest first. */
