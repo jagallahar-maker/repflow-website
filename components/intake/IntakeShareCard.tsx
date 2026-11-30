@@ -9,7 +9,7 @@ import { setIntakeEnabled } from "@/lib/coach-leads-client";
 import { INTAKE_COACH_TERMS } from "@/lib/intake-format";
 
 /** Always the live site, so a printed QR code works from anywhere. */
-const SITE = "https://repflowcoach.com";
+const SITE = "https://www.repflow.fitness";
 
 /**
  * "Your intake form" (New clients): the on / off switch

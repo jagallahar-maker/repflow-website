@@ -199,7 +199,7 @@ export default function PrivacyPage() {
 
           <SubHeading>Coach intake forms</SubHeading>
           <p>
-            If you fill in a coach&apos;s intake form on repflowcoach.com
+            If you fill in a coach&apos;s intake form on www.repflow.fitness
             (you don&apos;t need a Repflow account for it), section 6
             explains what it collects, who sees it, and how long it&apos;s
             kept.
@@ -360,7 +360,7 @@ export default function PrivacyPage() {
         <Section id="intake" title="6. Coach intake forms">
           <p>
             A coach on Repflow can share an intake form (a link or QR code
-            to a page on repflowcoach.com) with people who want to train
+            to a page on www.repflow.fitness) with people who want to train
             with them. You don&apos;t need a Repflow account to fill one in,
             and it&apos;s for adults 18 and over. This section covers those
             forms.

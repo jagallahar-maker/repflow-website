@@ -68,7 +68,7 @@ export const DEFAULT_BILLING_CONFIG: BillingConfig = {
   trialDays: 30,
   overLimitGraceDays: 14,
   automaticTax: false,
-  siteUrl: "https://repflowcoach.com",
+  siteUrl: "https://www.repflow.fitness",
   tiers: DEFAULT_TIERS,
 };
 

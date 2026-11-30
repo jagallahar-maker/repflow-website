@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 // (180); app/manifest.ts; link previews: app/opengraph-image.tsx and
 // twitter-image.tsx. All from the app's lime R on black.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://repflowcoach.com"),
+  metadataBase: new URL("https://www.repflow.fitness"),
   title: "Repflow",
   // The search and link-preview text; the tagline matches the home page
   // and the preview image.
