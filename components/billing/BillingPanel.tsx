@@ -9,6 +9,7 @@ import {
   type PlanTier,
 } from "@/lib/coach-plan";
 import type { BillingView } from "@/lib/coach-billing-data";
+import PlanLimitBanner from "@/components/billing/PlanLimitBanner";
 import {
   changeCoachPlan,
   getCoachBillingSetup,
@@ -215,6 +216,7 @@ export default function BillingPanel({
           Checkout cancelled. Nothing was charged.
         </div>
       )}
+      <PlanLimitBanner limit={view.limit} planName={plan.name} showLink={false} />
 
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">

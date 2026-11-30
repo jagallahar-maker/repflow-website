@@ -4,8 +4,10 @@ import {
   effectivePlan,
   mergeBillingConfig,
   OPEN_STATUSES,
+  overLimitState,
   type BillingConfig,
   type EffectivePlan,
+  type OverLimitState,
 } from "@/lib/coach-plan";
 
 /**
@@ -50,6 +52,8 @@ export type BillingView = {
   /** There is (or was) a Stripe subscription to manage or change. */
   hasOpenStripePlan: boolean;
   hasCustomer: boolean;
+  /** Full / over the limit / paused (client limits, step 2). */
+  limit: OverLimitState;
   now: number;
 };
 
@@ -64,13 +68,15 @@ export async function getBillingView(coachId: string): Promise<BillingView> {
   const data = snap.data() ?? {};
   const now = Date.now();
   const plan = effectivePlan(data, config, now);
+  const activeClients = active.data().count;
   return {
     config,
     plan,
-    activeClients: active.data().count,
+    activeClients,
     trialAvailable: data.trialUsedAt == null && config.trialDays > 0,
     hasOpenStripePlan: plan.stripe != null && OPEN_STATUSES.includes(plan.stripe.status),
     hasCustomer: typeof data.stripeCustomerId === "string",
+    limit: overLimitState(coachId, data, activeClients, config, now),
     now,
   };
 }

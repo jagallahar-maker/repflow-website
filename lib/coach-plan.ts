@@ -53,6 +53,8 @@ export type BillingConfig = {
   previewCoachIds: string[];
   /** Free trial on a coach's first paid plan; 0 = no trial. */
   trialDays: number;
+  /** Days over the client limit before coaching tools pause. */
+  overLimitGraceDays: number;
   /** Stripe Tax on coach plans (off until an accountant says). */
   automaticTax: boolean;
   /** Where Stripe sends coaches back to. */
@@ -64,6 +66,7 @@ export const DEFAULT_BILLING_CONFIG: BillingConfig = {
   openToAllCoaches: false,
   previewCoachIds: ["justin"],
   trialDays: 30,
+  overLimitGraceDays: 14,
   automaticTax: false,
   siteUrl: "https://repflowcoach.com",
   tiers: DEFAULT_TIERS,
@@ -104,6 +107,8 @@ export function mergeBillingConfig(raw: unknown): BillingConfig {
     openToAllCoaches: r.openToAllCoaches === true,
     previewCoachIds: ids,
     trialDays: Math.floor(num(r.trialDays, d.trialDays, 0, 90)),
+    overLimitGraceDays: Math.floor(num(r.overLimitGraceDays,
+      d.overLimitGraceDays, 0, 90)),
     automaticTax: r.automaticTax === true,
     siteUrl: site,
     tiers,
@@ -412,4 +417,135 @@ export function decideChange(input: {
   }
   return {ok: true, same, tier: t, interval: i,
     lookupKey: lookupKeyFor(t, i)};
+}
+
+// --- Client limits (step 2) --------------------------------------------------
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Whether client limits are enforced for this coach: only where Billing
+ * is open, so a coach who hits a limit can always upgrade. The one switch
+ * (openToAllCoaches) turns on the tab and the limits together.
+ * @param {string} coachId Coach id (handle).
+ * @param {BillingConfig} config Config.
+ * @return {boolean} Limits apply.
+ */
+export function limitsApply(coachId: string, config: BillingConfig):
+  boolean {
+  return billingOpenFor(coachId, config);
+}
+
+/**
+ * Whether one more client may join (linkCoachByInviteCode, in the same
+ * transaction that adds them). The refusal is shown as-is by every app
+ * build (CoachService.linkErrorMessage passes failed-precondition
+ * messages through unless they say "expired", "usage limit", "no longer
+ * active" or "already linked", so it never does).
+ * @param {object} input Coach, its active clients now, config, now.
+ * @return {object} ok, or the message for the person joining.
+ */
+export function joinDecision(input: {
+  coachId: string;
+  coachName: string;
+  coach: CoachPlanFields;
+  activeClients: number;
+  config: BillingConfig;
+  nowMs: number;
+}): {ok: true} | {ok: false; clientLimit: number; message: string} {
+  const {coachId, coachName, coach, activeClients, config, nowMs} = input;
+  if (!limitsApply(coachId, config)) return {ok: true};
+  const plan = effectivePlan(coach, config, nowMs);
+  if (activeClients < plan.clientLimit) return {ok: true};
+  return {
+    ok: false,
+    clientLimit: plan.clientLimit,
+    message: `${coachName.trim() || "This coach"} isn't taking new ` +
+      "clients right now. Let them know you tried.",
+  };
+}
+
+/** Where a coach stands against their plan's client limit. */
+export type OverLimitState = {
+  clientLimit: number;
+  activeClients: number;
+  /** activeClients >= clientLimit: nobody new can join. */
+  full: boolean;
+  over: boolean;
+  overBy: number;
+  /** When they went over (coaches/{c}.overLimitSince, else now). */
+  since: number | null;
+  graceEndsAt: number | null;
+  /** Past the grace: coaching tools pause for the newest overBy clients. */
+  paused: boolean;
+};
+
+/**
+ * The coach's limit state (nothing applies where limits don't).
+ * @param {string} coachId Coach id.
+ * @param {object} coach coaches/{c} data (plan, planComp, overLimitSince).
+ * @param {number} activeClients Active clients now.
+ * @param {BillingConfig} config Config.
+ * @param {number} nowMs Now.
+ * @return {OverLimitState} State.
+ */
+export function overLimitState(coachId: string,
+  coach: CoachPlanFields & {overLimitSince?: unknown},
+  activeClients: number, config: BillingConfig, nowMs: number):
+  OverLimitState {
+  const limit = effectivePlan(coach, config, nowMs).clientLimit;
+  if (!limitsApply(coachId, config)) {
+    return {clientLimit: limit, activeClients, full: false, over: false,
+      overBy: 0, since: null, graceEndsAt: null, paused: false};
+  }
+  const over = activeClients > limit;
+  const since = over ? millisOf(coach.overLimitSince) ?? nowMs : null;
+  const graceEndsAt = since == null ? null :
+    since + config.overLimitGraceDays * DAY_MS;
+  return {
+    clientLimit: limit,
+    activeClients,
+    full: activeClients >= limit,
+    over,
+    overBy: over ? activeClients - limit : 0,
+    since,
+    graceEndsAt,
+    paused: graceEndsAt != null && nowMs >= graceEndsAt,
+  };
+}
+
+/**
+ * The active clients who keep full coaching: everyone, unless the coach
+ * is past the grace, then the clientLimit who joined first (linkedAt;
+ * unknown dates last, then by id so the choice never flips).
+ * @param {Array<object>} roster Active clients ({id, linkedAt}).
+ * @param {OverLimitState} state Limit state.
+ * @return {Set<string>} Covered client ids.
+ */
+export function coveredClientIds(
+  roster: Array<{id: string; linkedAt: number | null}>,
+  state: OverLimitState): Set<string> {
+  if (!state.paused) return new Set(roster.map((r) => r.id));
+  const sorted = [...roster].sort((a, b) =>
+    (a.linkedAt ?? Infinity) - (b.linkedAt ?? Infinity) ||
+    (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return new Set(sorted.slice(0, state.clientLimit).map((r) => r.id));
+}
+
+/**
+ * The over-limit email due now: day 0, 7 or 13 of the grace (only the
+ * latest one reached; earlier ones missed aren't sent late), or null.
+ * @param {number} sinceMs When they went over.
+ * @param {number} nowMs Now.
+ * @param {unknown} sent coaches/{c}.overLimitNotices ({d0, d7, d13}).
+ * @return {string | null} "d0", "d7", "d13" or null.
+ */
+export function overLimitNoticeDue(sinceMs: number, nowMs: number,
+  sent: unknown): "d0" | "d7" | "d13" | null {
+  const s = (sent ?? {}) as Record<string, unknown>;
+  const days = Math.floor((nowMs - sinceMs) / DAY_MS);
+  for (const [key, day] of [["d13", 13], ["d7", 7], ["d0", 0]] as const) {
+    if (days >= day) return s[key] != null ? null : key;
+  }
+  return null;
 }

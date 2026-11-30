@@ -1,6 +1,8 @@
 import CoachHeader from "@/components/CoachHeader";
 import InviteCodeCard from "@/components/InviteCodeCard";
 import AllowReconnectButton from "@/components/AllowReconnectButton";
+import PlanLimitBanner from "@/components/billing/PlanLimitBanner";
+import { getBillingView } from "@/lib/coach-billing-data";
 import { countNewLeads } from "@/lib/coach-leads-data";
 import { formatShortDate, getAuthEmails, getCoachClients } from "@/lib/coach-data";
 import { formatDay } from "@/lib/trend.ts";
@@ -70,9 +72,11 @@ export default async function ClientsPage({
   const { filter: rawFilter } = await searchParams;
   const filter: Filter =
     rawFilter === "attention" || rawFilter === "ontrack" ? rawFilter : "all";
-  const [{ rows, past }, newLeads] = await Promise.all([
+  const [{ rows, past }, newLeads, billing] = await Promise.all([
     getRoster(session.coachId),
     countNewLeads(session.coachId),
+    // Client limits apply only where Billing is open.
+    session.billingOpen ? getBillingView(session.coachId) : Promise.resolve(null),
   ]);
 
   const attentionCount = rows.filter((r) => r.needsAttention).length;
@@ -103,6 +107,12 @@ export default async function ClientsPage({
             </>
           )}
         </p>
+
+        {billing && (
+          <div className="mb-6">
+            <PlanLimitBanner limit={billing.limit} planName={billing.plan.name} />
+          </div>
+        )}
 
         <div className="grid gap-3 grid-cols-2 lg:grid-cols-4 mb-6">
           <Stat label="Active clients" value={String(rows.length)} />
