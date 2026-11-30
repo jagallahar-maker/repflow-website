@@ -88,6 +88,7 @@ export default async function ClientsPage({
         <CoachHeader
           coachId={session.coachId}
           coachDisplayName={session.coachDisplayName}
+          showBilling={session.billingOpen}
         />
 
         <h1 className="text-2xl sm:text-3xl font-bold">Clients</h1>

@@ -9,11 +9,14 @@ import RepflowLogo from "@/components/brand/RepflowLogo";
 type CoachHeaderProps = {
   coachId: string;
   coachDisplayName: string;
+  /** session.billingOpen: the Billing tab (config/billing gate). */
+  showBilling?: boolean;
 };
 
 export default function CoachHeader({
   coachId,
   coachDisplayName,
+  showBilling = false,
 }: CoachHeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -49,6 +52,7 @@ export default function CoachHeader({
             ["/clients", "Clients"],
             ["/leads", "New clients"],
             ["/library", "Library"],
+            ...(showBilling ? [["/billing", "Billing"]] : []),
           ].map(([href, label]) => (
             <Link
               key={href}

@@ -1,4 +1,5 @@
 import { adminDb } from "@/lib/firebase-admin";
+import { isBillingOpen } from "@/lib/coach-billing-data";
 import { getSessionUser, requireSessionUser, type SessionUser } from "@/lib/session";
 import { redirect } from "next/navigation";
 
@@ -7,6 +8,11 @@ export type CoachSession = {
   coachId: string;
   coachDisplayName: string;
   inviteCode: string | null;
+  /**
+   * The Billing tab shows (lib/coach-billing-data.ts isBillingOpen:
+   * config/billing previewCoachIds until openToAllCoaches).
+   */
+  billingOpen: boolean;
 };
 
 /**
@@ -62,6 +68,7 @@ export async function requireCoach(): Promise<CoachSession> {
     coachId: coach.coachId,
     coachDisplayName: coach.displayName,
     inviteCode: coach.inviteCode,
+    billingOpen: await isBillingOpen(coach.coachId),
   };
 }
 
@@ -112,5 +119,6 @@ export async function getCoachSessionOrNull(): Promise<CoachSession | null> {
     coachId: coach.coachId,
     coachDisplayName: coach.displayName,
     inviteCode: coach.inviteCode,
+    billingOpen: await isBillingOpen(coach.coachId),
   };
 }

@@ -30,7 +30,7 @@ export default async function LibraryPage() {
   return (
     <main className="min-h-screen bg-black text-white px-4 py-6 sm:p-6">
       <div className="max-w-6xl mx-auto">
-        <CoachHeader coachId={session.coachId} coachDisplayName={session.coachDisplayName} />
+        <CoachHeader coachId={session.coachId} coachDisplayName={session.coachDisplayName} showBilling={session.billingOpen} />
 
         <h1 className="text-2xl sm:text-3xl font-bold">Library</h1>
         <p className="text-zinc-400 mt-1 mb-8">

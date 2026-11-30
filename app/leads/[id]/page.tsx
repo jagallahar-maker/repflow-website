@@ -25,7 +25,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   return (
     <main className="min-h-screen bg-black text-white px-4 py-6 sm:p-6">
       <div className="max-w-4xl mx-auto">
-        <CoachHeader coachId={session.coachId} coachDisplayName={session.coachDisplayName} />
+        <CoachHeader coachId={session.coachId} coachDisplayName={session.coachDisplayName} showBilling={session.billingOpen} />
         <Link href="/leads" className="text-sm text-zinc-400 hover:text-white">
           ← New clients
         </Link>
