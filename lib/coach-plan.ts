@@ -549,3 +549,205 @@ export function overLimitNoticeDue(sinceMs: number, nowMs: number,
   }
   return null;
 }
+
+// --- Client payments (steps 3 and 4) -----------------------------------------
+
+/**
+ * The payments agreement a coach accepts before setting up client
+ * payments (Billing → Get paid by clients). Saved on coaches/{c}.connect
+ * as termsVersion + termsAcceptedAt; bump the version to ask again.
+ */
+export const PAYMENTS_TERMS_VERSION = 1;
+
+/** Stripe's agreement for connected accounts (linked from the terms). */
+export const STRIPE_CONNECTED_ACCOUNT_AGREEMENT_URL =
+  "https://stripe.com/legal/connect-account";
+
+/**
+ * Repflow's fee in words, from the plan table (never typed twice):
+ * "3% on a paid Repflow plan, 8% on Free".
+ * @param {BillingConfig} config Config.
+ * @return {string} Text.
+ */
+export function feeText(config: BillingConfig): string {
+  const paid = PAID_TIERS.map((t) => config.tiers[t].feePercent);
+  const free = `${config.tiers.free.feePercent}% on Free`;
+  if (paid.every((p) => p === paid[0])) {
+    return `${paid[0]}% on a paid Repflow plan, ${free}`;
+  }
+  return PAID_TIERS.map((t) => `${config.tiers[t].feePercent}% on ` +
+    config.tiers[t].name).join(", ") + `, ${free}`;
+}
+
+/**
+ * The points the coach agrees to (shown as written; the fee comes from
+ * the plan table).
+ * @param {BillingConfig} config Config.
+ * @return {string[]} Points.
+ */
+export function paymentsTerms(config: BillingConfig): string[] {
+  return [
+    "You're the seller. Clients pay you directly, through your own " +
+      "Stripe account and under your business name.",
+    "Refunds, disputes and chargebacks are yours to handle, in your " +
+      "Stripe Dashboard. Sales tax on your coaching is yours too.",
+    "Repflow's fee comes out of each successful client payment, on top of " +
+      `Stripe's own fees: ${feeText(config)}. There's no fee on a failed ` +
+      "payment.",
+    "Payment links and prices go to clients by email only, never in the " +
+      "Repflow app.",
+    "Your Stripe account is covered by Stripe's Connected Account " +
+      "Agreement.",
+  ];
+}
+
+export type ConnectStatus = "not_started" | "pending" | "ready" | "needs_info";
+
+/**
+ * The coach's Stripe account status for the Billing tab, from
+ * coaches/{c}.connect (saved by the functions from Stripe):
+ *   not_started: no account yet (or Stripe disconnected it);
+ *   needs_info: Stripe needs something from the coach;
+ *   pending: Stripe is reviewing;
+ *   ready: clients can pay.
+ * @param {unknown} connect coaches/{c}.connect.
+ * @return {object} Status, whether the terms are agreed, and a message.
+ */
+export function connectStatusOf(connect: unknown): {
+  status: ConnectStatus; termsAccepted: boolean; payoutsReady: boolean;
+  message: string;
+} {
+  const c = (connect ?? {}) as Record<string, unknown>;
+  const termsAccepted = typeof c.termsVersion === "number" &&
+    c.termsVersion >= PAYMENTS_TERMS_VERSION;
+  const payoutsReady = c.payouts === "active";
+  if (typeof c.accountId !== "string" || !c.accountId) {
+    return {status: "not_started", termsAccepted, payoutsReady,
+      message: "Set up payments to get paid by clients."};
+  }
+  if (c.disconnectedAt != null) {
+    return {status: "not_started", termsAccepted, payoutsReady,
+      message: "Your Stripe account was disconnected from Repflow. Set up " +
+        "payments again to get paid by clients."};
+  }
+  const due = Array.isArray(c.requirementsDue) ? c.requirementsDue : [];
+  if (c.cardPayments === "rejected") {
+    return {status: "needs_info", termsAccepted, payoutsReady,
+      message: "Stripe couldn't approve this account. Check your Stripe " +
+        "Dashboard."};
+  }
+  if (due.length > 0 || c.cardPayments === "restricted") {
+    return {status: "needs_info", termsAccepted, payoutsReady,
+      message: "Stripe needs more information before clients can pay you."};
+  }
+  if (c.cardPayments === "active") {
+    return {status: "ready", termsAccepted, payoutsReady,
+      message: payoutsReady ? "Clients can pay you." :
+        "Clients can pay you. Payouts to your bank are still being set up."};
+  }
+  return {status: "pending", termsAccepted, payoutsReady,
+    message: "Stripe is reviewing your details. This usually takes a few " +
+      "minutes."};
+}
+
+export type ClientPlanInterval = "month" | "once";
+
+/** Limits on client plans (USD only). */
+export const CLIENT_PLAN_LIMITS = {
+  nameMax: 60,
+  minCents: 100,
+  maxCents: 1_000_000,
+  maxActive: 20,
+};
+
+/**
+ * A client plan from the Billing tab form: a name, a whole number of
+ * cents (USD), monthly or one-time.
+ * @param {unknown} raw {name, amountCents, interval}.
+ * @return {object} The plan, or a coach-facing message.
+ */
+export function parseClientPlan(raw: unknown):
+  {ok: true; plan: {name: string; amountCents: number;
+    interval: ClientPlanInterval}} | {ok: false; message: string} {
+  const r = (raw ?? {}) as Record<string, unknown>;
+  const name = typeof r.name === "string" ?
+    r.name.replace(/\s+/g, " ").trim() : "";
+  const L = CLIENT_PLAN_LIMITS;
+  if (!name) return {ok: false, message: "Give the plan a name."};
+  if (name.length > L.nameMax) {
+    return {ok: false, message: `Plan names can be up to ${L.nameMax} ` +
+      "characters."};
+  }
+  if (name.split("").some((ch) => ch.charCodeAt(0) < 32)) {
+    return {ok: false, message: "Give the plan a name."};
+  }
+  const cents = r.amountCents;
+  if (typeof cents !== "number" || !Number.isInteger(cents) ||
+    cents < L.minCents || cents > L.maxCents) {
+    return {ok: false, message: `Prices go from ${usdText(L.minCents)} to ` +
+      `${usdText(L.maxCents)}.`};
+  }
+  if (r.interval !== "month" && r.interval !== "once") {
+    return {ok: false, message: "Pick monthly or one-time."};
+  }
+  return {ok: true, plan: {name, amountCents: cents,
+    interval: r.interval}};
+}
+
+/**
+ * "$150" or "$12.50".
+ * @param {number} cents Amount in cents.
+ * @return {string} Text.
+ */
+export function usdText(cents: number): string {
+  const d = cents / 100;
+  return "$" + (Number.isInteger(d) ?
+    d.toLocaleString("en-US") :
+    d.toLocaleString("en-US", {minimumFractionDigits: 2,
+      maximumFractionDigits: 2}));
+}
+
+/**
+ * "$150/month" or "$399 one-time".
+ * @param {number} amountCents Price.
+ * @param {ClientPlanInterval} interval Monthly or one-time.
+ * @return {string} Text.
+ */
+export function clientPlanPrice(amountCents: number,
+  interval: ClientPlanInterval): string {
+  return usdText(amountCents) + (interval === "month" ? "/month" :
+    " one-time");
+}
+
+/**
+ * Repflow's fee on one payment (cents, rounded to the nearest cent).
+ * @param {number} amountCents Payment.
+ * @param {number} feePercent effectivePlan(...).feePercent.
+ * @return {number} Fee in cents.
+ */
+export function applicationFeeCents(amountCents: number,
+  feePercent: number): number {
+  return Math.round(amountCents * feePercent / 100);
+}
+
+/** A client's payment status (roster billingStatus). */
+export type ClientBillingStatus = "none" | "link_sent" | "active" |
+  "canceling" | "past_due" | "canceled" | "paid";
+
+/**
+ * What the portal shows for a client's billing status.
+ * @param {unknown} status coaches/{c}/clients/{uid}.billingStatus.
+ * @return {object} Label and tone.
+ */
+export function billingStatusLabel(status: unknown):
+  {label: string; tone: "good" | "warn" | "bad" | "plain"} | null {
+  switch (status) {
+  case "link_sent": return {label: "Link sent", tone: "plain"};
+  case "active": return {label: "Paying", tone: "good"};
+  case "canceling": return {label: "Ends after this period", tone: "warn"};
+  case "past_due": return {label: "Payment failed", tone: "bad"};
+  case "canceled": return {label: "Payments stopped", tone: "plain"};
+  case "paid": return {label: "Paid", tone: "good"};
+  default: return null;
+  }
+}

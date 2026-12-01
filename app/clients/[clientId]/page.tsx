@@ -101,6 +101,8 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LeadAnswers from "@/components/intake/LeadAnswers";
+import ClientBillingPanel from "@/components/billing/ClientBillingPanel";
+import { getClientBillingView } from "@/lib/coach-billing-data";
 import { getClientIntake } from "@/lib/coach-leads-data";
 
 type ClientPageProps = {
@@ -169,6 +171,8 @@ export default async function ClientDetailPage({ params, searchParams }: ClientP
   await markCoachViewed(session.coachId, clientId, profile?.timeZone);
 
   const displayName = getBestDisplayName(summary, profile);
+  // Client payments only where Billing is open (same gate as the tab).
+  const clientBilling = session.billingOpen ? await getClientBillingView(session.coachId, clientId) : null;
   const email = getBestEmail(summary, authEmails.get(clientId));
 
   // ── Weight ──────────────────────────────────────────────────────────
@@ -472,6 +476,20 @@ export default async function ClientDetailPage({ params, searchParams }: ClientP
               <LeadAnswers answers={intakeForm.answers} clearanceRecommended={intakeForm.clearanceRecommended} showContact={false} />
             </div>
           </details>
+        )}
+
+        {/* ── Payments: client plans by email link (coach payments step 4) ── */}
+        {clientBilling && (
+          <section className={`mt-6 ${CARD}`}>
+            <SectionTitle title="Payments" note="By email link, never in the app" />
+            <ClientBillingPanel
+              clientId={clientId}
+              clientName={displayName}
+              billing={clientBilling.billing}
+              plans={clientBilling.plans}
+              ready={clientBilling.ready}
+            />
+          </section>
         )}
 
         {/* ── Programming: assign from the library (Phase 5b) ─────────── */}

@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import CoachHeader from "@/components/CoachHeader";
 import BillingPanel from "@/components/billing/BillingPanel";
-import { getBillingView } from "@/lib/coach-billing-data";
+import ClientPaymentsPanel from "@/components/billing/ClientPaymentsPanel";
+import { getBillingView, getPaymentsView } from "@/lib/coach-billing-data";
 import { requireCoach } from "@/lib/coach-session";
 
 /**
@@ -18,8 +19,11 @@ export default async function BillingPage({
 }) {
   const session = await requireCoach();
   if (!session.billingOpen) notFound();
-  const checkout = (await searchParams).checkout;
-  const view = await getBillingView(session.coachId);
+  const { checkout, connect } = await searchParams;
+  const [view, payments] = await Promise.all([
+    getBillingView(session.coachId),
+    getPaymentsView(session.coachId),
+  ]);
 
   return (
     <main className="min-h-screen bg-black text-white px-4 py-6 sm:p-6">
@@ -35,6 +39,12 @@ export default async function BillingPage({
           view={view}
           checkout={checkout === "success" || checkout === "canceled" ? checkout : null}
         />
+        <div className="mt-6">
+          <ClientPaymentsPanel
+            view={payments}
+            connectParam={connect === "return" || connect === "refresh" ? connect : null}
+          />
+        </div>
       </div>
     </main>
   );

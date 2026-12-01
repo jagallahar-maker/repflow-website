@@ -6,11 +6,11 @@ import { useAuth } from "@/lib/auth-context";
 import RepflowLogo from "@/components/brand/RepflowLogo";
 
 /** Pages with their own top: the coach portal (CoachHeader) and sign-in. */
-const OWN_HEADER = ["/sign-in", "/clients", "/leads", "/library"];
+const OWN_HEADER = ["/sign-in", "/clients", "/leads", "/library", "/billing"];
 
 /** Pages a coach's client opens (the intake form, its delete link from
  *  the email): the logo only, no sign-in link. */
-const CLIENT_FACING = ["/c/", "/intake/"];
+const CLIENT_FACING = ["/c/", "/intake/", "/pay/"];
 
 function under(pathname: string, prefixes: string[]) {
   return prefixes.some(
