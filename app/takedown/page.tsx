@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import TakedownForm from "./takedown-form";
 
 export const metadata: Metadata = {
-  title: "Request removal — Repflow",
+  title: "Request removal",
   description:
     "Ask Repflow to remove an intimate image shared without consent, or send a copyright notice.",
+  alternates: { canonical: "/takedown" },
 };
 
 export default function TakedownPage() {

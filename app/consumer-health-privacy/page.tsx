@@ -10,9 +10,10 @@ import type { Metadata } from "next";
  */
 
 export const metadata: Metadata = {
-  title: "Consumer Health Data Privacy Policy — Repflow",
+  title: "Consumer Health Data Privacy Policy",
   description:
     "What health data Repflow collects, why, who it's shared with, and how to use your rights over it.",
+  alternates: { canonical: "/consumer-health-privacy" },
 };
 
 const LINK = "text-lime-400 hover:text-lime-300 underline underline-offset-2";

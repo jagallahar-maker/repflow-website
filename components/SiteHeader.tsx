@@ -17,10 +17,11 @@ const CLIENT_FACING = ["/c/", "/intake/", "/pay/"];
 /**
  * The public nav. Add a route here when its page exists — a link to a page
  * that isn't built yet is a 404 in the top bar of every page on the site.
- * Planned, not yet built: /app, /exercises, /programs, /about, /team,
+ * Planned, not yet built: /exercises, /programs, /about, /team,
  * /journal, and the shop (an outside link to shop.repflow.fitness).
  */
 const NAV: { href: string; label: string }[] = [
+  { href: "/features", label: "Features" },
   { href: "/coaches", label: "Coaches" },
   { href: "/support", label: "Support" },
 ];

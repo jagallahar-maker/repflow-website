@@ -3,8 +3,9 @@ import LegalDocPage from "../components/LegalDocPage";
 import { termsOfService } from "../legal-content";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Repflow",
+  title: "Terms of Service",
   description: "The terms for using Repflow.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

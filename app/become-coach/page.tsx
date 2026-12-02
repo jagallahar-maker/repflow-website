@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { adminDb } from "@/lib/firebase-admin";
 import { requireSessionUser } from "@/lib/session";
 import BecomeCoachClient from "./become-coach-client";
 import Link from "next/link";
 import InviteCodeCard from "@/components/InviteCodeCard";
+
+export const metadata: Metadata = {
+  title: "Become a coach",
+  alternates: { canonical: "/become-coach" },
+};
 
 async function getExistingCoachForUser(uid: string) {
   const snap = await adminDb

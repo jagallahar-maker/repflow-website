@@ -39,7 +39,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const coach = await coachFor((await params).handle);
   return {
-    title: coach ? `Train with ${coach.name} · Repflow` : "Repflow",
+    // The root layout's template adds " | Repflow"; no coach (the page
+    // 404s) keeps the plain "Repflow" it always had.
+    title: coach ? `Train with ${coach.name}` : { absolute: "Repflow" },
     description: coach ? `Answer a few questions before your first session with ${coach.name}.` : undefined,
     robots: { index: false, follow: false },
   };

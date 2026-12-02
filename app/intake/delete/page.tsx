@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import DeleteIntake from "@/components/intake/DeleteIntake";
 
 export const metadata: Metadata = {
-  title: "Delete your intake answers · Repflow",
+  title: "Delete your intake answers",
   robots: { index: false, follow: false },
 };
 

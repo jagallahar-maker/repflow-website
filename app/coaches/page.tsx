@@ -6,12 +6,6 @@ export const metadata: Metadata = {
   description:
     "Coach on Repflow: a client roster, your own program and routine library, a client intake form with a shareable link and QR code, weekly check-ins, in-app messaging and AI-drafted summaries you review before sending.",
   alternates: { canonical: "/coaches" },
-  openGraph: {
-    title: "Coach on Repflow",
-    description:
-      "A roster, a program library, intake forms, check-ins and messaging — with your clients training in the app.",
-    url: "/coaches",
-  },
 };
 
 const FEATURES: { title: string; body: string }[] = [
@@ -37,8 +31,31 @@ const FEATURES: { title: string; body: string }[] = [
   },
   {
     title: "Consent you don't have to manage",
-    body: "Clients control what you see, category by category, in their own settings. Every time you open a client page or a photo it is written to a log they can read.",
+    body: "Clients control what you see, category by category, in their own settings. Every time you open a client page or a photo, it's written to a log they can read.",
   },
+];
+
+const STEPS: [string, string][] = [
+  [
+    "Make an account on this site",
+    "Continue with Google, or create one with an email and password — on the sign-in screen, tap \"Create one\". You don't need the iPhone app to set any of this up.",
+  ],
+  [
+    "Pick your handle",
+    "A handle and a display name, and that's the whole form. Your handle becomes your intake form link, so pick the one you'd put on a flyer.",
+  ],
+  [
+    "I approve it by hand",
+    "I check every coach account myself. Until I do, you'll see Pending approval — no dashboard, and your code won't connect anyone. You get an email when it's done.",
+  ],
+  [
+    "Get your code and your link",
+    "Once you're approved: an invite code you can set yourself, and your intake form link with a QR code you can print.",
+  ],
+  [
+    "Program from the portal",
+    "Build routines and programs once, assign them, set check-in days, and keep the conversation in one thread.",
+  ],
 ];
 
 export default function CoachesPage() {
@@ -63,7 +80,7 @@ export default function CoachesPage() {
               href="/become-coach"
               className="inline-flex items-center justify-center rounded-full bg-brand px-8 py-4 font-bold text-black transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
-              Apply to coach on Repflow
+              Request coach access
             </Link>
             <Link
               href="/sign-in"
@@ -72,6 +89,10 @@ export default function CoachesPage() {
               Coach sign in
             </Link>
           </div>
+          <p className="mt-5 text-sm text-zinc-500">
+            New here? Requesting access starts by making an account — the sign-in
+            screen has a &ldquo;Create one&rdquo; link under it.
+          </p>
         </div>
       </section>
 
@@ -94,24 +115,7 @@ export default function CoachesPage() {
             How it starts
           </h2>
           <ol className="mt-10 space-y-8">
-            {[
-              [
-                "Apply",
-                "Tell me who you are and who you train. Coach accounts are approved by hand, one at a time.",
-              ],
-              [
-                "Get your code and your link",
-                "You get an invite code you can set yourself, and your own intake form link with a QR code for flyers and gym walls.",
-              ],
-              [
-                "Bring your clients across",
-                "They download Repflow, enter your code, and pick what they share. Their history comes with them from the day they start logging.",
-              ],
-              [
-                "Program from the portal",
-                "Build routines and programs once, assign them, set check-in days, and keep the conversation in one thread.",
-              ],
-            ].map(([title, body], i) => (
+            {STEPS.map(([title, body], i) => (
               <li key={title} className="flex gap-5">
                 <span className="shrink-0 text-2xl font-black text-zinc-700">
                   {i + 1}
@@ -129,18 +133,19 @@ export default function CoachesPage() {
       <section className="border-t border-zinc-900 px-6 py-24">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Coaching on Repflow is invite-only for now
+            Every coach account is approved by hand
           </h2>
           <p className="mt-4 text-zinc-400">
-            I am adding coaches a few at a time so I can help each one get set
-            up properly.
+            Not a waiting list — just me reading each one. Your clients&apos;
+            training and health data ends up on the other side of these
+            accounts, so I&apos;d rather be slow about it.
           </p>
           <div className="mt-10">
             <Link
               href="/become-coach"
               className="inline-flex items-center justify-center rounded-full bg-brand px-8 py-4 font-bold text-black transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
-              Apply to coach on Repflow
+              Request coach access
             </Link>
           </div>
         </div>

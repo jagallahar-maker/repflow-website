@@ -4,7 +4,7 @@ import AppStoreButton from "@/components/AppStoreButton";
 import RepflowMark from "@/components/brand/RepflowMark";
 
 export const metadata: Metadata = {
-  title: "Repflow — the training app for everybody",
+  title: { absolute: "Repflow — the training app for everybody" },
   description:
     "Lifts, cardio, food and bodyweight in one app. Repflow suggests your next working weight, maps your outdoor runs, adapts your calories to the scale, and keeps every number in one place. On iPhone.",
   alternates: { canonical: "/" },

@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 // twitter-image.tsx. All from the app's lime R on black.
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.repflow.fitness"),
-  title: "Repflow",
+  title: { default: "Repflow", template: "%s | Repflow" },
   // The search and link-preview text; the tagline matches the home page
   // and the preview image.
   description: "Repflow: the training app for everybody.",

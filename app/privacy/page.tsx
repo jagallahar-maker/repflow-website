@@ -2,9 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Repflow",
+  title: "Privacy Policy",
   description:
     "How Repflow collects, uses, and protects your data. We don't sell your data, don't run ads, and don't use third-party tracking.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
