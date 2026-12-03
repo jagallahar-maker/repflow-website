@@ -38,7 +38,7 @@ const FEATURES: { title: string; body: string }[] = [
 const STEPS: [string, string][] = [
   [
     "Make an account on this site",
-    "Continue with Google, or create one with an email and password — on the sign-in screen, tap \"Create one\". You don't need the iPhone app to set any of this up.",
+    "Continue with Google, or create one with an email and password. On the sign-in screen, tap \"Create one\". You don't need the iPhone app to set any of this up.",
   ],
   [
     "Pick your handle",
@@ -46,7 +46,7 @@ const STEPS: [string, string][] = [
   ],
   [
     "I approve it by hand",
-    "I check every coach account myself. Until I do, you'll see Pending approval — no dashboard, and your code won't connect anyone. You get an email when it's done.",
+    "I check every coach account myself. Until I do, you'll see Pending approval: no dashboard, and your code won't connect anyone. You get an email when it's done.",
   ],
   [
     "Get your code and your link",
@@ -90,7 +90,7 @@ export default function CoachesPage() {
             </Link>
           </div>
           <p className="mt-5 text-sm text-zinc-500">
-            New here? Requesting access starts by making an account — the sign-in
+            New here? Requesting access starts by making an account. The sign-in
             screen has a &ldquo;Create one&rdquo; link under it.
           </p>
         </div>
@@ -136,7 +136,7 @@ export default function CoachesPage() {
             Every coach account is approved by hand
           </h2>
           <p className="mt-4 text-zinc-400">
-            Not a waiting list — just me reading each one. Your clients&apos;
+            Not a waiting list, just me reading each one. Your clients&apos;
             training and health data ends up on the other side of these
             accounts, so I&apos;d rather be slow about it.
           </p>

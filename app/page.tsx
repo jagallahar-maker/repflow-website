@@ -4,12 +4,12 @@ import AppStoreButton from "@/components/AppStoreButton";
 import RepflowMark from "@/components/brand/RepflowMark";
 
 export const metadata: Metadata = {
-  title: { absolute: "Repflow — the training app for everybody" },
+  title: { absolute: "Repflow: the training app for everybody" },
   description:
     "Lifts, cardio, food and bodyweight in one app. Repflow suggests your next working weight, maps your outdoor runs, adapts your calories to the scale, and keeps every number in one place. On iPhone.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Repflow — the training app for everybody",
+    title: "Repflow: the training app for everybody",
     description:
       "Lifts, cardio, food and bodyweight in one app. On iPhone.",
     url: "/",
@@ -54,7 +54,7 @@ export default function HomePage() {
             The training app for everybody.
           </h1>
           <p className="mt-6 text-lg text-zinc-400 sm:text-xl">
-            Lifts, cardio, food and bodyweight in one place — and an app that
+            Lifts, cardio, food and bodyweight in one place, with an app that
             actually does something with the numbers you put in.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -104,7 +104,7 @@ export default function HomePage() {
               weight off instead of asking you to grind. Come back after five
               weeks away and it tells you to repeat, not to pick up where you
               left off. Hit the top of your range with reps in the tank and it
-              moves you up by one step — the real step, on the weights your gym
+              moves you up by one step. The real step, on the weights your gym
               has, not a number that rounds to a plate you cannot find.
             </p>
             <p>
@@ -127,8 +127,8 @@ export default function HomePage() {
             <p className="mt-4 text-zinc-400">
               Enter your coach&apos;s code and they can send you programs and
               routines, set your check-in day, and message you in the app. You
-              decide what they see — workouts, body data, nutrition, photos,
-              check-ins — switch by switch, and you can turn any of it off
+              decide what they see: workouts, body data, nutrition, photos,
+              check-ins, switch by switch, and you can turn any of it off
               again.
             </p>
             <Link
@@ -161,7 +161,7 @@ export default function HomePage() {
           <div className="mt-8 space-y-5 text-lg text-zinc-400">
             <p>
               I built Repflow for myself. I wanted one app for diet, cardio and
-              lifting — most do two of the three and leave you opening another
+              lifting. Most do two of the three and leave you opening another
               for the rest. Some are all fluff, avatars and rewards for showing
               up. Others are just a log.
             </p>
@@ -176,7 +176,7 @@ export default function HomePage() {
             href="/about"
             className="mt-6 inline-flex items-center text-sm font-bold text-brand hover:underline"
           >
-            The longer version →
+            The longer version &rarr;
           </Link>
         </div>
       </section>

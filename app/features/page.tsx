@@ -26,7 +26,7 @@ const SECTIONS: Section[] = [
     points: [
       [
         "Next weight, worked out properly",
-        "The suggestion lands on a weight you can actually load — a 32.5 lb dumbbell means 2.5 lb steps exist, so you get 37.5, not 40. One step at a time, never two.",
+        "The suggestion lands on a weight you can actually load. A 32.5 lb dumbbell means 2.5 lb steps exist, so you get 37.5, not 40. One step at a time, never two.",
       ],
       [
         "It handles the bad weeks",
@@ -58,7 +58,7 @@ const SECTIONS: Section[] = [
     points: [
       [
         "GPS walks, runs, rides and hikes",
-        "A route coloured by pace, splits per mile, elevation, and spoken cues — your mile split and average pace, read out while the phone is locked.",
+        "A route coloured by pace, splits per mile, elevation, and spoken cues that read out your mile split and average pace while the phone is locked.",
       ],
       [
         "Pausing that actually pauses",
@@ -78,7 +78,7 @@ const SECTIONS: Section[] = [
       ],
       [
         "Nothing gets lost",
-        "If the app closes mid-session — crash, dead battery, iOS reclaiming memory — the next launch offers the session back with its route and time intact.",
+        "If the app closes mid-session, whether a crash, a dead battery or iOS reclaiming memory, the next launch offers the session back with its route and time intact.",
       ],
     ],
   },
@@ -130,7 +130,7 @@ const SECTIONS: Section[] = [
       ],
       [
         "Goals",
-        "Weight, body fat, a measurement, a lift, or workouts per week — each with pace against the deadline.",
+        "Weight, body fat, a measurement, a lift, or workouts per week, each with pace against the deadline.",
       ],
     ],
   },
@@ -222,7 +222,7 @@ const SECTIONS: Section[] = [
       ],
       [
         "Two themes",
-        "Dark with lime, or Sand — an off-white light theme. Camera, map and photo screens stay dark either way.",
+        "Dark with lime, or Sand, an off-white light theme. Camera, map and photo screens stay dark either way.",
       ],
       [
         "Large text",
