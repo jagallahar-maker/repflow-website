@@ -156,21 +156,28 @@ export default function HomePage() {
       <section className="border-t border-zinc-900 px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Built by one person who trains
+            Built by one person
           </h2>
           <div className="mt-8 space-y-5 text-lg text-zinc-400">
             <p>
-              I am a nurse, a veteran, a dad who coaches his sons&apos; football
-              and soccer teams, and I lift. Repflow exists because every app I
-              tried was built for one kind of person — the powerlifter, the
-              runner, the dieter — and nobody is only one of those.
+              I built Repflow for myself. I wanted one app for diet, cardio and
+              lifting — most do two of the three and leave you opening another
+              for the rest. Some are all fluff, avatars and rewards for showing
+              up. Others are just a log.
             </p>
             <p>
-              There is no team here. No investors telling me which features
-              convert. When something in the app annoys me, it gets fixed that
-              week.
+              I wanted the balance, and I wanted to know how I was actually
+              performing week after week, set after set, rep after rep, without
+              having to work it out myself. Then my friends started using it,
+              and pushed me to put it in front of more than just them.
             </p>
           </div>
+          <Link
+            href="/about"
+            className="mt-6 inline-flex items-center text-sm font-bold text-brand hover:underline"
+          >
+            The longer version →
+          </Link>
         </div>
       </section>
 

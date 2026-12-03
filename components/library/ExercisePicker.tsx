@@ -2,34 +2,21 @@
 
 import { useMemo, useState } from "react";
 import { EXERCISE_CATALOG, type CatalogExercise } from "@/lib/exercise-catalog";
+import {
+  EQUIPMENT_LABELS as EQUIPMENT,
+  MUSCLE_GROUPS as MUSCLES,
+  equipmentLabel,
+  humanize,
+} from "@/lib/exercise-labels";
 import { usableTracking } from "@/lib/routine-format";
+
+// The labels moved to lib/exercise-labels.ts (the public /exercises pages
+// use them too); re-exported for the routine builder's imports.
+export { equipmentLabel, humanize };
 
 /** Library exercises a coach routine can use (reps or holds), by id. */
 export const PICKABLE = EXERCISE_CATALOG.filter((e) => usableTracking(e.tracking));
 export const EXERCISE_BY_ID = new Map(EXERCISE_CATALOG.map((e) => [e.id, e]));
-
-const MUSCLES = ["chest", "back", "shoulders", "arms", "legs", "core"];
-const EQUIPMENT: Record<string, string> = {
-  barbell: "Barbell",
-  dumbbell: "Dumbbell",
-  machine: "Machine",
-  cable: "Cable",
-  smithMachine: "Smith",
-  kettlebell: "Kettlebell",
-  band: "Band",
-  bodyweight: "Bodyweight",
-  other: "Other",
-};
-
-/** "midChest" → "Mid chest". */
-export function humanize(s: string): string {
-  const spaced = s.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
-  return spaced[0].toUpperCase() + spaced.slice(1);
-}
-
-export function equipmentLabel(e: string): string {
-  return EQUIPMENT[e] ?? humanize(e);
-}
 
 type Props = {
   title: string;

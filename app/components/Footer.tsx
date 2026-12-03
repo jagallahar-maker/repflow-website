@@ -6,9 +6,9 @@ import { downloadUrl } from "@/lib/app-links";
  * Site footer. Columns, not one long line of legal links, so there's room
  * for the brand as the site grows.
  *
- * Planned, not yet built (add the link when the page exists): /exercises,
- * /programs, /about, /team, /journal, /whats-new, /press, and the shop (an
- * outside link to shop.repflow.fitness).
+ * Planned, not yet built (add the link when the page exists): /programs,
+ * /team, /journal, /whats-new, /press, and the shop (an outside link to
+ * shop.repflow.fitness).
  */
 
 const COACHES: { href: string; label: string }[] = [
@@ -81,6 +81,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/exercises" className="transition hover:text-lime-400">
+                  Exercises
+                </Link>
+              </li>
+              <li>
                 <a
                   href={downloadUrl()}
                   className="transition hover:text-lime-400"
@@ -91,6 +96,11 @@ export default function Footer() {
               <li>
                 <Link href="/support" className="transition hover:text-lime-400">
                   Support
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="transition hover:text-lime-400">
+                  About
                 </Link>
               </li>
             </ul>

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { EXERCISE_CATALOG } from "@/lib/exercise-catalog";
 
 /**
  * The site's sitemap, served at /sitemap.xml. app/robots.ts points at it.
@@ -12,24 +13,36 @@ import type { MetadataRoute } from "next";
  * than new Date() here: new Date() would claim every page changed on every
  * deploy, which crawlers learn to ignore.
  *
- * TODO when the exercise library ships: append one entry per exercise from
- * lib/exercise-catalog.ts.
+ * Then one entry per exercise in lib/exercise-catalog.ts (/exercises/{id}).
+ * Bump EXERCISES_UPDATED when the catalog is regenerated.
  */
 
 const BASE = "https://www.repflow.fitness";
 
 const SITE_UPDATED = new Date("2026-12-02");
 
+/** The exercise pages (the index and one per catalog entry). */
+const EXERCISES_UPDATED = new Date("2026-12-03");
+
 type Entry = {
   path: string;
   priority: number;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  /** Defaults to SITE_UPDATED. */
+  updated?: Date;
 };
 
 const PAGES: Entry[] = [
   { path: "/", priority: 1, changeFrequency: "monthly" },
   { path: "/features", priority: 0.9, changeFrequency: "monthly" },
   { path: "/coaches", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.7, changeFrequency: "yearly" },
+  {
+    path: "/exercises",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    updated: EXERCISES_UPDATED,
+  },
   // Not /become-coach: it's behind sign-in (signed-out visitors are
   // redirected to /sign-in), so a crawler only ever sees the redirect.
   { path: "/support", priority: 0.5, changeFrequency: "monthly" },
@@ -40,10 +53,17 @@ const PAGES: Entry[] = [
   { path: "/takedown", priority: 0.2, changeFrequency: "yearly" },
 ];
 
+const EXERCISES: Entry[] = EXERCISE_CATALOG.map((e) => ({
+  path: `/exercises/${e.id}`,
+  priority: 0.6,
+  changeFrequency: "yearly",
+  updated: EXERCISES_UPDATED,
+}));
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGES.map((p) => ({
+  return [...PAGES, ...EXERCISES].map((p) => ({
     url: `${BASE}${p.path}`,
-    lastModified: SITE_UPDATED,
+    lastModified: p.updated ?? SITE_UPDATED,
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));
