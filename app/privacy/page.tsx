@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-zinc-500">
-          Effective date: May 3, 2026 · Last updated: November 20, 2026
+          Effective date: May 3, 2026 · Last updated: December 3, 2026
         </p>
 
         <div className="mt-10 space-y-6 text-zinc-300 leading-relaxed">
@@ -511,7 +511,43 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="7. Your rights and choices">
+        <Section id="apparel" title="7. Apparel email list">
+          <p>
+            On the Shop page you can leave your email address to hear about
+            Repflow apparel. You don&apos;t need a Repflow account for this.
+          </p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li>
+              <strong className="text-white">What we store:</strong> your
+              email address and the date you signed up, nothing else. To stop
+              the form being flooded, we also count sign-ups from each
+              internet connection, under a scrambled code made from its IP
+              address. That count isn&apos;t linked to your email.
+            </li>
+            <li>
+              <strong className="text-white">Why:</strong> to email you when
+              the apparel launches and when new pieces drop. We don&apos;t
+              sell your address or share it with anyone, apart from the
+              service we use to send those emails.
+            </li>
+            <li>
+              <strong className="text-white">How long:</strong> until you ask
+              to be removed or we stop selling apparel.
+            </li>
+            <li>
+              <strong className="text-white">Getting removed:</strong> email{" "}
+              <a
+                href="mailto:repflowtraining@gmail.com"
+                className="text-lime-400 hover:text-lime-300 underline underline-offset-2"
+              >
+                repflowtraining@gmail.com
+              </a>{" "}
+              from the address you signed up with, and we&apos;ll delete it.
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="8. Your rights and choices">
           <SubHeading>Access and export</SubHeading>
           <p>
             You can view all of your data inside the app. To request a
@@ -591,7 +627,7 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="8. Children">
+        <Section title="9. Children">
           <p>
             Repflow is not intended for children under 13. We do not
             knowingly collect personal information from anyone under 13.
@@ -608,7 +644,7 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="9. Data retention">
+        <Section title="10. Data retention">
           <p>
             We retain your account data for as long as your account is
             active. When you delete your account, your data is permanently
@@ -630,9 +666,10 @@ export default function PrivacyPage() {
             flag, or that you report, are kept for up to 90 days for review.
           </p>
           <p>Coach intake forms: see section 6.</p>
+          <p>Apparel email list: see section 7.</p>
         </Section>
 
-        <Section title="10. Security">
+        <Section title="11. Security">
           <p>
             We protect your data with industry-standard measures including
             TLS encryption in transit, Google-managed encryption at rest,
@@ -644,7 +681,7 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="11. Changes to this policy">
+        <Section title="12. Changes to this policy">
           <p>
             We may update this policy from time to time. Material changes
             will be communicated via the app or email, and the
@@ -654,7 +691,7 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="12. Contact">
+        <Section title="13. Contact">
           <p>
             Privacy questions, data requests, or anything else covered by
             this policy:

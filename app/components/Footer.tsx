@@ -7,8 +7,11 @@ import { downloadUrl } from "@/lib/app-links";
  * for the brand as the site grows.
  *
  * Planned, not yet built (add the link when the page exists): /programs,
- * /team, /journal, /whats-new, /press, and the shop (an outside link to
- * shop.repflow.fitness).
+ * /team, /journal, /whats-new, /press.
+ *
+ * /shop is the apparel coming-soon page. The real store will live at
+ * shop.repflow.fitness on Shopify once there's something to sell; then
+ * /shop needs a redirect there (next.config) and this link can point at it.
  */
 
 const COACHES: { href: string; label: string }[] = [
@@ -101,6 +104,11 @@ export default function Footer() {
               <li>
                 <Link href="/about" className="transition hover:text-lime-400">
                   About
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop" className="transition hover:text-lime-400">
+                  Shop
                 </Link>
               </li>
             </ul>

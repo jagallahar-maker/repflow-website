@@ -17,8 +17,15 @@ const CLIENT_FACING = ["/c/", "/intake/", "/pay/"];
 /**
  * The public nav. Add a route here when its page exists — a link to a page
  * that isn't built yet is a 404 in the top bar of every page on the site.
- * Planned, not yet built: /programs, /team, /journal, and the shop (an
- * outside link to shop.repflow.fitness).
+ * Planned, not yet built: /programs, /team, /journal.
+ *
+ * /shop is the apparel coming-soon page. The real store will live at
+ * shop.repflow.fitness on Shopify once there's something to sell; then
+ * /shop needs a redirect there (next.config) and this link can point at it.
+ *
+ * The full nav shows from lg (1024px); below that, the menu button. Six
+ * links plus the two buttons need about 780px, so at md (768px) the
+ * buttons wrapped onto two lines.
  */
 const NAV: { href: string; label: string }[] = [
   { href: "/features", label: "Features" },
@@ -26,6 +33,7 @@ const NAV: { href: string; label: string }[] = [
   { href: "/coaches", label: "Coaches" },
   { href: "/about", label: "About" },
   { href: "/support", label: "Support" },
+  { href: "/shop", label: "Shop" },
 ];
 
 function under(pathname: string, prefixes: string[]) {
@@ -71,7 +79,7 @@ export default function SiteHeader() {
         {!clientFacing && (
           <>
             {/* Desktop */}
-            <nav className="hidden items-center gap-7 md:flex">
+            <nav className="hidden items-center gap-7 lg:flex">
               {NAV.map((item) => (
                 <Link
                   key={item.href}
@@ -87,18 +95,18 @@ export default function SiteHeader() {
               ))}
             </nav>
 
-            <div className="hidden items-center gap-3 md:flex">
+            <div className="hidden items-center gap-3 lg:flex">
               {!loading && (
                 <Link
                   href={accountHref}
-                  className="rounded-full border border-zinc-800 px-4 py-1.5 text-sm text-zinc-300 transition hover:border-zinc-700 hover:text-white"
+                  className="whitespace-nowrap rounded-full border border-zinc-800 px-4 py-1.5 text-sm text-zinc-300 transition hover:border-zinc-700 hover:text-white"
                 >
                   {accountLabel}
                 </Link>
               )}
               <a
                 href={downloadUrl()}
-                className="rounded-full bg-brand px-4 py-1.5 text-sm font-bold text-black transition hover:opacity-90"
+                className="whitespace-nowrap rounded-full bg-brand px-4 py-1.5 text-sm font-bold text-black transition hover:opacity-90"
               >
                 Get the app
               </a>
@@ -111,7 +119,7 @@ export default function SiteHeader() {
               aria-expanded={open}
               aria-controls="site-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="rounded-md p-2 text-zinc-300 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:hidden"
+              className="rounded-md p-2 text-zinc-300 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -137,7 +145,7 @@ export default function SiteHeader() {
       {!clientFacing && open && (
         <div
           id="site-menu"
-          className="border-t border-zinc-900 bg-black px-4 pb-6 pt-2 md:hidden"
+          className="border-t border-zinc-900 bg-black px-4 pb-6 pt-2 lg:hidden"
         >
           <nav className="flex flex-col">
             {NAV.map((item) => (

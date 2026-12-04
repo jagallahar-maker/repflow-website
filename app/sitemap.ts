@@ -36,6 +36,9 @@ const PAGES: Entry[] = [
   { path: "/", priority: 1, changeFrequency: "monthly" },
   { path: "/features", priority: 0.9, changeFrequency: "monthly" },
   { path: "/coaches", priority: 0.8, changeFrequency: "monthly" },
+  // The apparel coming-soon page. When the store moves to
+  // shop.repflow.fitness, /shop redirects there and leaves this list.
+  { path: "/shop", priority: 0.8, changeFrequency: "monthly", updated: new Date("2026-12-03") },
   { path: "/about", priority: 0.7, changeFrequency: "yearly" },
   {
     path: "/exercises",
