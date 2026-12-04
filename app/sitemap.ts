@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { EXERCISE_CATALOG } from "@/lib/exercise-catalog";
+import { PRODUCTS } from "@/lib/shop-products";
 
 /**
  * The site's sitemap, served at /sitemap.xml. app/robots.ts points at it.
@@ -15,6 +16,9 @@ import { EXERCISE_CATALOG } from "@/lib/exercise-catalog";
  *
  * Then one entry per exercise in lib/exercise-catalog.ts (/exercises/{id}).
  * Bump EXERCISES_UPDATED when the catalog is regenerated.
+ *
+ * Then one per apparel product (/shop/{slug}, lib/shop-products.ts). Bump
+ * SHOP_UPDATED when public/shop/ gets new mockups.
  */
 
 const BASE = "https://www.repflow.fitness";
@@ -23,6 +27,9 @@ const SITE_UPDATED = new Date("2026-12-02");
 
 /** The exercise pages (the index and one per catalog entry). */
 const EXERCISES_UPDATED = new Date("2026-12-03");
+
+/** /shop and the product pages. */
+const SHOP_UPDATED = new Date("2026-12-04");
 
 type Entry = {
   path: string;
@@ -38,7 +45,7 @@ const PAGES: Entry[] = [
   { path: "/coaches", priority: 0.8, changeFrequency: "monthly" },
   // The apparel coming-soon page. When the store moves to
   // shop.repflow.fitness, /shop redirects there and leaves this list.
-  { path: "/shop", priority: 0.8, changeFrequency: "monthly", updated: new Date("2026-12-03") },
+  { path: "/shop", priority: 0.8, changeFrequency: "monthly", updated: SHOP_UPDATED },
   { path: "/about", priority: 0.7, changeFrequency: "yearly" },
   {
     path: "/exercises",
@@ -63,8 +70,15 @@ const EXERCISES: Entry[] = EXERCISE_CATALOG.map((e) => ({
   updated: EXERCISES_UPDATED,
 }));
 
+const SHOP: Entry[] = PRODUCTS.map((p) => ({
+  path: `/shop/${p.slug}`,
+  priority: 0.5,
+  changeFrequency: "monthly",
+  updated: SHOP_UPDATED,
+}));
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...PAGES, ...EXERCISES].map((p) => ({
+  return [...PAGES, ...EXERCISES, ...SHOP].map((p) => ({
     url: `${BASE}${p.path}`,
     lastModified: p.updated ?? SITE_UPDATED,
     changeFrequency: p.changeFrequency,

@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "tee-strength",
+    "name": "Strength Heavyweight Tee",
+    "category": "tees",
+    "images": [
+      "tee-strength-01-front.jpg",
+      "tee-strength-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "tee-resilient",
+    "name": "Resilient Heavyweight Tee",
+    "category": "tees",
+    "images": [
+      "tee-resilient-01-front.jpg",
+      "tee-resilient-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "tee-growth",
+    "name": "Growth Heavyweight Tee",
+    "category": "tees",
+    "images": [
+      "tee-growth-01-front.jpg",
+      "tee-growth-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "tee-results",
+    "name": "Results Heavyweight Tee",
+    "category": "tees",
+    "images": [
+      "tee-results-01-front.jpg",
+      "tee-results-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "tee-progress",
+    "name": "Progress Heavyweight Tee",
+    "category": "tees",
+    "images": [
+      "tee-progress-01-front.jpg",
+      "tee-progress-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "tee-run",
+    "name": "Run Heavyweight Tee",
+    "category": "tees",
+    "images": [
+      "tee-run-01-front.jpg",
+      "tee-run-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "tee-nobody-cares",
+    "name": "Nobody Cares / Train Harder Tee",
+    "category": "tees",
+    "images": [
+      "tee-nobody-cares-01-front.jpg",
+      "tee-nobody-cares-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "performance-tee-run",
+    "name": "Run Performance Tee",
+    "category": "tees",
+    "images": [
+      "performance-tee-run-01-front.jpg",
+      "performance-tee-run-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "performance-tee-r",
+    "name": "R Logo Performance Tee",
+    "category": "tees",
+    "images": [
+      "performance-tee-r-01-front.jpg",
+      "performance-tee-r-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "tank-grind",
+    "name": "Grind Performance Tank",
+    "category": "tanks",
+    "images": [
+      "tank-grind-01-front.jpg",
+      "tank-grind-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "muscle-tank-repflow-training",
+    "name": "Repflow Training Muscle Tank",
+    "category": "tanks",
+    "images": [
+      "muscle-tank-repflow-training-01-front.jpg",
+      "muscle-tank-repflow-training-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "hoodie-heavyweight-repflow-training",
+    "name": "Repflow Training Heavyweight Hoodie",
+    "category": "hoodies",
+    "images": [
+      "hoodie-heavyweight-repflow-training-01-front.jpg",
+      "hoodie-heavyweight-repflow-training-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "hoodie-performance-repflow-training",
+    "name": "Repflow Training Performance Hoodie",
+    "category": "hoodies",
+    "images": [
+      "hoodie-performance-repflow-training-01-front.jpg",
+      "hoodie-performance-repflow-training-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "quarter-zip-r",
+    "name": "R Logo Quarter-Zip",
+    "category": "hoodies",
+    "images": [
+      "quarter-zip-r-01-front.jpg",
+      "quarter-zip-r-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "sweats-r",
+    "name": "R Logo Barrel Leg Sweats",
+    "category": "bottoms",
+    "images": [
+      "sweats-r-01-front.jpg",
+      "sweats-r-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "leggings-r",
+    "name": "R Logo High-Waisted Leggings",
+    "category": "women",
+    "images": [
+      "leggings-r-01-back.jpg",
+      "leggings-r-02-front.jpg"
+    ]
+  },
+  {
+    "slug": "biker-shorts-r",
+    "name": "R Logo Biker Shorts",
+    "category": "women",
+    "images": [
+      "biker-shorts-r-01-back.jpg",
+      "biker-shorts-r-02-front.jpg"
+    ]
+  },
+  {
+    "slug": "sports-bra-strappy",
+    "name": "Repflow Training Strappy Sports Bra",
+    "category": "women",
+    "images": [
+      "sports-bra-strappy-01-front.jpg",
+      "sports-bra-strappy-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "sports-bra-crossover",
+    "name": "Repflow Training Cross-Over Sports Bra",
+    "category": "women",
+    "images": [
+      "sports-bra-crossover-01-front.jpg",
+      "sports-bra-crossover-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "yoga-jacket-r",
+    "name": "R Logo Yoga Jacket",
+    "category": "women",
+    "images": [
+      "yoga-jacket-r-01-front.jpg",
+      "yoga-jacket-r-02-back.jpg"
+    ]
+  },
+  {
+    "slug": "yoga-shrug-r",
+    "name": "R Logo Yoga Shrug",
+    "category": "women",
+    "images": [
+      "yoga-shrug-r-01-back.jpg",
+      "yoga-shrug-r-02-front.jpg",
+      "yoga-shrug-r-03-back-flat.jpg",
+      "yoga-shrug-r-04-front-flat.jpg"
+    ]
+  },
+  {
+    "slug": "cap-5-panel-r",
+    "name": "R Logo 5-Panel Cap",
+    "category": "headwear",
+    "images": [
+      "cap-5-panel-r-01-front.jpg",
+      "cap-5-panel-r-02-right-front.jpg",
+      "cap-5-panel-r-03-back.jpg"
+    ]
+  },
+  {
+    "slug": "cap-flat-bill-r",
+    "name": "R Logo Flat Bill Snapback",
+    "category": "headwear",
+    "images": [
+      "cap-flat-bill-r-01-front.jpg",
+      "cap-flat-bill-r-02-left-front.jpg",
+      "cap-flat-bill-r-03-right-front.jpg",
+      "cap-flat-bill-r-04-right-side.jpg",
+      "cap-flat-bill-r-05-back.jpg",
+      "cap-flat-bill-r-06-underside.jpg"
+    ]
+  },
+  {
+    "slug": "cap-golf-rope-r",
+    "name": "R Logo Golf Rope Cap",
+    "category": "headwear",
+    "images": [
+      "cap-golf-rope-r-01-front.jpg",
+      "cap-golf-rope-r-02-left-front.jpg",
+      "cap-golf-rope-r-03-right-front.jpg",
+      "cap-golf-rope-r-04-back.jpg",
+      "cap-golf-rope-r-05-inside.jpg",
+      "cap-golf-rope-r-06-inside-2.jpg"
+    ]
+  },
+  {
+    "slug": "beanie-cuffed-r",
+    "name": "R Logo Cuffed Beanie",
+    "category": "headwear",
+    "images": [
+      "beanie-cuffed-r-01-front.jpg",
+      "beanie-cuffed-r-02-front-2.jpg",
+      "beanie-cuffed-r-03-front-3.jpg"
+    ]
+  },
+  {
+    "slug": "beanie-fisherman-r",
+    "name": "R Logo Fisherman Beanie",
+    "category": "headwear",
+    "images": [
+      "beanie-fisherman-r-01-front.jpg",
+      "beanie-fisherman-r-02-front-2.jpg",
+      "beanie-fisherman-r-03-angle.jpg",
+      "beanie-fisherman-r-04-left.jpg",
+      "beanie-fisherman-r-05-right.jpg",
+      "beanie-fisherman-r-06-detail.jpg"
+    ]
+  },
+  {
+    "slug": "bag-crossbody-r",
+    "name": "R Logo Crossbody Bag",
+    "category": "accessories",
+    "images": [
+      "bag-crossbody-r-01-front.jpg"
+    ]
+  }
+]

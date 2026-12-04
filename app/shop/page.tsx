@@ -6,7 +6,7 @@ import { PRODUCTS } from "@/lib/shop-products";
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Repflow apparel is coming soon. Tees, tanks, a heavyweight hoodie, a performance pullover and barrel leg sweatpants. Leave your email to hear when the line drops.",
+    "Repflow apparel is coming soon: tees, tanks, hoodies, sweatpants, leggings, sports bras, caps, beanies and a crossbody bag. Leave your email to hear when the line drops.",
   alternates: { canonical: "/shop" },
 };
 
