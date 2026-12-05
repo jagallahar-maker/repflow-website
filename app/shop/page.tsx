@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import NotifyForm from "@/components/shop/NotifyForm";
-import ProductGrid from "@/components/shop/ProductGrid";
-import { PRODUCTS } from "@/lib/shop-products";
+import ProductGrid, { SetGrid } from "@/components/shop/ProductGrid";
+import { PRODUCTS, SETS } from "@/lib/shop-products";
 
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Repflow apparel is coming soon: tees, tanks, hoodies, sweatpants, leggings, sports bras, caps, beanies and a crossbody bag. Leave your email to hear when the line drops.",
+    "Repflow apparel is coming soon: tees, tanks, hoodies, sweats, shorts, leggings, sports bras, caps, beanies, a crossbody bag and matching sets. Leave your email to hear when the line drops.",
   alternates: { canonical: "/shop" },
 };
 
@@ -30,7 +30,21 @@ export default function ShopPage() {
 
       <section className="px-6 pb-24">
         <div className="mx-auto max-w-6xl">
-          <ProductGrid products={PRODUCTS} />
+          {/* Sets first: pieces made to go together. The shop has no
+              category filters, so everything else is one grid below. */}
+          {SETS.length > 0 ? (
+            <div className="mb-16">
+              <h2 className="text-2xl font-black tracking-tight">Sets</h2>
+              <div className="mt-6">
+                <SetGrid sets={SETS} eager />
+              </div>
+            </div>
+          ) : null}
+
+          <h2 className="text-2xl font-black tracking-tight">All pieces</h2>
+          <div className="mt-6">
+            <ProductGrid products={PRODUCTS} />
+          </div>
 
           <p className="mt-14 text-sm text-zinc-600">
             Mockups. Final garments may differ. Nothing on this page is for
