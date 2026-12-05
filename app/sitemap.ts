@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { EXERCISE_CATALOG } from "@/lib/exercise-catalog";
-import { PRODUCTS, SETS } from "@/lib/shop-products";
+import { ALL_PRODUCTS, SETS } from "@/lib/shop-products";
 
 /**
  * The site's sitemap, served at /sitemap.xml. app/robots.ts points at it.
@@ -70,7 +70,7 @@ const EXERCISES: Entry[] = EXERCISE_CATALOG.map((e) => ({
   updated: EXERCISES_UPDATED,
 }));
 
-const SHOP: Entry[] = [...SETS, ...PRODUCTS].map((p) => ({
+const SHOP: Entry[] = [...SETS, ...ALL_PRODUCTS].map((p) => ({
   path: `/shop/${p.slug}`,
   priority: 0.5,
   changeFrequency: "monthly",

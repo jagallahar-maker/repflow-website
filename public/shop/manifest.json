@@ -123,7 +123,25 @@
       "category": "hoodies",
       "images": [
         "quarter-zip-r-01-front.jpg",
-        "quarter-zip-r-02-back.jpg"
+        "quarter-zip-r-02-back.jpg",
+        "quarter-zip-r-03-front-white.jpg",
+        "quarter-zip-r-04-back-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "quarter-zip-r-01-front.jpg",
+            "quarter-zip-r-02-back.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "quarter-zip-r-03-front-white.jpg",
+            "quarter-zip-r-04-back-white.jpg"
+          ]
+        }
       ]
     },
     {
@@ -141,7 +159,25 @@
       "category": "women",
       "images": [
         "leggings-r-01-back.jpg",
-        "leggings-r-02-front.jpg"
+        "leggings-r-02-front.jpg",
+        "leggings-r-03-back-white.jpg",
+        "leggings-r-04-front-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "leggings-r-01-back.jpg",
+            "leggings-r-02-front.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "leggings-r-03-back-white.jpg",
+            "leggings-r-04-front-white.jpg"
+          ]
+        }
       ]
     },
     {
@@ -150,7 +186,25 @@
       "category": "women",
       "images": [
         "biker-shorts-r-01-back.jpg",
-        "biker-shorts-r-02-front.jpg"
+        "biker-shorts-r-02-front.jpg",
+        "biker-shorts-r-03-back-white.jpg",
+        "biker-shorts-r-04-front-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "biker-shorts-r-01-back.jpg",
+            "biker-shorts-r-02-front.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "biker-shorts-r-03-back-white.jpg",
+            "biker-shorts-r-04-front-white.jpg"
+          ]
+        }
       ]
     },
     {
@@ -168,7 +222,25 @@
       "category": "women",
       "images": [
         "sports-bra-crossover-01-front.jpg",
-        "sports-bra-crossover-02-back.jpg"
+        "sports-bra-crossover-02-back.jpg",
+        "sports-bra-crossover-03-front-white.jpg",
+        "sports-bra-crossover-04-back-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "sports-bra-crossover-01-front.jpg",
+            "sports-bra-crossover-02-back.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "sports-bra-crossover-03-front-white.jpg",
+            "sports-bra-crossover-04-back-white.jpg"
+          ]
+        }
       ]
     },
     {
@@ -178,22 +250,22 @@
       "images": [
         "yoga-jacket-r-01-front.jpg",
         "yoga-jacket-r-02-back.jpg",
-        "yoga-jacket-r-03-front-lime.jpg",
-        "yoga-jacket-r-04-back-lime.jpg"
+        "yoga-jacket-r-03-front-white.jpg",
+        "yoga-jacket-r-04-back-white.jpg"
       ],
       "variants": [
         {
-          "name": "White R",
+          "name": "Lime R",
           "images": [
             "yoga-jacket-r-01-front.jpg",
             "yoga-jacket-r-02-back.jpg"
           ]
         },
         {
-          "name": "Lime R",
+          "name": "White R",
           "images": [
-            "yoga-jacket-r-03-front-lime.jpg",
-            "yoga-jacket-r-04-back-lime.jpg"
+            "yoga-jacket-r-03-front-white.jpg",
+            "yoga-jacket-r-04-back-white.jpg"
           ]
         }
       ]
@@ -205,8 +277,24 @@
       "images": [
         "yoga-shrug-r-01-back.jpg",
         "yoga-shrug-r-02-front.jpg",
-        "yoga-shrug-r-03-back-flat.jpg",
-        "yoga-shrug-r-04-front-flat.jpg"
+        "yoga-shrug-r-03-back-white.jpg",
+        "yoga-shrug-r-04-front-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "yoga-shrug-r-01-back.jpg",
+            "yoga-shrug-r-02-front.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "yoga-shrug-r-03-back-white.jpg",
+            "yoga-shrug-r-04-front-white.jpg"
+          ]
+        }
       ]
     },
     {
@@ -318,7 +406,25 @@
       "category": "tanks",
       "images": [
         "tank-crewneck-r-01-front.jpg",
-        "tank-crewneck-r-02-back.jpg"
+        "tank-crewneck-r-02-back.jpg",
+        "tank-crewneck-r-03-front-white.jpg",
+        "tank-crewneck-r-04-back-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "tank-crewneck-r-01-front.jpg",
+            "tank-crewneck-r-02-back.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "tank-crewneck-r-03-front-white.jpg",
+            "tank-crewneck-r-04-back-white.jpg"
+          ]
+        }
       ]
     },
     {
@@ -328,6 +434,132 @@
       "images": [
         "tank-boxy-french-terry-r-01-front.jpg",
         "tank-boxy-french-terry-r-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tank-growth",
+      "name": "Growth Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-growth-01-front.jpg",
+        "tank-growth-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tank-resilient",
+      "name": "Resilient Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-resilient-01-front.jpg",
+        "tank-resilient-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tank-strength",
+      "name": "Strength Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-strength-01-front.jpg",
+        "tank-strength-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tank-results",
+      "name": "Results Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-results-01-front.jpg",
+        "tank-results-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tank-progress",
+      "name": "Progress Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-progress-01-front.jpg",
+        "tank-progress-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tank-run",
+      "name": "Run Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-run-01-front.jpg",
+        "tank-run-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "halter-tank-r",
+      "name": "R Logo Ruched Halter Tank",
+      "category": "women",
+      "images": [
+        "halter-tank-r-01-front.jpg",
+        "halter-tank-r-02-back.jpg",
+        "halter-tank-r-03-front-white.jpg",
+        "halter-tank-r-04-back-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "halter-tank-r-01-front.jpg",
+            "halter-tank-r-02-back.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "halter-tank-r-03-front-white.jpg",
+            "halter-tank-r-04-back-white.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "crop-jacket-r",
+      "name": "R Logo Crop Yoga Jacket",
+      "category": "women",
+      "images": [
+        "crop-jacket-r-01-front.jpg",
+        "crop-jacket-r-02-back.jpg",
+        "crop-jacket-r-03-front-white.jpg",
+        "crop-jacket-r-04-back-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "crop-jacket-r-01-front.jpg",
+            "crop-jacket-r-02-back.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "crop-jacket-r-03-front-white.jpg",
+            "crop-jacket-r-04-back-white.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "scrunch-leggings-r",
+      "name": "R Logo Scrunch Leggings",
+      "category": "women",
+      "images": [
+        "scrunch-leggings-r-01-back.jpg",
+        "scrunch-leggings-r-02-front.jpg"
+      ],
+      "variants": [
+        {
+          "name": "White R",
+          "images": [
+            "scrunch-leggings-r-01-back.jpg",
+            "scrunch-leggings-r-02-front.jpg"
+          ]
+        }
       ]
     },
     {
@@ -395,6 +627,87 @@
       ]
     },
     {
+      "slug": "crop-long-sleeve-repflow-training",
+      "name": "Repflow Training Layered Crop Long Sleeve",
+      "category": "women",
+      "images": [
+        "crop-long-sleeve-repflow-training-01-front.jpg",
+        "crop-long-sleeve-repflow-training-02-back.jpg",
+        "crop-long-sleeve-repflow-training-03-front-white.jpg",
+        "crop-long-sleeve-repflow-training-04-back-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "crop-long-sleeve-repflow-training-01-front.jpg",
+            "crop-long-sleeve-repflow-training-02-back.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "crop-long-sleeve-repflow-training-03-front-white.jpg",
+            "crop-long-sleeve-repflow-training-04-back-white.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "v-neck-tank-repflow-training",
+      "name": "Repflow Training V-Neck Yoga Tank",
+      "category": "women",
+      "images": [
+        "v-neck-tank-repflow-training-01-front.jpg",
+        "v-neck-tank-repflow-training-02-back.jpg",
+        "v-neck-tank-repflow-training-03-front-white.jpg",
+        "v-neck-tank-repflow-training-04-back-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "v-neck-tank-repflow-training-01-front.jpg",
+            "v-neck-tank-repflow-training-02-back.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "v-neck-tank-repflow-training-03-front-white.jpg",
+            "v-neck-tank-repflow-training-04-back-white.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "open-front-shrug-r",
+      "name": "R Logo Open Front Yoga Shrug",
+      "category": "women",
+      "images": [
+        "open-front-shrug-r-01-back.jpg",
+        "open-front-shrug-r-02-front.jpg",
+        "open-front-shrug-r-03-back-white.jpg",
+        "open-front-shrug-r-04-front-white.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "open-front-shrug-r-01-back.jpg",
+            "open-front-shrug-r-02-front.jpg"
+          ]
+        },
+        {
+          "name": "White R",
+          "images": [
+            "open-front-shrug-r-03-back-white.jpg",
+            "open-front-shrug-r-04-front-white.jpg"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "straight-leg-sweats-women-r",
       "name": "R Logo Women's Straight Leg Sweats",
       "category": "women",
@@ -402,9 +715,77 @@
         "straight-leg-sweats-women-r-01-front.jpg",
         "straight-leg-sweats-women-r-02-back.jpg"
       ]
+    },
+    {
+      "slug": "hoodie-frosted-r",
+      "name": "Frosted R Hoodie",
+      "category": "exclusive",
+      "exclusive": true,
+      "images": [
+        "hoodie-frosted-r-01-front.jpg",
+        "hoodie-frosted-r-02-back.jpg"
+      ],
+      "description": "Holiday exclusive. A limited piece made for the Repflow family."
+    },
+    {
+      "slug": "kids-crewneck-frosted-r",
+      "name": "Kids Frosted R Crewneck",
+      "category": "exclusive",
+      "exclusive": true,
+      "images": [
+        "kids-crewneck-frosted-r-01-front.jpg",
+        "kids-crewneck-frosted-r-02-back.jpg"
+      ],
+      "description": "Holiday exclusive. A limited piece made for the Repflow family."
     }
   ],
   "sets": [
+    {
+      "slug": "set-halter-lime",
+      "name": "Repflow Halter Set: Lime",
+      "variant": "Lime R",
+      "products": [
+        "halter-tank-r",
+        "crop-jacket-r",
+        "leggings-r"
+      ]
+    },
+    {
+      "slug": "set-halter-black-white",
+      "name": "Repflow Halter Set: Black and White",
+      "variant": "White R",
+      "products": [
+        "halter-tank-r",
+        "crop-jacket-r",
+        "leggings-r"
+      ]
+    },
+    {
+      "slug": "set-yoga-lime",
+      "name": "Repflow Yoga Set: Lime",
+      "variant": "Lime R",
+      "products": [
+        "sports-bra-crossover",
+        "v-neck-tank-repflow-training",
+        "crop-long-sleeve-repflow-training",
+        "open-front-shrug-r",
+        "yoga-shrug-r",
+        "biker-shorts-r"
+      ]
+    },
+    {
+      "slug": "set-yoga-black-white",
+      "name": "Repflow Yoga Set: Black and White",
+      "variant": "White R",
+      "products": [
+        "sports-bra-crossover",
+        "v-neck-tank-repflow-training",
+        "crop-long-sleeve-repflow-training",
+        "open-front-shrug-r",
+        "yoga-shrug-r",
+        "biker-shorts-r"
+      ]
+    },
     {
       "slug": "set-nobody-cares-cropped",
       "name": "Nobody Cares Cropped Set",

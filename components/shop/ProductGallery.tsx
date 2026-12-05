@@ -13,16 +13,19 @@ const MAIN_SIZES =
  * on a phone (CSS scroll snap, one image per swipe) and thumbnails that
  * jump to an image. The thumbnail of the image on screen is outlined.
  *
- * Image 1 loads first, at high priority (it's the top of the page). The
- * others load lazily, as the track nears them. Thumbnails are small and on
- * screen, so they load at once.
+ * Image 1 loads first, at high priority (it's the top of the page), unless
+ * [eager] is off (a set page's lower pieces). The others load lazily, as
+ * the track nears them. Thumbnails are small and next to image 1, so they
+ * load with it.
  */
 export default function ProductGallery({
   name,
   images,
+  eager = true,
 }: {
   name: string;
   images: ProductImage[];
+  eager?: boolean;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -68,8 +71,8 @@ export default function ProductGallery({
               width={img.width}
               height={img.height}
               sizes={MAIN_SIZES}
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : undefined}
+              loading={eager && i === 0 ? "eager" : "lazy"}
+              fetchPriority={eager && i === 0 ? "high" : undefined}
               className="h-auto w-full"
             />
           </div>
@@ -97,7 +100,7 @@ export default function ProductGallery({
                   width={img.width}
                   height={img.height}
                   sizes="64px"
-                  loading="eager"
+                  loading={eager ? "eager" : "lazy"}
                   className="h-full w-full object-cover"
                 />
               </button>

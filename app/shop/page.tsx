@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import NotifyForm from "@/components/shop/NotifyForm";
 import ProductGrid, { SetGrid } from "@/components/shop/ProductGrid";
-import { PRODUCTS, SETS } from "@/lib/shop-products";
+import { EXCLUSIVES, PRODUCTS, SETS } from "@/lib/shop-products";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -30,20 +30,34 @@ export default function ShopPage() {
 
       <section className="px-6 pb-24">
         <div className="mx-auto max-w-6xl">
-          {/* Sets first: pieces made to go together. The shop has no
-              category filters, so everything else is one grid below. */}
+          {/* Exclusives first (display only: never counted in the line or
+              sold; lib/shop-products.ts), then sets, pieces made to go
+              together. The shop has no category filters, so everything
+              else is one grid below. */}
+          {EXCLUSIVES.length > 0 ? (
+            <div className="mb-16">
+              <h2 className="text-2xl font-black tracking-tight">Exclusives</h2>
+              <div className="mt-6">
+                <ProductGrid products={EXCLUSIVES} eager />
+              </div>
+            </div>
+          ) : null}
+
           {SETS.length > 0 ? (
             <div className="mb-16">
               <h2 className="text-2xl font-black tracking-tight">Sets</h2>
               <div className="mt-6">
-                <SetGrid sets={SETS} eager />
+                <SetGrid sets={SETS} eager={EXCLUSIVES.length === 0} />
               </div>
             </div>
           ) : null}
 
           <h2 className="text-2xl font-black tracking-tight">All pieces</h2>
           <div className="mt-6">
-            <ProductGrid products={PRODUCTS} />
+            <ProductGrid
+              products={PRODUCTS}
+              eager={EXCLUSIVES.length === 0 && SETS.length === 0}
+            />
           </div>
 
           <p className="mt-14 text-sm text-zinc-600">

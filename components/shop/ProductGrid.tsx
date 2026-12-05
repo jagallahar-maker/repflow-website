@@ -15,7 +15,8 @@ const CARD_SIZES =
 
 /**
  * One card: an image, and on hover a second one (when there is one). The
- * whole card links to its page, which has every image.
+ * whole card links to its page, which has every image. Every card says
+ * Coming soon; an exclusive (display only) also says Exclusive.
  *
  * The swap is CSS only. Tailwind's hover variants apply only on devices
  * that can hover (@media (hover: hover)), so on a phone a tap just opens
@@ -28,6 +29,7 @@ function ShopCard({
   second,
   eager,
   subline,
+  exclusive = false,
 }: {
   href: string;
   name: string;
@@ -35,6 +37,7 @@ function ShopCard({
   second?: ProductImage;
   eager: boolean;
   subline?: string;
+  exclusive?: boolean;
 }) {
   return (
     <li>
@@ -68,9 +71,17 @@ function ShopCard({
             />
           ) : null}
 
-          <span className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">
-            Coming soon
-          </span>
+          <div className="absolute left-3 right-3 top-3 flex flex-wrap gap-1.5">
+            {exclusive ? (
+              // Black with a light edge: the mockups' backgrounds are white.
+              <span className="rounded-full border border-white/40 bg-black px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                Exclusive
+              </span>
+            ) : null}
+            <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">
+              Coming soon
+            </span>
+          </div>
         </div>
 
         <h3 className="mt-3 font-bold transition group-hover:text-brand">
@@ -87,10 +98,17 @@ function ShopCard({
 const GRID = "grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4";
 
 /**
- * Every product. A product with color variants shows its first one (the
- * product page has buttons for the others).
+ * Products. A product with color variants shows its first one (the
+ * product page has buttons for the others). [eager]: the first row loads
+ * at once (the section at the top of /shop).
  */
-export default function ProductGrid({ products }: { products: Product[] }) {
+export default function ProductGrid({
+  products,
+  eager = false,
+}: {
+  products: Product[];
+  eager?: boolean;
+}) {
   return (
     <ul className={GRID}>
       {products.map((p, i) => (
@@ -100,7 +118,8 @@ export default function ProductGrid({ products }: { products: Product[] }) {
           name={p.name}
           first={p.images[0]}
           second={p.images[1]}
-          eager={i < FIRST_ROW}
+          eager={eager && i < FIRST_ROW}
+          exclusive={p.exclusive}
         />
       ))}
     </ul>
@@ -108,7 +127,8 @@ export default function ProductGrid({ products }: { products: Product[] }) {
 }
 
 /**
- * Every set: its first piece, and on hover its second.
+ * Every set: its first piece, and on hover its second, in the set's color
+ * when it has one.
  */
 export function SetGrid({
   sets,
@@ -124,10 +144,10 @@ export function SetGrid({
           key={s.slug}
           href={`/shop/${s.slug}`}
           name={s.name}
-          first={s.products[0].images[0]}
-          second={s.products[1]?.images[0]}
+          first={s.pieces[0].images[0]}
+          second={s.pieces[1]?.images[0]}
           eager={eager && i < FIRST_ROW}
-          subline={`Set of ${s.products.length}`}
+          subline={`Set of ${s.pieces.length}`}
         />
       ))}
     </ul>

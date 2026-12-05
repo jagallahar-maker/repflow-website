@@ -8,11 +8,19 @@ import manifest from "@/public/shop/manifest.json";
  *   products: slug, name, category, images (display order), and optionally
  *     a description and variants ({name, images}: the color buttons on the
  *     product page, the first one on the card);
- *   sets: slug, name, products (slugs): pieces shown together at
- *     /shop/{set slug}.
+ *   sets: slug, name, products (slugs), and optionally a variant (a color
+ *     name, e.g. "White R"): pieces shown together at /shop/{set slug}, in
+ *     that color when there is one.
  * The images, their order, variants and descriptions come from the
  * manifest. This file adds what it doesn't have: the order of the
  * products, the names the shop already used, and extra lines.
+ *
+ * Exclusives (the manifest's "exclusive": true, e.g. the holiday Frosted R
+ * pieces) are display only: their own section at the top of /shop with an
+ * "Exclusive" badge, Coming soon like everything else, and their own page.
+ * They are never part of the line: PRODUCTS leaves them out, so anything
+ * that counts the line or will sell it (the email signup, a future "Shop
+ * all" or add to cart) starts from PRODUCTS and checks isSellable().
  *
  * To update the line: replace public/shop/ with the new store/ folder.
  * A product in the manifest but not in LINE still shows, at the end, under
@@ -30,12 +38,14 @@ type ManifestProduct = {
   images: string[];
   description?: string;
   variants?: { name: string; images: string[] }[];
+  exclusive?: boolean;
 };
 
 type ManifestSet = {
   slug: string;
   name: string;
   products: string[];
+  variant?: string;
 };
 
 type Manifest = {
@@ -53,6 +63,8 @@ export type ProductImage = {
 export type ProductVariant = {
   /** The button's label ("White R", "Lime R"). */
   name: string;
+  /** For links: "white-r" (/shop/{product}?variant=white-r). */
+  slug: string;
   images: ProductImage[];
 };
 
@@ -70,20 +82,41 @@ export type Product = {
    * (what the card shows), else all of them, in the manifest's order.
    */
   images: ProductImage[];
-  /** Two or more, or none. */
+  /**
+   * Two or more, or none: a product with one color has no buttons, and
+   * its images are that color's.
+   */
   variants: ProductVariant[];
+  /**
+   * Display only (the manifest's "exclusive": true): shown in Exclusives,
+   * never counted or sold. See isSellable.
+   */
+  exclusive: boolean;
+};
+
+/** One piece of a set, as the set shows it. */
+export type SetPiece = {
+  product: Product;
+  /** The set's color of this piece, when the set has one and the piece comes in it. */
+  variant?: ProductVariant;
+  /** That color's images, else the product's (as on its card). */
+  images: ProductImage[];
+  /** Its page, with the set's color selected: /shop/{slug}?variant=white-r. */
+  href: string;
 };
 
 export type ProductSet = {
   /** The manifest slug; also the page's URL, /shop/{slug}. */
   slug: string;
   name: string;
+  /** The set's color ("White R"), when it has one. */
+  variant?: string;
   /** Its pieces, in the manifest's order (at least two). */
-  products: Product[];
+  pieces: SetPiece[];
 };
 
 /**
- * Every mockup is a 1400px square JPEG (checked 2026-12-05: all 97). If a
+ * Every mockup is a 1400px square JPEG (checked 2026-12-05: all 149). If a
  * new batch comes in another size, give each image its own size here.
  */
 const IMAGE_SIZE = 1400;
@@ -117,6 +150,12 @@ const LINE: {
   // Tanks
   { slug: "muscle-tank-repflow-training", name: "Repflow Training Muscle Tank" },
   { slug: "tank-grind", name: "Grind Tank" },
+  { slug: "tank-strength" },
+  { slug: "tank-resilient" },
+  { slug: "tank-growth" },
+  { slug: "tank-results" },
+  { slug: "tank-progress" },
+  { slug: "tank-run" },
   { slug: "tank-crewneck-r" },
   { slug: "tank-boxy-french-terry-r" },
   {
@@ -139,11 +178,17 @@ const LINE: {
   { slug: "shorts-training-r" },
   // Women
   { slug: "leggings-r" },
+  { slug: "scrunch-leggings-r" },
   { slug: "biker-shorts-r" },
   { slug: "sports-bra-strappy" },
   { slug: "sports-bra-crossover" },
+  { slug: "halter-tank-r" },
+  { slug: "v-neck-tank-repflow-training" },
+  { slug: "crop-long-sleeve-repflow-training" },
   { slug: "yoga-jacket-r" },
+  { slug: "crop-jacket-r" },
   { slug: "yoga-shrug-r" },
+  { slug: "open-front-shrug-r" },
   { slug: "cropped-hoodie-nobody-cares" },
   { slug: "wide-leg-sweats-women-r" },
   { slug: "straight-leg-sweats-women-r" },
@@ -192,6 +237,14 @@ function image(
   };
 }
 
+/** "White R" → "white-r": a color in a link (?variant=white-r). */
+export function variantSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 function toProduct(
   entry: ManifestProduct,
   extra?: (typeof LINE)[number],
@@ -201,6 +254,7 @@ function toProduct(
     .filter((v) => v.images.length > 0)
     .map((v) => ({
       name: v.name,
+      slug: variantSlug(v.name),
       images: v.images.map((f) => image(entry.slug, name, f, v.name)),
     }));
   return {
@@ -209,11 +263,13 @@ function toProduct(
     category: entry.category,
     description: entry.description?.trim() || extra?.description,
     note: extra?.note,
+    // One color: its images, labeled with it, and no buttons.
     images:
-      variants.length > 1
+      variants.length > 0
         ? variants[0].images
         : entry.images.map((f) => image(entry.slug, name, f)),
     variants: variants.length > 1 ? variants : [],
+    exclusive: entry.exclusive === true,
   };
 }
 
@@ -222,7 +278,7 @@ const ENTRIES = MANIFEST.products.filter((e) => e.images.length > 0);
 const BY_MANIFEST_SLUG = new Map(ENTRIES.map((e) => [e.slug, e]));
 const LISTED = new Set(LINE.map((l) => l.slug));
 
-export const PRODUCTS: Product[] = [
+const ALL: Product[] = [
   ...LINE.flatMap((l) => {
     const entry = BY_MANIFEST_SLUG.get(l.slug);
     return entry ? [toProduct(entry, l)] : [];
@@ -230,7 +286,46 @@ export const PRODUCTS: Product[] = [
   ...ENTRIES.filter((e) => !LISTED.has(e.slug)).map((e) => toProduct(e)),
 ];
 
-const BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
+/**
+ * The line: every product that isn't an exclusive. "All pieces" on /shop,
+ * and what anything that counts or sells the line starts from.
+ */
+export const PRODUCTS: Product[] = ALL.filter((p) => !p.exclusive);
+
+/** The exclusives, in manifest order: display only. */
+export const EXCLUSIVES: Product[] = ALL.filter((p) => p.exclusive);
+
+/** Every product with a page (/shop/{slug}): exclusives first, then the line. */
+export const ALL_PRODUCTS: Product[] = [...EXCLUSIVES, ...PRODUCTS];
+
+/**
+ * Whether a product may be counted in the line or sold (a future "Shop
+ * all" or add to cart): never an exclusive.
+ */
+export function isSellable(p: Product): boolean {
+  return !p.exclusive;
+}
+
+const BY_SLUG = new Map(ALL_PRODUCTS.map((p) => [p.slug, p]));
+
+/**
+ * A set's piece. With the set's color: that color's images and a link that
+ * opens the product page on it. A piece that doesn't come in the color (or
+ * comes in one color only) shows its own images and links to its page.
+ */
+function toPiece(product: Product, color?: string): SetPiece {
+  const variant = color
+    ? product.variants.find((v) => v.slug === variantSlug(color))
+    : undefined;
+  return {
+    product,
+    variant,
+    images: variant?.images ?? product.images,
+    href: variant
+      ? `/shop/${product.slug}?variant=${variant.slug}`
+      : `/shop/${product.slug}`,
+  };
+}
 
 /**
  * The sets, with only the pieces that exist (a set needs two). A set's
@@ -241,11 +336,14 @@ export const SETS: ProductSet[] = (MANIFEST.sets ?? []).flatMap((s) => {
   if (BY_SLUG.has(s.slug)) {
     throw new Error(`Shop: set "${s.slug}" has a product's slug`);
   }
-  const products = s.products.flatMap((slug) => {
+  const color = s.variant?.trim() || undefined;
+  const pieces = s.products.flatMap((slug) => {
     const p = BY_SLUG.get(slug);
-    return p ? [p] : [];
+    return p ? [toPiece(p, color)] : [];
   });
-  return products.length >= 2 ? [{ slug: s.slug, name: s.name, products }] : [];
+  return pieces.length >= 2
+    ? [{ slug: s.slug, name: s.name, variant: color, pieces }]
+    : [];
 });
 
 const SET_BY_SLUG = new Map(SETS.map((s) => [s.slug, s]));
