@@ -30,7 +30,7 @@ const SITE_UPDATED = new Date("2026-12-02");
 const EXERCISES_UPDATED = new Date("2026-12-03");
 
 /** /shop and the product pages. */
-const SHOP_UPDATED = new Date("2026-12-05");
+const SHOP_UPDATED = new Date("2026-12-06");
 
 type Entry = {
   path: string;

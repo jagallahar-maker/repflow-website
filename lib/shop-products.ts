@@ -8,8 +8,8 @@ import { optionSlug, type VariantKey } from "@/lib/shop-variants";
  * per product (public/shop/{slug}/{file}) with only the images
  * manifest.json names, and manifest.json itself:
  *   products: slug, name, category, images (display order), and optionally
- *     a description, exclusive, and variants: {name, images, color?,
- *     style?} (e.g. color "Pink", style "White R"). The product page picks
+ *     a description, exclusive, and variants: {name, images, color?, hex?,
+ *     style?} (e.g. color "Pink" with hex "#f3b8cc", style "White R"). The product page picks
  *     a variant by style and color (lib/shop-variants.ts); variants with
  *     only a name get one row of buttons by name. The first variant is the
  *     default, and the card's.
@@ -17,9 +17,10 @@ import { optionSlug, type VariantKey } from "@/lib/shop-variants";
  *     no page of their own: each piece's page shows "Complete the set"
  *     with the others. The old set pages redirect to /shop
  *     (next.config.ts).
- * The images, their order, variants and descriptions come from the
- * manifest. This file adds what it doesn't have: the order of the
- * products, the names the shop already used, and extra lines.
+ * The names, images, their order, variants and descriptions come from the
+ * manifest: its name is the one used everywhere (cards, pages, titles,
+ * "Complete the set", alt text; Justin, 2026-12-06). This file adds only
+ * what it doesn't have: the order of the products and extra lines.
  *
  * Exclusives (the manifest's "exclusive": true, e.g. the holiday Frosted R
  * pieces) are display only: their own section at the top of /shop with an
@@ -134,43 +135,42 @@ const CATEGORY_ORDER: ShopCategory[] = [
 ];
 
 /**
- * Every mockup is a 1400px square JPEG (checked 2026-12-05: all 321). If a
+ * Every mockup is a 1400px square JPEG (checked 2026-12-06: all 341). If a
  * new batch comes in another size, give each image its own size here.
  */
 const IMAGE_SIZE = 1400;
 
 /**
- * The order within each category (the categories' order is above). The
- * products the shop opened with keep the names it used then (sweats-r
- * takes the manifest's new name, since the manifest renamed it); the rest
- * use the manifest's name. A description here is used only when the
+ * The order within each category (the categories' order is above). Names
+ * always come from the manifest. A description here is used only when the
  * manifest has none.
  */
 const LINE: {
   slug: string;
-  name?: string;
   description?: string;
   note?: { text: string; href: string };
 }[] = [
   // Tees
-  { slug: "tee-nobody-cares", name: "Nobody Cares / Train Harder Tee" },
+  { slug: "tee-nobody-cares" },
   { slug: "tee-dad-bod" },
-  { slug: "tee-strength", name: "Strength Tee" },
-  { slug: "tee-resilient", name: "Resilient Tee" },
-  { slug: "tee-growth", name: "Growth Tee" },
-  { slug: "tee-results", name: "Results Tee" },
-  { slug: "tee-progress", name: "Progress Tee" },
-  { slug: "tee-run", name: "Run Tee" },
+  { slug: "tee-strength" },
+  { slug: "tee-resilient" },
+  { slug: "tee-growth" },
+  { slug: "tee-results" },
+  { slug: "tee-progress" },
+  { slug: "tee-run" },
   { slug: "tee-only-competing" },
   { slug: "tee-echo-stack" },
   { slug: "tee-rir-0" },
   { slug: "tee-heavy-flow" },
-  { slug: "performance-tee-run", name: "Run Performance Tee" },
-  { slug: "performance-tee-r", name: "R Performance Tee" },
+  { slug: "tee-heavy-flow-pump-cover" },
+  { slug: "tee-lifting-division-pump-cover" },
+  { slug: "performance-tee-run" },
+  { slug: "performance-tee-r" },
   { slug: "polo-quarter-zip-r" },
   // Tanks
-  { slug: "muscle-tank-repflow-training", name: "Repflow Training Muscle Tank" },
-  { slug: "tank-grind", name: "Grind Tank" },
+  { slug: "muscle-tank-repflow-training" },
+  { slug: "tank-grind" },
   { slug: "tank-strength" },
   { slug: "tank-resilient" },
   { slug: "tank-growth" },
@@ -185,15 +185,8 @@ const LINE: {
     note: { text: "Veterans Crisis Line: call 988, press 1", href: "tel:988" },
   },
   // Hoodies
-  {
-    slug: "hoodie-heavyweight-repflow-training",
-    name: "Repflow Training Heavyweight Hoodie",
-  },
-  {
-    slug: "hoodie-performance-repflow-training",
-    name: "Repflow Training Performance Pullover",
-  },
-  { slug: "hoodie-gramps" },
+  { slug: "hoodie-heavyweight-repflow-training" },
+  { slug: "hoodie-performance-repflow-training" },
   { slug: "quarter-zip-r" },
   { slug: "jacket-soft-hooded-r" },
   // Bottoms
@@ -273,7 +266,7 @@ function toProduct(
   entry: ManifestProduct,
   extra?: (typeof LINE)[number],
 ): Product {
-  const name = extra?.name ?? entry.name;
+  const name = entry.name;
   const variants: ProductVariant[] = (entry.variants ?? [])
     .filter((v) => v.images.length > 0)
     .map((v) => {

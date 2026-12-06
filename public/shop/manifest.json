@@ -56,7 +56,7 @@
     },
     {
       "slug": "tee-nobody-cares",
-      "name": "Nobody Cares / Train Harder Tee",
+      "name": "Nobody Cares Heavyweight Tee",
       "category": "tees",
       "images": [
         "tee-nobody-cares-01-front.jpg",
@@ -138,7 +138,7 @@
     },
     {
       "slug": "tee-only-competing",
-      "name": "Only Competing Heavyweight Tee",
+      "name": "Only Competing With Myself Tee",
       "category": "tees",
       "images": [
         "tee-only-competing-01-back.jpg",
@@ -147,7 +147,7 @@
     },
     {
       "slug": "tee-echo-stack",
-      "name": "Echo Stack Heavyweight Tee",
+      "name": "Echo Stack Tee",
       "category": "tees",
       "images": [
         "tee-echo-stack-01-classic-black-front.jpg",
@@ -189,7 +189,7 @@
     },
     {
       "slug": "tee-rir-0",
-      "name": "RIR 0 Heavyweight Tee",
+      "name": "RIR 0 Tee",
       "category": "tees",
       "images": [
         "tee-rir-0-01-front.jpg",
@@ -198,16 +198,122 @@
     },
     {
       "slug": "polo-quarter-zip-r",
-      "name": "R Logo Quarter-Zip Golf Polo",
+      "name": "R Logo Golf Polo",
       "category": "tees",
       "images": [
-        "polo-quarter-zip-r-01-front.jpg",
-        "polo-quarter-zip-r-02-back.jpg"
+        "polo-quarter-zip-r-01-black-front.jpg",
+        "polo-quarter-zip-r-02-black-back.jpg",
+        "polo-quarter-zip-r-03-gray-blue-front.jpg",
+        "polo-quarter-zip-r-04-gray-blue-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "polo-quarter-zip-r-01-black-front.jpg",
+            "polo-quarter-zip-r-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Gray Blue",
+          "images": [
+            "polo-quarter-zip-r-03-gray-blue-front.jpg",
+            "polo-quarter-zip-r-04-gray-blue-back.jpg"
+          ],
+          "color": "Gray Blue",
+          "hex": "#6d747c"
+        }
+      ]
+    },
+    {
+      "slug": "tee-heavy-flow-pump-cover",
+      "name": "Heavy Flow Pump Cover",
+      "category": "tees",
+      "images": [
+        "tee-heavy-flow-pump-cover-01-black-back.jpg",
+        "tee-heavy-flow-pump-cover-02-black-front.jpg",
+        "tee-heavy-flow-pump-cover-03-gray-back.jpg",
+        "tee-heavy-flow-pump-cover-04-gray-front.jpg",
+        "tee-heavy-flow-pump-cover-05-army-green-back.jpg",
+        "tee-heavy-flow-pump-cover-06-army-green-front.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tee-heavy-flow-pump-cover-01-black-back.jpg",
+            "tee-heavy-flow-pump-cover-02-black-front.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Gray",
+          "images": [
+            "tee-heavy-flow-pump-cover-03-gray-back.jpg",
+            "tee-heavy-flow-pump-cover-04-gray-front.jpg"
+          ],
+          "color": "Gray",
+          "hex": "#8e8e8e"
+        },
+        {
+          "name": "Army Green",
+          "images": [
+            "tee-heavy-flow-pump-cover-05-army-green-back.jpg",
+            "tee-heavy-flow-pump-cover-06-army-green-front.jpg"
+          ],
+          "color": "Army Green",
+          "hex": "#4b5537"
+        }
+      ]
+    },
+    {
+      "slug": "tee-lifting-division-pump-cover",
+      "name": "Lifting Division Pump Cover",
+      "category": "tees",
+      "images": [
+        "tee-lifting-division-pump-cover-01-black-back.jpg",
+        "tee-lifting-division-pump-cover-02-black-front.jpg",
+        "tee-lifting-division-pump-cover-03-gray-back.jpg",
+        "tee-lifting-division-pump-cover-04-gray-front.jpg",
+        "tee-lifting-division-pump-cover-05-army-green-back.jpg",
+        "tee-lifting-division-pump-cover-06-army-green-front.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tee-lifting-division-pump-cover-01-black-back.jpg",
+            "tee-lifting-division-pump-cover-02-black-front.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Gray",
+          "images": [
+            "tee-lifting-division-pump-cover-03-gray-back.jpg",
+            "tee-lifting-division-pump-cover-04-gray-front.jpg"
+          ],
+          "color": "Gray",
+          "hex": "#8e8e8e"
+        },
+        {
+          "name": "Army Green",
+          "images": [
+            "tee-lifting-division-pump-cover-05-army-green-back.jpg",
+            "tee-lifting-division-pump-cover-06-army-green-front.jpg"
+          ],
+          "color": "Army Green",
+          "hex": "#4b5537"
+        }
       ]
     },
     {
       "slug": "tee-dad-bod",
-      "name": "Not a Dad Bod / Father Figure Tee",
+      "name": "Father Figure Tee",
       "category": "tees",
       "images": [
         "tee-dad-bod-01-classic-black-front.jpg",
@@ -238,7 +344,7 @@
     },
     {
       "slug": "tee-heavy-flow",
-      "name": "Heavy Flow Boxy Tee",
+      "name": "Heavy Flow Oversized Cropped Pump Cover",
       "category": "tees",
       "images": [
         "tee-heavy-flow-01-lime-r-black-back.jpg",
@@ -676,7 +782,7 @@
     },
     {
       "slug": "tank-est-2026",
-      "name": "Est. 2026 Boxy Raw Hem Tank",
+      "name": "Est. 2026 Boxy Tank",
       "category": "tanks",
       "images": [
         "tank-est-2026-01-black-front.jpg",
@@ -813,37 +919,6 @@
       ]
     },
     {
-      "slug": "hoodie-gramps",
-      "name": "Gramps Performance Hoodie",
-      "category": "hoodies",
-      "images": [
-        "hoodie-gramps-01-black-front.jpg",
-        "hoodie-gramps-02-black-back.jpg",
-        "hoodie-gramps-03-heather-gray-front.jpg",
-        "hoodie-gramps-04-heather-gray-back.jpg"
-      ],
-      "variants": [
-        {
-          "name": "Black",
-          "images": [
-            "hoodie-gramps-01-black-front.jpg",
-            "hoodie-gramps-02-black-back.jpg"
-          ],
-          "color": "Black",
-          "hex": "#111111"
-        },
-        {
-          "name": "Heather Gray",
-          "images": [
-            "hoodie-gramps-03-heather-gray-front.jpg",
-            "hoodie-gramps-04-heather-gray-back.jpg"
-          ],
-          "color": "Heather Gray",
-          "hex": "#8a8a8a"
-        }
-      ]
-    },
-    {
       "slug": "jacket-soft-hooded-r",
       "name": "R Logo Soft Hooded Jacket",
       "category": "hoodies",
@@ -960,7 +1035,7 @@
     },
     {
       "slug": "shorts-training-r",
-      "name": "R Logo 2-in-1 Training Shorts",
+      "name": "R Logo Training Shorts",
       "category": "bottoms",
       "images": [
         "shorts-training-r-01-black-front.jpg",
@@ -1253,7 +1328,7 @@
     },
     {
       "slug": "yoga-jacket-r",
-      "name": "R Logo Yoga Jacket",
+      "name": "R Logo Full-Zip Yoga Jacket",
       "category": "women",
       "images": [
         "yoga-jacket-r-01-lime-r-front.jpg",
@@ -1282,7 +1357,7 @@
     },
     {
       "slug": "yoga-shrug-r",
-      "name": "R Logo Yoga Shrug",
+      "name": "R Logo Long Sleeve Shrug",
       "category": "women",
       "images": [
         "yoga-shrug-r-01-lime-r-black-front.jpg",
@@ -1467,27 +1542,55 @@
       "name": "R Logo Women's Wide Leg Sweats",
       "category": "women",
       "images": [
-        "wide-leg-sweats-women-r-01-white-r-front.jpg",
-        "wide-leg-sweats-women-r-02-white-r-back.jpg",
-        "wide-leg-sweats-women-r-03-lime-r-front.jpg",
-        "wide-leg-sweats-women-r-04-lime-r-back.jpg"
+        "wide-leg-sweats-women-r-01-lime-r-black-front.jpg",
+        "wide-leg-sweats-women-r-02-lime-r-black-back.jpg",
+        "wide-leg-sweats-women-r-03-lime-r-heather-gray-front.jpg",
+        "wide-leg-sweats-women-r-04-lime-r-heather-gray-back.jpg",
+        "wide-leg-sweats-women-r-05-white-r-black-front.jpg",
+        "wide-leg-sweats-women-r-06-white-r-black-back.jpg",
+        "wide-leg-sweats-women-r-07-white-r-brown-front.jpg",
+        "wide-leg-sweats-women-r-08-white-r-brown-back.jpg"
       ],
       "variants": [
         {
-          "name": "White R",
+          "name": "Black / Lime R",
           "images": [
-            "wide-leg-sweats-women-r-01-white-r-front.jpg",
-            "wide-leg-sweats-women-r-02-white-r-back.jpg"
+            "wide-leg-sweats-women-r-01-lime-r-black-front.jpg",
+            "wide-leg-sweats-women-r-02-lime-r-black-back.jpg"
           ],
-          "style": "White R"
+          "style": "Lime R",
+          "color": "Black",
+          "hex": "#111111"
         },
         {
-          "name": "Lime R",
+          "name": "Heather Gray / Lime R",
           "images": [
-            "wide-leg-sweats-women-r-03-lime-r-front.jpg",
-            "wide-leg-sweats-women-r-04-lime-r-back.jpg"
+            "wide-leg-sweats-women-r-03-lime-r-heather-gray-front.jpg",
+            "wide-leg-sweats-women-r-04-lime-r-heather-gray-back.jpg"
           ],
-          "style": "Lime R"
+          "style": "Lime R",
+          "color": "Heather Gray",
+          "hex": "#8a8a8a"
+        },
+        {
+          "name": "Black / White R",
+          "images": [
+            "wide-leg-sweats-women-r-05-white-r-black-front.jpg",
+            "wide-leg-sweats-women-r-06-white-r-black-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Brown / White R",
+          "images": [
+            "wide-leg-sweats-women-r-07-white-r-brown-front.jpg",
+            "wide-leg-sweats-women-r-08-white-r-brown-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Brown",
+          "hex": "#5a4030"
         }
       ]
     },
@@ -1619,7 +1722,7 @@
     },
     {
       "slug": "open-front-shrug-r",
-      "name": "R Logo Open Front Yoga Shrug",
+      "name": "R Logo Open Front Shrug",
       "category": "women",
       "images": [
         "open-front-shrug-r-01-lime-r-black-back.jpg",
@@ -1703,8 +1806,8 @@
       "name": "R Logo Women's Straight Leg Sweats",
       "category": "women",
       "images": [
-        "straight-leg-sweats-women-r-01-front.jpg",
-        "straight-leg-sweats-women-r-02-back.jpg"
+        "straight-leg-sweats-women-r-01-black-front.jpg",
+        "straight-leg-sweats-women-r-02-black-back.jpg"
       ]
     },
     {
@@ -1838,7 +1941,7 @@
     },
     {
       "slug": "tank-baddie-paneling",
-      "name": "Repflow Baddie Paneling Tank",
+      "name": "Repflow Baddie Sports Tank",
       "category": "women",
       "images": [
         "tank-baddie-paneling-01-black-front.jpg",
@@ -1964,7 +2067,7 @@
     },
     {
       "slug": "kids-coach-jacket",
-      "name": "Repflow Kids Coach Jacket",
+      "name": "Kids Track Jacket",
       "category": "kids",
       "images": [
         "kids-coach-jacket-01-black-front.jpg",
@@ -1973,7 +2076,7 @@
     },
     {
       "slug": "kids-track-pants",
-      "name": "Repflow Kids Track Pants",
+      "name": "Kids Track Pants",
       "category": "kids",
       "images": [
         "kids-track-pants-01-black-front.jpg",
@@ -2062,12 +2165,34 @@
       "slug": "kids-crewneck-frosted-r",
       "name": "Kids Frosted R Crewneck",
       "category": "exclusive",
-      "exclusive": true,
       "images": [
-        "kids-crewneck-frosted-r-01-front.jpg",
-        "kids-crewneck-frosted-r-02-back.jpg"
+        "kids-crewneck-frosted-r-01-black-front.jpg",
+        "kids-crewneck-frosted-r-02-black-back.jpg",
+        "kids-crewneck-frosted-r-03-flower-gray-front.jpg",
+        "kids-crewneck-frosted-r-04-flower-gray-back.jpg"
       ],
-      "description": "Holiday exclusive. A limited piece made for the Repflow family."
+      "description": "Holiday exclusive. A limited piece made for the Repflow family.",
+      "exclusive": true,
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "kids-crewneck-frosted-r-01-black-front.jpg",
+            "kids-crewneck-frosted-r-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "kids-crewneck-frosted-r-03-flower-gray-front.jpg",
+            "kids-crewneck-frosted-r-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
+        }
+      ]
     }
   ],
   "sets": [
