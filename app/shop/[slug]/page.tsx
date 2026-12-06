@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import CompleteTheSet, { type SetCards } from "@/components/shop/CompleteTheSet";
 import NotifyForm from "@/components/shop/NotifyForm";
 import { ProductImagesFromAddress } from "@/components/shop/ProductImages";
-import { SHOP_STORE_URL } from "@/lib/app-links";
 import {
   ALL_PRODUCTS,
   productBySlug,
@@ -20,8 +19,9 @@ import type { VariantKey } from "@/lib/shop-variants";
  * when it's in a set. ?style=white-r&color=pink opens it on that variant;
  * that's the same page, so it keeps the product's canonical URL. Sets have
  * no pages any more: the old ones redirect to /shop (next.config.ts).
- * Nothing is sold here, so there's no price and no buy button; an early
- * access piece links to the store (shop.repflow.fitness) instead.
+ * Nothing is sold here, so there's no price and no buy button; a Drop 01
+ * piece keeps its page here (for search engines) and its "Shop now" goes
+ * to the same piece on the store (shop.repflow.fitness).
  */
 
 export const dynamicParams = false;
@@ -40,9 +40,9 @@ export async function generateMetadata({
   if (!p) return {};
   return {
     title: p.name,
-    // Early access pieces are on the store now: the name and that, only.
-    description: p.earlyAccess
-      ? `${p.name}. Available now in early access from Repflow.`
+    // Drop 01 pieces are on the store now: the name and that, only.
+    description: p.storeUrl
+      ? `${p.name}. Available now from Repflow.`
       : [
           p.description,
           `${p.name}, from Repflow apparel. Coming soon: leave your email to hear when it drops.`,
@@ -54,8 +54,8 @@ export async function generateMetadata({
 }
 
 /**
- * Coming soon, or Early access for a piece released to friends and family;
- * and Exclusive for a display-only exclusive.
+ * Coming soon, or Available now for a Drop 01 piece; and Exclusive for a
+ * display-only exclusive.
  */
 function Status({ product: p }: { product: Product }) {
   return (
@@ -66,7 +66,7 @@ function Status({ product: p }: { product: Product }) {
         </span>
       ) : null}
       <span className="inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">
-        {p.earlyAccess ? "Early access" : "Coming soon"}
+        {p.storeUrl ? "Available now" : "Coming soon"}
       </span>
     </div>
   );
@@ -148,13 +148,13 @@ export default async function ShopItemPage({
               </h1>
               <Description product={p} />
 
-              {p.earlyAccess ? (
-                // Friends and family early access: sold on the store.
+              {p.storeUrl ? (
+                // Drop 01: this piece's page on the store.
                 <a
-                  href={SHOP_STORE_URL}
+                  href={p.storeUrl}
                   className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-bold text-black transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
-                  Shop with access code
+                  Shop now
                 </a>
               ) : null}
 
@@ -164,9 +164,7 @@ export default async function ShopItemPage({
 
               <p className="mt-8 text-sm text-zinc-600">
                 Mockups. The final piece may differ.{" "}
-                {p.earlyAccess
-                  ? "Available now with an early access code."
-                  : "Not for sale yet."}
+                {p.storeUrl ? "Available now." : "Not for sale yet."}
               </p>
 
               {/* Under the details: the other pieces of its sets, in the

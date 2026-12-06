@@ -29,9 +29,11 @@ import { optionSlug, type VariantKey } from "@/lib/shop-variants";
  * that counts the line or will sell it (the email signup, a future "Shop
  * all" or add to cart) starts from PRODUCTS and checks isSellable().
  *
- * Early access (EARLY_ACCESS below): the pieces released to friends and
- * family on the store (shop.repflow.fitness, with a code). Their card and
- * page say "Early access" in place of Coming soon and link to the store.
+ * Drop 01 (AVAILABLE_NOW below): the pieces on sale on the store
+ * (shop.repflow.fitness). Their card says "Available now" in place of
+ * Coming soon and links straight to the piece on the store; their page
+ * stays here (for search engines) with a "Shop now" button to the same
+ * store page. /shop lists them first.
  *
  * To update the line: copy the new store/ folder's manifest.json and the
  * images it names into public/shop/. A product in the manifest but not in
@@ -39,9 +41,9 @@ import { optionSlug, type VariantKey } from "@/lib/shop-variants";
  * A product in LINE but not in the manifest doesn't show (there are no
  * images for it).
  *
- * No prices here on purpose. Nothing is sold on this site (early access
- * pieces are sold on the store), and a price in the data is a price that
- * leaks onto the page by accident.
+ * No prices here on purpose. Nothing is sold on this site (Drop 01 is
+ * sold on the store), and a price in the data is a price that leaks onto
+ * the page by accident.
  */
 
 type ManifestVariant = {
@@ -109,8 +111,11 @@ export type Product = {
    * never counted or sold. See isSellable.
    */
   exclusive: boolean;
-  /** Released for friends and family early access (EARLY_ACCESS). */
-  earlyAccess: boolean;
+  /**
+   * Drop 01 (AVAILABLE_NOW): the piece's page on the store. None = Coming
+   * soon.
+   */
+  storeUrl?: string;
 };
 
 /** Pieces that go together; shown as "Complete the set" on each piece's page. */
@@ -148,19 +153,25 @@ const CATEGORY_ORDER: ShopCategory[] = [
 const IMAGE_SIZE = 1400;
 
 /**
- * Released for friends and family early access (Justin, 2026-12-06): on
- * the store at shop.repflow.fitness with a code. Everything else stays
- * Coming soon. A slug here that isn't in the manifest, or is an exclusive
- * (display only), fails the build.
+ * Drop 01, on sale on the store (Justin, 2026-12-06): each piece and its
+ * product page there. Everything else stays Coming soon. A slug here that
+ * isn't in the manifest, is an exclusive (display only), or a link that
+ * isn't a product on the store fails the build.
  */
-const EARLY_ACCESS = new Set([
-  "tee-strength",
-  "tee-nobody-cares",
-  "tank-crewneck-r",
-  "hoodie-heavyweight-repflow-training",
-  "cropped-hoodie-nobody-cares",
-  "wide-leg-sweats-women-r",
-]);
+const AVAILABLE_NOW: Record<string, string> = {
+  "tee-strength":
+    "https://shop.repflow.fitness/products/heavyweight-drop-shoulder-cotton-t-shirt-9",
+  "tee-nobody-cares":
+    "https://shop.repflow.fitness/products/heavyweight-drop-shoulder-cotton-t-shirt-5",
+  "tank-crewneck-r":
+    "https://shop.repflow.fitness/products/men-s-solid-color-crewneck-tank-top",
+  "hoodie-heavyweight-repflow-training":
+    "https://shop.repflow.fitness/products/essential-boxy-heavyweight-drop-shoulder-hoodie",
+  "cropped-hoodie-nobody-cares":
+    "https://shop.repflow.fitness/products/essential-cropped-hoodie",
+  "wide-leg-sweats-women-r":
+    "https://shop.repflow.fitness/products/women-s-wide-leg-sweatpants",
+};
 
 /**
  * The order within each category (the categories' order is above). Names
@@ -321,7 +332,7 @@ function toProduct(
         : entry.images.map((f) => image(entry.slug, name, f)),
     variants,
     exclusive: entry.exclusive === true,
-    earlyAccess: EARLY_ACCESS.has(entry.slug),
+    storeUrl: AVAILABLE_NOW[entry.slug],
   };
 }
 
@@ -361,14 +372,18 @@ for (const p of ALL) {
   if (p.slug === "sets" || p.slug.startsWith("set-")) {
     throw new Error(`Shop: product "${p.slug}" is under the set redirect`);
   }
-  if (p.earlyAccess && p.exclusive) {
-    throw new Error(`Shop: "${p.slug}" is an exclusive (display only), not early access`);
+  if (p.storeUrl && p.exclusive) {
+    throw new Error(`Shop: "${p.slug}" is an exclusive (display only), not on sale`);
   }
 }
-// A typo in EARLY_ACCESS would quietly leave a released piece on Coming soon.
-for (const slug of EARLY_ACCESS) {
+// A typo in AVAILABLE_NOW would quietly leave a piece on Coming soon, or
+// send people somewhere that isn't the piece on the store.
+for (const [slug, url] of Object.entries(AVAILABLE_NOW)) {
   if (!ALL.some((p) => p.slug === slug)) {
-    throw new Error(`Shop: early access "${slug}" isn't in the manifest`);
+    throw new Error(`Shop: available "${slug}" isn't in the manifest`);
+  }
+  if (!/^https:\/\/shop\.repflow\.fitness\/products\/[a-z0-9-]+$/.test(url)) {
+    throw new Error(`Shop: "${slug}" links to ${url}, not a product on the store`);
   }
 }
 

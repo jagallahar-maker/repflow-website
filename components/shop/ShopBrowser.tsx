@@ -7,6 +7,14 @@ import type { ShopCategory } from "@/lib/shop-products";
 
 const ALL = "all";
 
+/**
+ * Drop 01 (on sale on the store) first, then everything else in its order
+ * (Justin, 2026-12-06).
+ */
+function availableFirst(cards: ShopCardData[]): ShopCardData[] {
+  return [...cards.filter((c) => c.storeUrl), ...cards.filter((c) => !c.storeUrl)];
+}
+
 function Heading({ children }: { children: React.ReactNode }) {
   return <h2 className="text-2xl font-black tracking-tight">{children}</h2>;
 }
@@ -14,7 +22,8 @@ function Heading({ children }: { children: React.ReactNode }) {
 /**
  * The filters (All, then each category in order) and the cards. All shows
  * Exclusives (display only) above All pieces; a category shows its cards,
- * exclusives included under their own category.
+ * exclusives included under their own category. In each grid the Drop 01
+ * pieces come first.
  */
 function Browser({
   categories,
@@ -66,8 +75,10 @@ function Browser({
             <Heading>{category.label}</Heading>
             <div className="mt-6">
               <ProductGrid
-                cards={[...exclusives, ...products].filter(
-                  (c) => c.category === category.slug,
+                cards={availableFirst(
+                  [...exclusives, ...products].filter(
+                    (c) => c.category === category.slug,
+                  ),
                 )}
                 eager
               />
@@ -85,7 +96,10 @@ function Browser({
             ) : null}
             <Heading>All pieces</Heading>
             <div className="mt-6">
-              <ProductGrid cards={products} eager={exclusives.length === 0} />
+              <ProductGrid
+                cards={availableFirst(products)}
+                eager={exclusives.length === 0}
+              />
             </div>
           </>
         )}
