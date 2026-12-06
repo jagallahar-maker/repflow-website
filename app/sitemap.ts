@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { EXERCISE_CATALOG } from "@/lib/exercise-catalog";
-import { ALL_PRODUCTS, SETS } from "@/lib/shop-products";
+import { ALL_PRODUCTS } from "@/lib/shop-products";
 
 /**
  * The site's sitemap, served at /sitemap.xml. app/robots.ts points at it.
@@ -17,8 +17,9 @@ import { ALL_PRODUCTS, SETS } from "@/lib/shop-products";
  * Then one entry per exercise in lib/exercise-catalog.ts (/exercises/{id}).
  * Bump EXERCISES_UPDATED when the catalog is regenerated.
  *
- * Then one per apparel product and set (/shop/{slug}, lib/shop-products.ts).
- * Bump SHOP_UPDATED when public/shop/ gets new mockups.
+ * Then one per apparel product (/shop/{slug}, lib/shop-products.ts; sets
+ * have no pages, and a ?style= / ?color= link is the same page). Bump
+ * SHOP_UPDATED when public/shop/ gets new mockups.
  */
 
 const BASE = "https://www.repflow.fitness";
@@ -70,7 +71,7 @@ const EXERCISES: Entry[] = EXERCISE_CATALOG.map((e) => ({
   updated: EXERCISES_UPDATED,
 }));
 
-const SHOP: Entry[] = [...SETS, ...ALL_PRODUCTS].map((p) => ({
+const SHOP: Entry[] = ALL_PRODUCTS.map((p) => ({
   path: `/shop/${p.slug}`,
   priority: 0.5,
   changeFrequency: "monthly",

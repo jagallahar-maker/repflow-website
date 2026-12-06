@@ -68,8 +68,28 @@
       "name": "Run Performance Tee",
       "category": "tees",
       "images": [
-        "performance-tee-run-01-front.jpg",
-        "performance-tee-run-02-back.jpg"
+        "performance-tee-run-01-black-front.jpg",
+        "performance-tee-run-02-black-back.jpg",
+        "performance-tee-run-03-flecking-gray-front.jpg",
+        "performance-tee-run-04-flecking-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "performance-tee-run-01-black-front.jpg",
+            "performance-tee-run-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flecking Gray",
+          "images": [
+            "performance-tee-run-03-flecking-gray-front.jpg",
+            "performance-tee-run-04-flecking-gray-back.jpg"
+          ],
+          "color": "Flecking Gray"
+        }
       ]
     },
     {
@@ -77,8 +97,157 @@
       "name": "R Logo Performance Tee",
       "category": "tees",
       "images": [
-        "performance-tee-r-01-front.jpg",
-        "performance-tee-r-02-back.jpg"
+        "performance-tee-r-01-black-front.jpg",
+        "performance-tee-r-02-black-back.jpg",
+        "performance-tee-r-03-flecking-gray-front.jpg",
+        "performance-tee-r-04-flecking-gray-back.jpg",
+        "performance-tee-r-05-white-front.jpg",
+        "performance-tee-r-06-white-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "performance-tee-r-01-black-front.jpg",
+            "performance-tee-r-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flecking Gray",
+          "images": [
+            "performance-tee-r-03-flecking-gray-front.jpg",
+            "performance-tee-r-04-flecking-gray-back.jpg"
+          ],
+          "color": "Flecking Gray"
+        },
+        {
+          "name": "White",
+          "images": [
+            "performance-tee-r-05-white-front.jpg",
+            "performance-tee-r-06-white-back.jpg"
+          ],
+          "color": "White"
+        }
+      ]
+    },
+    {
+      "slug": "tee-only-competing",
+      "name": "Only Competing Heavyweight Tee",
+      "category": "tees",
+      "images": [
+        "tee-only-competing-01-back.jpg",
+        "tee-only-competing-02-front.jpg"
+      ]
+    },
+    {
+      "slug": "tee-echo-stack",
+      "name": "Echo Stack Heavyweight Tee",
+      "category": "tees",
+      "images": [
+        "tee-echo-stack-01-classic-black-front.jpg",
+        "tee-echo-stack-02-classic-black-back.jpg",
+        "tee-echo-stack-03-light-gray-front.jpg",
+        "tee-echo-stack-04-light-gray-back.jpg",
+        "tee-echo-stack-05-lucent-white-front.jpg",
+        "tee-echo-stack-06-lucent-white-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Classic Black",
+          "images": [
+            "tee-echo-stack-01-classic-black-front.jpg",
+            "tee-echo-stack-02-classic-black-back.jpg"
+          ],
+          "color": "Classic Black"
+        },
+        {
+          "name": "Light Gray",
+          "images": [
+            "tee-echo-stack-03-light-gray-front.jpg",
+            "tee-echo-stack-04-light-gray-back.jpg"
+          ],
+          "color": "Light Gray"
+        },
+        {
+          "name": "Lucent White",
+          "images": [
+            "tee-echo-stack-05-lucent-white-front.jpg",
+            "tee-echo-stack-06-lucent-white-back.jpg"
+          ],
+          "color": "Lucent White"
+        }
+      ]
+    },
+    {
+      "slug": "tee-rir-0",
+      "name": "RIR 0 Heavyweight Tee",
+      "category": "tees",
+      "images": [
+        "tee-rir-0-01-front.jpg",
+        "tee-rir-0-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "polo-quarter-zip-r",
+      "name": "R Logo Quarter-Zip Golf Polo",
+      "category": "tees",
+      "images": [
+        "polo-quarter-zip-r-01-front.jpg",
+        "polo-quarter-zip-r-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tee-heavy-flow",
+      "name": "Heavy Flow Boxy Tee",
+      "category": "tees",
+      "images": [
+        "tee-heavy-flow-01-lime-r-black-back.jpg",
+        "tee-heavy-flow-02-lime-r-black-front.jpg",
+        "tee-heavy-flow-03-lime-r-apricot-back.jpg",
+        "tee-heavy-flow-04-lime-r-apricot-front.jpg",
+        "tee-heavy-flow-05-white-r-black-back.jpg",
+        "tee-heavy-flow-06-white-r-black-front.jpg",
+        "tee-heavy-flow-07-white-r-apricot-back.jpg",
+        "tee-heavy-flow-08-white-r-apricot-front.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black / Lime R",
+          "images": [
+            "tee-heavy-flow-01-lime-r-black-back.jpg",
+            "tee-heavy-flow-02-lime-r-black-front.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
+        },
+        {
+          "name": "Apricot / Lime R",
+          "images": [
+            "tee-heavy-flow-03-lime-r-apricot-back.jpg",
+            "tee-heavy-flow-04-lime-r-apricot-front.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Apricot"
+        },
+        {
+          "name": "Black / White R",
+          "images": [
+            "tee-heavy-flow-05-white-r-black-back.jpg",
+            "tee-heavy-flow-06-white-r-black-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Apricot / White R",
+          "images": [
+            "tee-heavy-flow-07-white-r-apricot-back.jpg",
+            "tee-heavy-flow-08-white-r-apricot-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Apricot"
+        }
       ]
     },
     {
@@ -86,8 +255,28 @@
       "name": "Grind Performance Tank",
       "category": "tanks",
       "images": [
-        "tank-grind-01-front.jpg",
-        "tank-grind-02-back.jpg"
+        "tank-grind-01-black-front.jpg",
+        "tank-grind-02-black-back.jpg",
+        "tank-grind-03-flower-gray-front.jpg",
+        "tank-grind-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-grind-01-black-front.jpg",
+            "tank-grind-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "tank-grind-03-flower-gray-front.jpg",
+            "tank-grind-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
       ]
     },
     {
@@ -95,8 +284,355 @@
       "name": "Repflow Training Muscle Tank",
       "category": "tanks",
       "images": [
-        "muscle-tank-repflow-training-01-front.jpg",
-        "muscle-tank-repflow-training-02-back.jpg"
+        "muscle-tank-repflow-training-01-black-front.jpg",
+        "muscle-tank-repflow-training-02-black-back.jpg",
+        "muscle-tank-repflow-training-03-dark-gray-front.jpg",
+        "muscle-tank-repflow-training-04-dark-gray-back.jpg",
+        "muscle-tank-repflow-training-05-blue-front.jpg",
+        "muscle-tank-repflow-training-06-blue-back.jpg",
+        "muscle-tank-repflow-training-07-coffee-front.jpg",
+        "muscle-tank-repflow-training-08-coffee-back.jpg",
+        "muscle-tank-repflow-training-09-pink-front.jpg",
+        "muscle-tank-repflow-training-10-pink-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "muscle-tank-repflow-training-01-black-front.jpg",
+            "muscle-tank-repflow-training-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Dark Gray",
+          "images": [
+            "muscle-tank-repflow-training-03-dark-gray-front.jpg",
+            "muscle-tank-repflow-training-04-dark-gray-back.jpg"
+          ],
+          "color": "Dark Gray"
+        },
+        {
+          "name": "Blue",
+          "images": [
+            "muscle-tank-repflow-training-05-blue-front.jpg",
+            "muscle-tank-repflow-training-06-blue-back.jpg"
+          ],
+          "color": "Blue"
+        },
+        {
+          "name": "Coffee",
+          "images": [
+            "muscle-tank-repflow-training-07-coffee-front.jpg",
+            "muscle-tank-repflow-training-08-coffee-back.jpg"
+          ],
+          "color": "Coffee"
+        },
+        {
+          "name": "Pink",
+          "images": [
+            "muscle-tank-repflow-training-09-pink-front.jpg",
+            "muscle-tank-repflow-training-10-pink-back.jpg"
+          ],
+          "color": "Pink"
+        }
+      ]
+    },
+    {
+      "slug": "tank-crewneck-r",
+      "name": "R Logo Crewneck Tank",
+      "category": "tanks",
+      "images": [
+        "tank-crewneck-r-01-lime-r-black-front.jpg",
+        "tank-crewneck-r-02-lime-r-black-back.jpg",
+        "tank-crewneck-r-03-lime-r-flower-gray-front.jpg",
+        "tank-crewneck-r-04-lime-r-flower-gray-back.jpg",
+        "tank-crewneck-r-05-white-r-black-front.jpg",
+        "tank-crewneck-r-06-white-r-black-back.jpg",
+        "tank-crewneck-r-07-white-r-flower-gray-front.jpg",
+        "tank-crewneck-r-08-white-r-flower-gray-back.jpg",
+        "tank-crewneck-r-09-white-r-light-blue-front.jpg",
+        "tank-crewneck-r-10-white-r-light-blue-back.jpg",
+        "tank-crewneck-r-11-white-r-apricot-front.jpg",
+        "tank-crewneck-r-12-white-r-apricot-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black / Lime R",
+          "images": [
+            "tank-crewneck-r-01-lime-r-black-front.jpg",
+            "tank-crewneck-r-02-lime-r-black-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray / Lime R",
+          "images": [
+            "tank-crewneck-r-03-lime-r-flower-gray-front.jpg",
+            "tank-crewneck-r-04-lime-r-flower-gray-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Flower Gray"
+        },
+        {
+          "name": "Black / White R",
+          "images": [
+            "tank-crewneck-r-05-white-r-black-front.jpg",
+            "tank-crewneck-r-06-white-r-black-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray / White R",
+          "images": [
+            "tank-crewneck-r-07-white-r-flower-gray-front.jpg",
+            "tank-crewneck-r-08-white-r-flower-gray-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Flower Gray"
+        },
+        {
+          "name": "Light Blue / White R",
+          "images": [
+            "tank-crewneck-r-09-white-r-light-blue-front.jpg",
+            "tank-crewneck-r-10-white-r-light-blue-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Light Blue"
+        },
+        {
+          "name": "Apricot / White R",
+          "images": [
+            "tank-crewneck-r-11-white-r-apricot-front.jpg",
+            "tank-crewneck-r-12-white-r-apricot-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Apricot"
+        }
+      ]
+    },
+    {
+      "slug": "tank-boxy-french-terry-r",
+      "name": "R Logo French Terry Boxy Tank",
+      "category": "tanks",
+      "images": [
+        "tank-boxy-french-terry-r-01-black-front.jpg",
+        "tank-boxy-french-terry-r-02-black-back.jpg",
+        "tank-boxy-french-terry-r-03-gray-front.jpg",
+        "tank-boxy-french-terry-r-04-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-boxy-french-terry-r-01-black-front.jpg",
+            "tank-boxy-french-terry-r-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Gray",
+          "images": [
+            "tank-boxy-french-terry-r-03-gray-front.jpg",
+            "tank-boxy-french-terry-r-04-gray-back.jpg"
+          ],
+          "color": "Gray"
+        }
+      ]
+    },
+    {
+      "slug": "tank-growth",
+      "name": "Growth Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-growth-01-black-front.jpg",
+        "tank-growth-02-black-back.jpg",
+        "tank-growth-03-flower-gray-front.jpg",
+        "tank-growth-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-growth-01-black-front.jpg",
+            "tank-growth-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "tank-growth-03-flower-gray-front.jpg",
+            "tank-growth-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
+      ]
+    },
+    {
+      "slug": "tank-resilient",
+      "name": "Resilient Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-resilient-01-black-front.jpg",
+        "tank-resilient-02-black-back.jpg",
+        "tank-resilient-03-flower-gray-front.jpg",
+        "tank-resilient-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-resilient-01-black-front.jpg",
+            "tank-resilient-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "tank-resilient-03-flower-gray-front.jpg",
+            "tank-resilient-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
+      ]
+    },
+    {
+      "slug": "tank-strength",
+      "name": "Strength Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-strength-01-black-front.jpg",
+        "tank-strength-02-black-back.jpg",
+        "tank-strength-03-flower-gray-front.jpg",
+        "tank-strength-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-strength-01-black-front.jpg",
+            "tank-strength-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "tank-strength-03-flower-gray-front.jpg",
+            "tank-strength-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
+      ]
+    },
+    {
+      "slug": "tank-results",
+      "name": "Results Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-results-01-black-front.jpg",
+        "tank-results-02-black-back.jpg",
+        "tank-results-03-flower-gray-front.jpg",
+        "tank-results-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-results-01-black-front.jpg",
+            "tank-results-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "tank-results-03-flower-gray-front.jpg",
+            "tank-results-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
+      ]
+    },
+    {
+      "slug": "tank-progress",
+      "name": "Progress Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-progress-01-front.jpg",
+        "tank-progress-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tank-run",
+      "name": "Run Performance Tank",
+      "category": "tanks",
+      "images": [
+        "tank-run-01-black-front.jpg",
+        "tank-run-02-black-back.jpg",
+        "tank-run-03-flower-gray-front.jpg",
+        "tank-run-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-run-01-black-front.jpg",
+            "tank-run-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "tank-run-03-flower-gray-front.jpg",
+            "tank-run-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
+      ]
+    },
+    {
+      "slug": "tank-17-7",
+      "name": "17.7 Veteran Tank",
+      "category": "tanks",
+      "images": [
+        "tank-17-7-01-front.jpg",
+        "tank-17-7-02-back.jpg"
+      ],
+      "description": "17.7 veterans die by suicide every day (VA, 2024 data). The back carries the Veterans Crisis Line: call 988 and press 1."
+    },
+    {
+      "slug": "tank-est-2026",
+      "name": "Est. 2026 Boxy Raw Hem Tank",
+      "category": "tanks",
+      "images": [
+        "tank-est-2026-01-black-front.jpg",
+        "tank-est-2026-02-black-back.jpg",
+        "tank-est-2026-03-flower-gray-front.jpg",
+        "tank-est-2026-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-est-2026-01-black-front.jpg",
+            "tank-est-2026-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "tank-est-2026-03-flower-gray-front.jpg",
+            "tank-est-2026-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
       ]
     },
     {
@@ -104,8 +640,28 @@
       "name": "Repflow Training Heavyweight Hoodie",
       "category": "hoodies",
       "images": [
-        "hoodie-heavyweight-repflow-training-01-front.jpg",
-        "hoodie-heavyweight-repflow-training-02-back.jpg"
+        "hoodie-heavyweight-repflow-training-01-black-front.jpg",
+        "hoodie-heavyweight-repflow-training-02-black-back.jpg",
+        "hoodie-heavyweight-repflow-training-03-medium-gray-front.jpg",
+        "hoodie-heavyweight-repflow-training-04-medium-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "hoodie-heavyweight-repflow-training-01-black-front.jpg",
+            "hoodie-heavyweight-repflow-training-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Medium Gray",
+          "images": [
+            "hoodie-heavyweight-repflow-training-03-medium-gray-front.jpg",
+            "hoodie-heavyweight-repflow-training-04-medium-gray-back.jpg"
+          ],
+          "color": "Medium Gray"
+        }
       ]
     },
     {
@@ -113,8 +669,28 @@
       "name": "Repflow Training Performance Hoodie",
       "category": "hoodies",
       "images": [
-        "hoodie-performance-repflow-training-01-front.jpg",
-        "hoodie-performance-repflow-training-02-back.jpg"
+        "hoodie-performance-repflow-training-01-black-front.jpg",
+        "hoodie-performance-repflow-training-02-black-back.jpg",
+        "hoodie-performance-repflow-training-03-heather-gray-front.jpg",
+        "hoodie-performance-repflow-training-04-heather-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "hoodie-performance-repflow-training-01-black-front.jpg",
+            "hoodie-performance-repflow-training-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Heather Gray",
+          "images": [
+            "hoodie-performance-repflow-training-03-heather-gray-front.jpg",
+            "hoodie-performance-repflow-training-04-heather-gray-back.jpg"
+          ],
+          "color": "Heather Gray"
+        }
       ]
     },
     {
@@ -122,25 +698,98 @@
       "name": "R Logo Quarter-Zip",
       "category": "hoodies",
       "images": [
-        "quarter-zip-r-01-front.jpg",
-        "quarter-zip-r-02-back.jpg",
-        "quarter-zip-r-03-front-white.jpg",
-        "quarter-zip-r-04-back-white.jpg"
+        "quarter-zip-r-01-lime-r-black-front.jpg",
+        "quarter-zip-r-02-lime-r-black-back.jpg",
+        "quarter-zip-r-03-lime-r-white-front.jpg",
+        "quarter-zip-r-04-lime-r-white-back.jpg",
+        "quarter-zip-r-05-white-r-black-front.jpg",
+        "quarter-zip-r-06-white-r-black-back.jpg"
       ],
       "variants": [
         {
-          "name": "Lime R",
+          "name": "Black / Lime R",
           "images": [
-            "quarter-zip-r-01-front.jpg",
-            "quarter-zip-r-02-back.jpg"
-          ]
+            "quarter-zip-r-01-lime-r-black-front.jpg",
+            "quarter-zip-r-02-lime-r-black-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
         },
         {
-          "name": "White R",
+          "name": "White / Lime R",
           "images": [
-            "quarter-zip-r-03-front-white.jpg",
-            "quarter-zip-r-04-back-white.jpg"
-          ]
+            "quarter-zip-r-03-lime-r-white-front.jpg",
+            "quarter-zip-r-04-lime-r-white-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "White"
+        },
+        {
+          "name": "Black / White R",
+          "images": [
+            "quarter-zip-r-05-white-r-black-front.jpg",
+            "quarter-zip-r-06-white-r-black-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        }
+      ]
+    },
+    {
+      "slug": "hoodie-gramps",
+      "name": "Gramps Performance Hoodie",
+      "category": "hoodies",
+      "images": [
+        "hoodie-gramps-01-black-front.jpg",
+        "hoodie-gramps-02-black-back.jpg",
+        "hoodie-gramps-03-heather-gray-front.jpg",
+        "hoodie-gramps-04-heather-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "hoodie-gramps-01-black-front.jpg",
+            "hoodie-gramps-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Heather Gray",
+          "images": [
+            "hoodie-gramps-03-heather-gray-front.jpg",
+            "hoodie-gramps-04-heather-gray-back.jpg"
+          ],
+          "color": "Heather Gray"
+        }
+      ]
+    },
+    {
+      "slug": "jacket-soft-hooded-r",
+      "name": "R Logo Soft Hooded Jacket",
+      "category": "hoodies",
+      "images": [
+        "jacket-soft-hooded-r-01-dark-gray-front.jpg",
+        "jacket-soft-hooded-r-02-dark-gray-back.jpg",
+        "jacket-soft-hooded-r-03-light-gray-front.jpg",
+        "jacket-soft-hooded-r-04-light-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Dark Gray",
+          "images": [
+            "jacket-soft-hooded-r-01-dark-gray-front.jpg",
+            "jacket-soft-hooded-r-02-dark-gray-back.jpg"
+          ],
+          "color": "Dark Gray"
+        },
+        {
+          "name": "Light Gray",
+          "images": [
+            "jacket-soft-hooded-r-03-light-gray-front.jpg",
+            "jacket-soft-hooded-r-04-light-gray-back.jpg"
+          ],
+          "color": "Light Gray"
         }
       ]
     },
@@ -149,8 +798,126 @@
       "name": "R Logo Wide Leg Sweats",
       "category": "bottoms",
       "images": [
-        "sweats-r-01-front.jpg",
-        "sweats-r-02-back.jpg"
+        "sweats-r-01-black-front.jpg",
+        "sweats-r-02-black-back.jpg",
+        "sweats-r-03-white-front.jpg",
+        "sweats-r-04-white-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "sweats-r-01-black-front.jpg",
+            "sweats-r-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "White",
+          "images": [
+            "sweats-r-03-white-front.jpg",
+            "sweats-r-04-white-back.jpg"
+          ],
+          "color": "White"
+        }
+      ]
+    },
+    {
+      "slug": "shorts-2in1-r",
+      "name": "R Logo 2-in-1 Compression Shorts",
+      "category": "bottoms",
+      "images": [
+        "shorts-2in1-r-01-black-front.jpg",
+        "shorts-2in1-r-02-black-back.jpg",
+        "shorts-2in1-r-03-navy-blue-front.jpg",
+        "shorts-2in1-r-04-navy-blue-back.jpg",
+        "shorts-2in1-r-05-light-gray-front.jpg",
+        "shorts-2in1-r-06-light-gray-back.jpg",
+        "shorts-2in1-r-07-khaki-front.jpg",
+        "shorts-2in1-r-08-khaki-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "shorts-2in1-r-01-black-front.jpg",
+            "shorts-2in1-r-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Navy Blue",
+          "images": [
+            "shorts-2in1-r-03-navy-blue-front.jpg",
+            "shorts-2in1-r-04-navy-blue-back.jpg"
+          ],
+          "color": "Navy Blue"
+        },
+        {
+          "name": "Light Gray",
+          "images": [
+            "shorts-2in1-r-05-light-gray-front.jpg",
+            "shorts-2in1-r-06-light-gray-back.jpg"
+          ],
+          "color": "Light Gray"
+        },
+        {
+          "name": "Khaki",
+          "images": [
+            "shorts-2in1-r-07-khaki-front.jpg",
+            "shorts-2in1-r-08-khaki-back.jpg"
+          ],
+          "color": "Khaki"
+        }
+      ]
+    },
+    {
+      "slug": "shorts-training-r",
+      "name": "R Logo 2-in-1 Training Shorts",
+      "category": "bottoms",
+      "images": [
+        "shorts-training-r-01-black-front.jpg",
+        "shorts-training-r-02-black-back.jpg",
+        "shorts-training-r-03-dark-gray-front.jpg",
+        "shorts-training-r-04-dark-gray-back.jpg",
+        "shorts-training-r-05-army-green-front.jpg",
+        "shorts-training-r-06-army-green-back.jpg",
+        "shorts-training-r-07-colorful-blue-front.jpg",
+        "shorts-training-r-08-colorful-blue-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "shorts-training-r-01-black-front.jpg",
+            "shorts-training-r-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Dark Gray",
+          "images": [
+            "shorts-training-r-03-dark-gray-front.jpg",
+            "shorts-training-r-04-dark-gray-back.jpg"
+          ],
+          "color": "Dark Gray"
+        },
+        {
+          "name": "Army Green",
+          "images": [
+            "shorts-training-r-05-army-green-front.jpg",
+            "shorts-training-r-06-army-green-back.jpg"
+          ],
+          "color": "Army Green"
+        },
+        {
+          "name": "Colorful Blue",
+          "images": [
+            "shorts-training-r-07-colorful-blue-front.jpg",
+            "shorts-training-r-08-colorful-blue-back.jpg"
+          ],
+          "color": "Colorful Blue"
+        }
       ]
     },
     {
@@ -158,25 +925,194 @@
       "name": "R Logo High-Waisted Leggings",
       "category": "women",
       "images": [
-        "leggings-r-01-back.jpg",
-        "leggings-r-02-front.jpg",
-        "leggings-r-03-back-white.jpg",
-        "leggings-r-04-front-white.jpg"
+        "leggings-r-01-lime-r-black-back.jpg",
+        "leggings-r-02-lime-r-black-front.jpg",
+        "leggings-r-03-white-r-black-back.jpg",
+        "leggings-r-04-white-r-black-front.jpg",
+        "leggings-r-05-white-r-dark-gray-back.jpg",
+        "leggings-r-06-white-r-dark-gray-front.jpg",
+        "leggings-r-07-white-r-navy-blue-back.jpg",
+        "leggings-r-08-white-r-navy-blue-front.jpg",
+        "leggings-r-09-white-r-plum-purple-back.jpg",
+        "leggings-r-10-white-r-plum-purple-front.jpg",
+        "leggings-r-11-white-r-dark-purple-back.jpg",
+        "leggings-r-12-white-r-dark-purple-front.jpg",
+        "leggings-r-13-white-r-cobalt-back.jpg",
+        "leggings-r-14-white-r-cobalt-front.jpg",
+        "leggings-r-15-white-r-rose-red-back.jpg",
+        "leggings-r-16-white-r-rose-red-front.jpg",
+        "leggings-r-17-white-r-taupe-back.jpg",
+        "leggings-r-18-white-r-taupe-front.jpg",
+        "leggings-r-19-white-r-ash-purple-back.jpg",
+        "leggings-r-20-white-r-ash-purple-front.jpg",
+        "leggings-r-21-white-r-misty-purple-back.jpg",
+        "leggings-r-22-white-r-misty-purple-front.jpg",
+        "leggings-r-23-white-r-haze-blue-back.jpg",
+        "leggings-r-24-white-r-haze-blue-front.jpg",
+        "leggings-r-25-white-r-light-blue-back.jpg",
+        "leggings-r-26-white-r-light-blue-front.jpg",
+        "leggings-r-27-white-r-light-gray-back.jpg",
+        "leggings-r-28-white-r-light-gray-front.jpg",
+        "leggings-r-29-white-r-mint-green-back.jpg",
+        "leggings-r-30-white-r-mint-green-front.jpg",
+        "leggings-r-31-white-r-pink-back.jpg",
+        "leggings-r-32-white-r-pink-front.jpg",
+        "leggings-r-33-white-r-beige-back.jpg",
+        "leggings-r-34-white-r-beige-front.jpg"
       ],
       "variants": [
         {
-          "name": "Lime R",
+          "name": "Black / Lime R",
           "images": [
-            "leggings-r-01-back.jpg",
-            "leggings-r-02-front.jpg"
-          ]
+            "leggings-r-01-lime-r-black-back.jpg",
+            "leggings-r-02-lime-r-black-front.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
         },
         {
-          "name": "White R",
+          "name": "Black / White R",
           "images": [
-            "leggings-r-03-back-white.jpg",
-            "leggings-r-04-front-white.jpg"
-          ]
+            "leggings-r-03-white-r-black-back.jpg",
+            "leggings-r-04-white-r-black-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Dark Gray / White R",
+          "images": [
+            "leggings-r-05-white-r-dark-gray-back.jpg",
+            "leggings-r-06-white-r-dark-gray-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Dark Gray"
+        },
+        {
+          "name": "Navy Blue / White R",
+          "images": [
+            "leggings-r-07-white-r-navy-blue-back.jpg",
+            "leggings-r-08-white-r-navy-blue-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Navy Blue"
+        },
+        {
+          "name": "Plum Purple / White R",
+          "images": [
+            "leggings-r-09-white-r-plum-purple-back.jpg",
+            "leggings-r-10-white-r-plum-purple-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Plum Purple"
+        },
+        {
+          "name": "Dark Purple / White R",
+          "images": [
+            "leggings-r-11-white-r-dark-purple-back.jpg",
+            "leggings-r-12-white-r-dark-purple-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Dark Purple"
+        },
+        {
+          "name": "Cobalt / White R",
+          "images": [
+            "leggings-r-13-white-r-cobalt-back.jpg",
+            "leggings-r-14-white-r-cobalt-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Cobalt"
+        },
+        {
+          "name": "Rose Red / White R",
+          "images": [
+            "leggings-r-15-white-r-rose-red-back.jpg",
+            "leggings-r-16-white-r-rose-red-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Rose Red"
+        },
+        {
+          "name": "Taupe / White R",
+          "images": [
+            "leggings-r-17-white-r-taupe-back.jpg",
+            "leggings-r-18-white-r-taupe-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Taupe"
+        },
+        {
+          "name": "Ash Purple / White R",
+          "images": [
+            "leggings-r-19-white-r-ash-purple-back.jpg",
+            "leggings-r-20-white-r-ash-purple-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Ash Purple"
+        },
+        {
+          "name": "Misty Purple / White R",
+          "images": [
+            "leggings-r-21-white-r-misty-purple-back.jpg",
+            "leggings-r-22-white-r-misty-purple-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Misty Purple"
+        },
+        {
+          "name": "Haze Blue / White R",
+          "images": [
+            "leggings-r-23-white-r-haze-blue-back.jpg",
+            "leggings-r-24-white-r-haze-blue-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Haze Blue"
+        },
+        {
+          "name": "Light Blue / White R",
+          "images": [
+            "leggings-r-25-white-r-light-blue-back.jpg",
+            "leggings-r-26-white-r-light-blue-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Light Blue"
+        },
+        {
+          "name": "Light Gray / White R",
+          "images": [
+            "leggings-r-27-white-r-light-gray-back.jpg",
+            "leggings-r-28-white-r-light-gray-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Light Gray"
+        },
+        {
+          "name": "Mint Green / White R",
+          "images": [
+            "leggings-r-29-white-r-mint-green-back.jpg",
+            "leggings-r-30-white-r-mint-green-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Mint Green"
+        },
+        {
+          "name": "Pink / White R",
+          "images": [
+            "leggings-r-31-white-r-pink-back.jpg",
+            "leggings-r-32-white-r-pink-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Pink"
+        },
+        {
+          "name": "Beige / White R",
+          "images": [
+            "leggings-r-33-white-r-beige-back.jpg",
+            "leggings-r-34-white-r-beige-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Beige"
         }
       ]
     },
@@ -185,25 +1121,62 @@
       "name": "R Logo Biker Shorts",
       "category": "women",
       "images": [
-        "biker-shorts-r-01-back.jpg",
-        "biker-shorts-r-02-front.jpg",
-        "biker-shorts-r-03-back-white.jpg",
-        "biker-shorts-r-04-front-white.jpg"
+        "biker-shorts-r-01-lime-r-black-back.jpg",
+        "biker-shorts-r-02-lime-r-black-front.jpg",
+        "biker-shorts-r-03-white-r-black-back.jpg",
+        "biker-shorts-r-04-white-r-black-front.jpg",
+        "biker-shorts-r-05-white-r-navy-blue-back.jpg",
+        "biker-shorts-r-06-white-r-navy-blue-front.jpg",
+        "biker-shorts-r-07-white-r-pink-back.jpg",
+        "biker-shorts-r-08-white-r-pink-front.jpg",
+        "biker-shorts-r-09-white-r-plum-purple-back.jpg",
+        "biker-shorts-r-10-white-r-plum-purple-front.jpg"
       ],
       "variants": [
         {
-          "name": "Lime R",
+          "name": "Black / Lime R",
           "images": [
-            "biker-shorts-r-01-back.jpg",
-            "biker-shorts-r-02-front.jpg"
-          ]
+            "biker-shorts-r-01-lime-r-black-back.jpg",
+            "biker-shorts-r-02-lime-r-black-front.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
         },
         {
-          "name": "White R",
+          "name": "Black / White R",
           "images": [
-            "biker-shorts-r-03-back-white.jpg",
-            "biker-shorts-r-04-front-white.jpg"
-          ]
+            "biker-shorts-r-03-white-r-black-back.jpg",
+            "biker-shorts-r-04-white-r-black-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Navy Blue / White R",
+          "images": [
+            "biker-shorts-r-05-white-r-navy-blue-back.jpg",
+            "biker-shorts-r-06-white-r-navy-blue-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Navy Blue"
+        },
+        {
+          "name": "Pink / White R",
+          "images": [
+            "biker-shorts-r-07-white-r-pink-back.jpg",
+            "biker-shorts-r-08-white-r-pink-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Pink"
+        },
+        {
+          "name": "Plum Purple / White R",
+          "images": [
+            "biker-shorts-r-09-white-r-plum-purple-back.jpg",
+            "biker-shorts-r-10-white-r-plum-purple-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Plum Purple"
         }
       ]
     },
@@ -221,25 +1194,73 @@
       "name": "Repflow Training Cross-Over Sports Bra",
       "category": "women",
       "images": [
-        "sports-bra-crossover-01-front.jpg",
-        "sports-bra-crossover-02-back.jpg",
-        "sports-bra-crossover-03-front-white.jpg",
-        "sports-bra-crossover-04-back-white.jpg"
+        "sports-bra-crossover-01-lime-r-black-front.jpg",
+        "sports-bra-crossover-02-lime-r-black-back.jpg",
+        "sports-bra-crossover-03-white-r-black-front.jpg",
+        "sports-bra-crossover-04-white-r-black-back.jpg",
+        "sports-bra-crossover-05-white-r-dark-brown-front.jpg",
+        "sports-bra-crossover-06-white-r-dark-brown-back.jpg",
+        "sports-bra-crossover-07-white-r-pink-front.jpg",
+        "sports-bra-crossover-08-white-r-pink-back.jpg",
+        "sports-bra-crossover-09-white-r-purple-front.jpg",
+        "sports-bra-crossover-10-white-r-purple-back.jpg",
+        "sports-bra-crossover-11-white-r-sky-blue-front.jpg",
+        "sports-bra-crossover-12-white-r-sky-blue-back.jpg"
       ],
       "variants": [
         {
-          "name": "Lime R",
+          "name": "Black / Lime R",
           "images": [
-            "sports-bra-crossover-01-front.jpg",
-            "sports-bra-crossover-02-back.jpg"
-          ]
+            "sports-bra-crossover-01-lime-r-black-front.jpg",
+            "sports-bra-crossover-02-lime-r-black-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
         },
         {
-          "name": "White R",
+          "name": "Black / White R",
           "images": [
-            "sports-bra-crossover-03-front-white.jpg",
-            "sports-bra-crossover-04-back-white.jpg"
-          ]
+            "sports-bra-crossover-03-white-r-black-front.jpg",
+            "sports-bra-crossover-04-white-r-black-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Dark Brown / White R",
+          "images": [
+            "sports-bra-crossover-05-white-r-dark-brown-front.jpg",
+            "sports-bra-crossover-06-white-r-dark-brown-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Dark Brown"
+        },
+        {
+          "name": "Pink / White R",
+          "images": [
+            "sports-bra-crossover-07-white-r-pink-front.jpg",
+            "sports-bra-crossover-08-white-r-pink-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Pink"
+        },
+        {
+          "name": "Purple / White R",
+          "images": [
+            "sports-bra-crossover-09-white-r-purple-front.jpg",
+            "sports-bra-crossover-10-white-r-purple-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Purple"
+        },
+        {
+          "name": "Sky Blue / White R",
+          "images": [
+            "sports-bra-crossover-11-white-r-sky-blue-front.jpg",
+            "sports-bra-crossover-12-white-r-sky-blue-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Sky Blue"
         }
       ]
     },
@@ -248,25 +1269,27 @@
       "name": "R Logo Yoga Jacket",
       "category": "women",
       "images": [
-        "yoga-jacket-r-01-front.jpg",
-        "yoga-jacket-r-02-back.jpg",
-        "yoga-jacket-r-03-front-white.jpg",
-        "yoga-jacket-r-04-back-white.jpg"
+        "yoga-jacket-r-01-lime-r-front.jpg",
+        "yoga-jacket-r-02-lime-r-back.jpg",
+        "yoga-jacket-r-03-white-r-front.jpg",
+        "yoga-jacket-r-04-white-r-back.jpg"
       ],
       "variants": [
         {
           "name": "Lime R",
           "images": [
-            "yoga-jacket-r-01-front.jpg",
-            "yoga-jacket-r-02-back.jpg"
-          ]
+            "yoga-jacket-r-01-lime-r-front.jpg",
+            "yoga-jacket-r-02-lime-r-back.jpg"
+          ],
+          "style": "Lime R"
         },
         {
           "name": "White R",
           "images": [
-            "yoga-jacket-r-03-front-white.jpg",
-            "yoga-jacket-r-04-back-white.jpg"
-          ]
+            "yoga-jacket-r-03-white-r-front.jpg",
+            "yoga-jacket-r-04-white-r-back.jpg"
+          ],
+          "style": "White R"
         }
       ]
     },
@@ -275,26 +1298,716 @@
       "name": "R Logo Yoga Shrug",
       "category": "women",
       "images": [
-        "yoga-shrug-r-01-back.jpg",
-        "yoga-shrug-r-02-front.jpg",
-        "yoga-shrug-r-03-back-white.jpg",
-        "yoga-shrug-r-04-front-white.jpg"
+        "yoga-shrug-r-01-lime-r-black-front.jpg",
+        "yoga-shrug-r-02-lime-r-black-back.jpg",
+        "yoga-shrug-r-03-lime-r-white-front.jpg",
+        "yoga-shrug-r-04-lime-r-white-back.jpg",
+        "yoga-shrug-r-05-white-r-black-front.jpg",
+        "yoga-shrug-r-06-white-r-black-back.jpg",
+        "yoga-shrug-r-07-white-r-dark-purple-front.jpg",
+        "yoga-shrug-r-08-white-r-dark-purple-back.jpg",
+        "yoga-shrug-r-09-white-r-navy-blue-front.jpg",
+        "yoga-shrug-r-10-white-r-navy-blue-back.jpg",
+        "yoga-shrug-r-11-white-r-pink-front.jpg",
+        "yoga-shrug-r-12-white-r-pink-back.jpg",
+        "yoga-shrug-r-13-white-r-red-front.jpg",
+        "yoga-shrug-r-14-white-r-red-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black / Lime R",
+          "images": [
+            "yoga-shrug-r-01-lime-r-black-front.jpg",
+            "yoga-shrug-r-02-lime-r-black-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
+        },
+        {
+          "name": "White / Lime R",
+          "images": [
+            "yoga-shrug-r-03-lime-r-white-front.jpg",
+            "yoga-shrug-r-04-lime-r-white-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "White"
+        },
+        {
+          "name": "Black / White R",
+          "images": [
+            "yoga-shrug-r-05-white-r-black-front.jpg",
+            "yoga-shrug-r-06-white-r-black-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Dark Purple / White R",
+          "images": [
+            "yoga-shrug-r-07-white-r-dark-purple-front.jpg",
+            "yoga-shrug-r-08-white-r-dark-purple-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Dark Purple"
+        },
+        {
+          "name": "Navy Blue / White R",
+          "images": [
+            "yoga-shrug-r-09-white-r-navy-blue-front.jpg",
+            "yoga-shrug-r-10-white-r-navy-blue-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Navy Blue"
+        },
+        {
+          "name": "Pink / White R",
+          "images": [
+            "yoga-shrug-r-11-white-r-pink-front.jpg",
+            "yoga-shrug-r-12-white-r-pink-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Pink"
+        },
+        {
+          "name": "Red / White R",
+          "images": [
+            "yoga-shrug-r-13-white-r-red-front.jpg",
+            "yoga-shrug-r-14-white-r-red-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Red"
+        }
+      ]
+    },
+    {
+      "slug": "halter-tank-r",
+      "name": "R Logo Ruched Halter Tank",
+      "category": "women",
+      "images": [
+        "halter-tank-r-01-lime-r-front.jpg",
+        "halter-tank-r-02-lime-r-back.jpg",
+        "halter-tank-r-03-white-r-front.jpg",
+        "halter-tank-r-04-white-r-back.jpg"
       ],
       "variants": [
         {
           "name": "Lime R",
           "images": [
-            "yoga-shrug-r-01-back.jpg",
-            "yoga-shrug-r-02-front.jpg"
-          ]
+            "halter-tank-r-01-lime-r-front.jpg",
+            "halter-tank-r-02-lime-r-back.jpg"
+          ],
+          "style": "Lime R"
         },
         {
           "name": "White R",
           "images": [
-            "yoga-shrug-r-03-back-white.jpg",
-            "yoga-shrug-r-04-front-white.jpg"
-          ]
+            "halter-tank-r-03-white-r-front.jpg",
+            "halter-tank-r-04-white-r-back.jpg"
+          ],
+          "style": "White R"
         }
+      ]
+    },
+    {
+      "slug": "crop-jacket-r",
+      "name": "R Logo Crop Yoga Jacket",
+      "category": "women",
+      "images": [
+        "crop-jacket-r-01-lime-r-front.jpg",
+        "crop-jacket-r-02-lime-r-back.jpg",
+        "crop-jacket-r-03-white-r-front.jpg",
+        "crop-jacket-r-04-white-r-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Lime R",
+          "images": [
+            "crop-jacket-r-01-lime-r-front.jpg",
+            "crop-jacket-r-02-lime-r-back.jpg"
+          ],
+          "style": "Lime R"
+        },
+        {
+          "name": "White R",
+          "images": [
+            "crop-jacket-r-03-white-r-front.jpg",
+            "crop-jacket-r-04-white-r-back.jpg"
+          ],
+          "style": "White R"
+        }
+      ]
+    },
+    {
+      "slug": "cropped-hoodie-nobody-cares",
+      "name": "Nobody Cares Cropped Hoodie",
+      "category": "women",
+      "images": [
+        "cropped-hoodie-nobody-cares-01-black-front.jpg",
+        "cropped-hoodie-nobody-cares-02-black-back.jpg",
+        "cropped-hoodie-nobody-cares-03-flower-gray-front.jpg",
+        "cropped-hoodie-nobody-cares-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "cropped-hoodie-nobody-cares-01-black-front.jpg",
+            "cropped-hoodie-nobody-cares-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "cropped-hoodie-nobody-cares-03-flower-gray-front.jpg",
+            "cropped-hoodie-nobody-cares-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
+      ]
+    },
+    {
+      "slug": "wide-leg-sweats-women-r",
+      "name": "R Logo Women's Wide Leg Sweats",
+      "category": "women",
+      "images": [
+        "wide-leg-sweats-women-r-01-white-r-front.jpg",
+        "wide-leg-sweats-women-r-02-white-r-back.jpg",
+        "wide-leg-sweats-women-r-03-lime-r-front.jpg",
+        "wide-leg-sweats-women-r-04-lime-r-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "White R",
+          "images": [
+            "wide-leg-sweats-women-r-01-white-r-front.jpg",
+            "wide-leg-sweats-women-r-02-white-r-back.jpg"
+          ],
+          "style": "White R"
+        },
+        {
+          "name": "Lime R",
+          "images": [
+            "wide-leg-sweats-women-r-03-lime-r-front.jpg",
+            "wide-leg-sweats-women-r-04-lime-r-back.jpg"
+          ],
+          "style": "Lime R"
+        }
+      ]
+    },
+    {
+      "slug": "crop-long-sleeve-repflow-training",
+      "name": "Repflow Training Layered Crop Long Sleeve",
+      "category": "women",
+      "images": [
+        "crop-long-sleeve-repflow-training-01-lime-r-black-front.jpg",
+        "crop-long-sleeve-repflow-training-02-lime-r-black-back.jpg",
+        "crop-long-sleeve-repflow-training-03-white-r-black-front.jpg",
+        "crop-long-sleeve-repflow-training-04-white-r-black-back.jpg",
+        "crop-long-sleeve-repflow-training-05-white-r-pink-front.jpg",
+        "crop-long-sleeve-repflow-training-06-white-r-pink-back.jpg",
+        "crop-long-sleeve-repflow-training-07-white-r-plum-purple-front.jpg",
+        "crop-long-sleeve-repflow-training-08-white-r-plum-purple-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black / Lime R",
+          "images": [
+            "crop-long-sleeve-repflow-training-01-lime-r-black-front.jpg",
+            "crop-long-sleeve-repflow-training-02-lime-r-black-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
+        },
+        {
+          "name": "Black / White R",
+          "images": [
+            "crop-long-sleeve-repflow-training-03-white-r-black-front.jpg",
+            "crop-long-sleeve-repflow-training-04-white-r-black-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Pink / White R",
+          "images": [
+            "crop-long-sleeve-repflow-training-05-white-r-pink-front.jpg",
+            "crop-long-sleeve-repflow-training-06-white-r-pink-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Pink"
+        },
+        {
+          "name": "Plum Purple / White R",
+          "images": [
+            "crop-long-sleeve-repflow-training-07-white-r-plum-purple-front.jpg",
+            "crop-long-sleeve-repflow-training-08-white-r-plum-purple-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Plum Purple"
+        }
+      ]
+    },
+    {
+      "slug": "v-neck-tank-repflow-training",
+      "name": "Repflow Training V-Neck Yoga Tank",
+      "category": "women",
+      "images": [
+        "v-neck-tank-repflow-training-01-lime-r-black-front.jpg",
+        "v-neck-tank-repflow-training-02-lime-r-black-back.jpg",
+        "v-neck-tank-repflow-training-03-white-r-black-front.jpg",
+        "v-neck-tank-repflow-training-04-white-r-black-back.jpg",
+        "v-neck-tank-repflow-training-05-white-r-navy-blue-front.jpg",
+        "v-neck-tank-repflow-training-06-white-r-navy-blue-back.jpg",
+        "v-neck-tank-repflow-training-07-white-r-pink-front.jpg",
+        "v-neck-tank-repflow-training-08-white-r-pink-back.jpg",
+        "v-neck-tank-repflow-training-09-white-r-plum-purple-front.jpg",
+        "v-neck-tank-repflow-training-10-white-r-plum-purple-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black / Lime R",
+          "images": [
+            "v-neck-tank-repflow-training-01-lime-r-black-front.jpg",
+            "v-neck-tank-repflow-training-02-lime-r-black-back.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
+        },
+        {
+          "name": "Black / White R",
+          "images": [
+            "v-neck-tank-repflow-training-03-white-r-black-front.jpg",
+            "v-neck-tank-repflow-training-04-white-r-black-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Navy Blue / White R",
+          "images": [
+            "v-neck-tank-repflow-training-05-white-r-navy-blue-front.jpg",
+            "v-neck-tank-repflow-training-06-white-r-navy-blue-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Navy Blue"
+        },
+        {
+          "name": "Pink / White R",
+          "images": [
+            "v-neck-tank-repflow-training-07-white-r-pink-front.jpg",
+            "v-neck-tank-repflow-training-08-white-r-pink-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Pink"
+        },
+        {
+          "name": "Plum Purple / White R",
+          "images": [
+            "v-neck-tank-repflow-training-09-white-r-plum-purple-front.jpg",
+            "v-neck-tank-repflow-training-10-white-r-plum-purple-back.jpg"
+          ],
+          "style": "White R",
+          "color": "Plum Purple"
+        }
+      ]
+    },
+    {
+      "slug": "open-front-shrug-r",
+      "name": "R Logo Open Front Yoga Shrug",
+      "category": "women",
+      "images": [
+        "open-front-shrug-r-01-lime-r-black-back.jpg",
+        "open-front-shrug-r-02-lime-r-black-front.jpg",
+        "open-front-shrug-r-03-white-r-black-back.jpg",
+        "open-front-shrug-r-04-white-r-black-front.jpg",
+        "open-front-shrug-r-05-white-r-dark-purple-back.jpg",
+        "open-front-shrug-r-06-white-r-dark-purple-front.jpg",
+        "open-front-shrug-r-07-white-r-navy-blue-back.jpg",
+        "open-front-shrug-r-08-white-r-navy-blue-front.jpg",
+        "open-front-shrug-r-09-white-r-pink-back.jpg",
+        "open-front-shrug-r-10-white-r-pink-front.jpg",
+        "open-front-shrug-r-11-white-r-sky-blue-back.jpg",
+        "open-front-shrug-r-12-white-r-sky-blue-front.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black / Lime R",
+          "images": [
+            "open-front-shrug-r-01-lime-r-black-back.jpg",
+            "open-front-shrug-r-02-lime-r-black-front.jpg"
+          ],
+          "style": "Lime R",
+          "color": "Black"
+        },
+        {
+          "name": "Black / White R",
+          "images": [
+            "open-front-shrug-r-03-white-r-black-back.jpg",
+            "open-front-shrug-r-04-white-r-black-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Black"
+        },
+        {
+          "name": "Dark Purple / White R",
+          "images": [
+            "open-front-shrug-r-05-white-r-dark-purple-back.jpg",
+            "open-front-shrug-r-06-white-r-dark-purple-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Dark Purple"
+        },
+        {
+          "name": "Navy Blue / White R",
+          "images": [
+            "open-front-shrug-r-07-white-r-navy-blue-back.jpg",
+            "open-front-shrug-r-08-white-r-navy-blue-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Navy Blue"
+        },
+        {
+          "name": "Pink / White R",
+          "images": [
+            "open-front-shrug-r-09-white-r-pink-back.jpg",
+            "open-front-shrug-r-10-white-r-pink-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Pink"
+        },
+        {
+          "name": "Sky Blue / White R",
+          "images": [
+            "open-front-shrug-r-11-white-r-sky-blue-back.jpg",
+            "open-front-shrug-r-12-white-r-sky-blue-front.jpg"
+          ],
+          "style": "White R",
+          "color": "Sky Blue"
+        }
+      ]
+    },
+    {
+      "slug": "straight-leg-sweats-women-r",
+      "name": "R Logo Women's Straight Leg Sweats",
+      "category": "women",
+      "images": [
+        "straight-leg-sweats-women-r-01-front.jpg",
+        "straight-leg-sweats-women-r-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tee-baddie-cropped",
+      "name": "Repflow Baddie Cropped Tee",
+      "category": "women",
+      "images": [
+        "tee-baddie-cropped-01-white-black-front.jpg",
+        "tee-baddie-cropped-02-white-black-back.jpg",
+        "tee-baddie-cropped-03-white-pink-front.jpg",
+        "tee-baddie-cropped-04-white-pink-back.jpg",
+        "tee-baddie-cropped-05-white-light-blue-front.jpg",
+        "tee-baddie-cropped-06-white-light-blue-back.jpg",
+        "tee-baddie-cropped-07-white-light-yellow-front.jpg",
+        "tee-baddie-cropped-08-white-light-yellow-back.jpg",
+        "tee-baddie-cropped-09-white-apricot-front.jpg",
+        "tee-baddie-cropped-10-white-apricot-back.jpg",
+        "tee-baddie-cropped-11-lime-shadow-black-front.jpg",
+        "tee-baddie-cropped-12-lime-shadow-black-back.jpg",
+        "tee-baddie-cropped-13-lime-shadow-pink-front.jpg",
+        "tee-baddie-cropped-14-lime-shadow-pink-back.jpg",
+        "tee-baddie-cropped-15-lime-shadow-light-blue-front.jpg",
+        "tee-baddie-cropped-16-lime-shadow-light-blue-back.jpg",
+        "tee-baddie-cropped-17-lime-shadow-light-yellow-front.jpg",
+        "tee-baddie-cropped-18-lime-shadow-light-yellow-back.jpg",
+        "tee-baddie-cropped-19-lime-shadow-apricot-front.jpg",
+        "tee-baddie-cropped-20-lime-shadow-apricot-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black / White",
+          "images": [
+            "tee-baddie-cropped-01-white-black-front.jpg",
+            "tee-baddie-cropped-02-white-black-back.jpg"
+          ],
+          "style": "White",
+          "color": "Black"
+        },
+        {
+          "name": "Pink / White",
+          "images": [
+            "tee-baddie-cropped-03-white-pink-front.jpg",
+            "tee-baddie-cropped-04-white-pink-back.jpg"
+          ],
+          "style": "White",
+          "color": "Pink"
+        },
+        {
+          "name": "Light Blue / White",
+          "images": [
+            "tee-baddie-cropped-05-white-light-blue-front.jpg",
+            "tee-baddie-cropped-06-white-light-blue-back.jpg"
+          ],
+          "style": "White",
+          "color": "Light Blue"
+        },
+        {
+          "name": "Light Yellow / White",
+          "images": [
+            "tee-baddie-cropped-07-white-light-yellow-front.jpg",
+            "tee-baddie-cropped-08-white-light-yellow-back.jpg"
+          ],
+          "style": "White",
+          "color": "Light Yellow"
+        },
+        {
+          "name": "Apricot / White",
+          "images": [
+            "tee-baddie-cropped-09-white-apricot-front.jpg",
+            "tee-baddie-cropped-10-white-apricot-back.jpg"
+          ],
+          "style": "White",
+          "color": "Apricot"
+        },
+        {
+          "name": "Black / Lime Shadow",
+          "images": [
+            "tee-baddie-cropped-11-lime-shadow-black-front.jpg",
+            "tee-baddie-cropped-12-lime-shadow-black-back.jpg"
+          ],
+          "style": "Lime Shadow",
+          "color": "Black"
+        },
+        {
+          "name": "Pink / Lime Shadow",
+          "images": [
+            "tee-baddie-cropped-13-lime-shadow-pink-front.jpg",
+            "tee-baddie-cropped-14-lime-shadow-pink-back.jpg"
+          ],
+          "style": "Lime Shadow",
+          "color": "Pink"
+        },
+        {
+          "name": "Light Blue / Lime Shadow",
+          "images": [
+            "tee-baddie-cropped-15-lime-shadow-light-blue-front.jpg",
+            "tee-baddie-cropped-16-lime-shadow-light-blue-back.jpg"
+          ],
+          "style": "Lime Shadow",
+          "color": "Light Blue"
+        },
+        {
+          "name": "Light Yellow / Lime Shadow",
+          "images": [
+            "tee-baddie-cropped-17-lime-shadow-light-yellow-front.jpg",
+            "tee-baddie-cropped-18-lime-shadow-light-yellow-back.jpg"
+          ],
+          "style": "Lime Shadow",
+          "color": "Light Yellow"
+        },
+        {
+          "name": "Apricot / Lime Shadow",
+          "images": [
+            "tee-baddie-cropped-19-lime-shadow-apricot-front.jpg",
+            "tee-baddie-cropped-20-lime-shadow-apricot-back.jpg"
+          ],
+          "style": "Lime Shadow",
+          "color": "Apricot"
+        }
+      ]
+    },
+    {
+      "slug": "tank-baddie-paneling",
+      "name": "Repflow Baddie Paneling Tank",
+      "category": "women",
+      "images": [
+        "tank-baddie-paneling-01-black-front.jpg",
+        "tank-baddie-paneling-02-black-back.jpg",
+        "tank-baddie-paneling-03-rose-pink-front.jpg",
+        "tank-baddie-paneling-04-rose-pink-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "tank-baddie-paneling-01-black-front.jpg",
+            "tank-baddie-paneling-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Rose Pink",
+          "images": [
+            "tank-baddie-paneling-03-rose-pink-front.jpg",
+            "tank-baddie-paneling-04-rose-pink-back.jpg"
+          ],
+          "color": "Rose Pink"
+        }
+      ]
+    },
+    {
+      "slug": "leggings-lycra-r",
+      "name": "R Logo Lycra Leggings",
+      "category": "women",
+      "images": [
+        "leggings-lycra-r-01-dark-gray-back.jpg",
+        "leggings-lycra-r-02-dark-gray-front.jpg",
+        "leggings-lycra-r-03-navy-blue-back.jpg",
+        "leggings-lycra-r-04-navy-blue-front.jpg",
+        "leggings-lycra-r-05-blue-back.jpg",
+        "leggings-lycra-r-06-blue-front.jpg",
+        "leggings-lycra-r-07-sky-blue-back.jpg",
+        "leggings-lycra-r-08-sky-blue-front.jpg",
+        "leggings-lycra-r-09-purple-back.jpg",
+        "leggings-lycra-r-10-purple-front.jpg",
+        "leggings-lycra-r-11-pink-back.jpg",
+        "leggings-lycra-r-12-pink-front.jpg",
+        "leggings-lycra-r-13-light-pink-back.jpg",
+        "leggings-lycra-r-14-light-pink-front.jpg",
+        "leggings-lycra-r-15-mint-green-back.jpg",
+        "leggings-lycra-r-16-mint-green-front.jpg",
+        "leggings-lycra-r-17-lemon-yellow-back.jpg",
+        "leggings-lycra-r-18-lemon-yellow-front.jpg",
+        "leggings-lycra-r-19-gray-apricot-back.jpg",
+        "leggings-lycra-r-20-gray-apricot-front.jpg",
+        "leggings-lycra-r-21-taupe-back.jpg",
+        "leggings-lycra-r-22-taupe-front.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Dark Gray",
+          "images": [
+            "leggings-lycra-r-01-dark-gray-back.jpg",
+            "leggings-lycra-r-02-dark-gray-front.jpg"
+          ],
+          "color": "Dark Gray"
+        },
+        {
+          "name": "Navy Blue",
+          "images": [
+            "leggings-lycra-r-03-navy-blue-back.jpg",
+            "leggings-lycra-r-04-navy-blue-front.jpg"
+          ],
+          "color": "Navy Blue"
+        },
+        {
+          "name": "Blue",
+          "images": [
+            "leggings-lycra-r-05-blue-back.jpg",
+            "leggings-lycra-r-06-blue-front.jpg"
+          ],
+          "color": "Blue"
+        },
+        {
+          "name": "Sky Blue",
+          "images": [
+            "leggings-lycra-r-07-sky-blue-back.jpg",
+            "leggings-lycra-r-08-sky-blue-front.jpg"
+          ],
+          "color": "Sky Blue"
+        },
+        {
+          "name": "Purple",
+          "images": [
+            "leggings-lycra-r-09-purple-back.jpg",
+            "leggings-lycra-r-10-purple-front.jpg"
+          ],
+          "color": "Purple"
+        },
+        {
+          "name": "Pink",
+          "images": [
+            "leggings-lycra-r-11-pink-back.jpg",
+            "leggings-lycra-r-12-pink-front.jpg"
+          ],
+          "color": "Pink"
+        },
+        {
+          "name": "Light Pink",
+          "images": [
+            "leggings-lycra-r-13-light-pink-back.jpg",
+            "leggings-lycra-r-14-light-pink-front.jpg"
+          ],
+          "color": "Light Pink"
+        },
+        {
+          "name": "Mint Green",
+          "images": [
+            "leggings-lycra-r-15-mint-green-back.jpg",
+            "leggings-lycra-r-16-mint-green-front.jpg"
+          ],
+          "color": "Mint Green"
+        },
+        {
+          "name": "Lemon Yellow",
+          "images": [
+            "leggings-lycra-r-17-lemon-yellow-back.jpg",
+            "leggings-lycra-r-18-lemon-yellow-front.jpg"
+          ],
+          "color": "Lemon Yellow"
+        },
+        {
+          "name": "Gray Apricot",
+          "images": [
+            "leggings-lycra-r-19-gray-apricot-back.jpg",
+            "leggings-lycra-r-20-gray-apricot-front.jpg"
+          ],
+          "color": "Gray Apricot"
+        },
+        {
+          "name": "Taupe",
+          "images": [
+            "leggings-lycra-r-21-taupe-back.jpg",
+            "leggings-lycra-r-22-taupe-front.jpg"
+          ],
+          "color": "Taupe"
+        }
+      ]
+    },
+    {
+      "slug": "kids-crewneck-slime-r",
+      "name": "Kids Slime R Crewneck",
+      "category": "kids",
+      "images": [
+        "kids-crewneck-slime-r-01-black-front.jpg",
+        "kids-crewneck-slime-r-02-black-back.jpg",
+        "kids-crewneck-slime-r-03-flower-gray-front.jpg",
+        "kids-crewneck-slime-r-04-flower-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "kids-crewneck-slime-r-01-black-front.jpg",
+            "kids-crewneck-slime-r-02-black-back.jpg"
+          ],
+          "color": "Black"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "kids-crewneck-slime-r-03-flower-gray-front.jpg",
+            "kids-crewneck-slime-r-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray"
+        }
+      ]
+    },
+    {
+      "slug": "kids-coach-jacket",
+      "name": "Repflow Kids Coach Jacket",
+      "category": "kids",
+      "images": [
+        "kids-coach-jacket-01-black-front.jpg",
+        "kids-coach-jacket-02-black-back.jpg"
+      ]
+    },
+    {
+      "slug": "kids-track-pants",
+      "name": "Repflow Kids Track Pants",
+      "category": "kids",
+      "images": [
+        "kids-track-pants-01-black-front.jpg",
+        "kids-track-pants-02-black-back.jpg"
       ]
     },
     {
@@ -365,358 +2078,6 @@
       ]
     },
     {
-      "slug": "tee-only-competing",
-      "name": "Only Competing Heavyweight Tee",
-      "category": "tees",
-      "images": [
-        "tee-only-competing-01-back.jpg",
-        "tee-only-competing-02-front.jpg"
-      ]
-    },
-    {
-      "slug": "tee-echo-stack",
-      "name": "Echo Stack Heavyweight Tee",
-      "category": "tees",
-      "images": [
-        "tee-echo-stack-01-front.jpg",
-        "tee-echo-stack-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "tee-rir-0",
-      "name": "RIR 0 Heavyweight Tee",
-      "category": "tees",
-      "images": [
-        "tee-rir-0-01-front.jpg",
-        "tee-rir-0-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "polo-quarter-zip-r",
-      "name": "R Logo Quarter-Zip Golf Polo",
-      "category": "tees",
-      "images": [
-        "polo-quarter-zip-r-01-front.jpg",
-        "polo-quarter-zip-r-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "tank-crewneck-r",
-      "name": "R Logo Crewneck Tank",
-      "category": "tanks",
-      "images": [
-        "tank-crewneck-r-01-front.jpg",
-        "tank-crewneck-r-02-back.jpg",
-        "tank-crewneck-r-03-front-white.jpg",
-        "tank-crewneck-r-04-back-white.jpg"
-      ],
-      "variants": [
-        {
-          "name": "Lime R",
-          "images": [
-            "tank-crewneck-r-01-front.jpg",
-            "tank-crewneck-r-02-back.jpg"
-          ]
-        },
-        {
-          "name": "White R",
-          "images": [
-            "tank-crewneck-r-03-front-white.jpg",
-            "tank-crewneck-r-04-back-white.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "tank-boxy-french-terry-r",
-      "name": "R Logo French Terry Boxy Tank",
-      "category": "tanks",
-      "images": [
-        "tank-boxy-french-terry-r-01-front.jpg",
-        "tank-boxy-french-terry-r-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "tank-growth",
-      "name": "Growth Performance Tank",
-      "category": "tanks",
-      "images": [
-        "tank-growth-01-front.jpg",
-        "tank-growth-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "tank-resilient",
-      "name": "Resilient Performance Tank",
-      "category": "tanks",
-      "images": [
-        "tank-resilient-01-front.jpg",
-        "tank-resilient-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "tank-strength",
-      "name": "Strength Performance Tank",
-      "category": "tanks",
-      "images": [
-        "tank-strength-01-front.jpg",
-        "tank-strength-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "tank-results",
-      "name": "Results Performance Tank",
-      "category": "tanks",
-      "images": [
-        "tank-results-01-front.jpg",
-        "tank-results-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "tank-progress",
-      "name": "Progress Performance Tank",
-      "category": "tanks",
-      "images": [
-        "tank-progress-01-front.jpg",
-        "tank-progress-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "tank-run",
-      "name": "Run Performance Tank",
-      "category": "tanks",
-      "images": [
-        "tank-run-01-front.jpg",
-        "tank-run-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "halter-tank-r",
-      "name": "R Logo Ruched Halter Tank",
-      "category": "women",
-      "images": [
-        "halter-tank-r-01-front.jpg",
-        "halter-tank-r-02-back.jpg",
-        "halter-tank-r-03-front-white.jpg",
-        "halter-tank-r-04-back-white.jpg"
-      ],
-      "variants": [
-        {
-          "name": "Lime R",
-          "images": [
-            "halter-tank-r-01-front.jpg",
-            "halter-tank-r-02-back.jpg"
-          ]
-        },
-        {
-          "name": "White R",
-          "images": [
-            "halter-tank-r-03-front-white.jpg",
-            "halter-tank-r-04-back-white.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "crop-jacket-r",
-      "name": "R Logo Crop Yoga Jacket",
-      "category": "women",
-      "images": [
-        "crop-jacket-r-01-front.jpg",
-        "crop-jacket-r-02-back.jpg",
-        "crop-jacket-r-03-front-white.jpg",
-        "crop-jacket-r-04-back-white.jpg"
-      ],
-      "variants": [
-        {
-          "name": "Lime R",
-          "images": [
-            "crop-jacket-r-01-front.jpg",
-            "crop-jacket-r-02-back.jpg"
-          ]
-        },
-        {
-          "name": "White R",
-          "images": [
-            "crop-jacket-r-03-front-white.jpg",
-            "crop-jacket-r-04-back-white.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "scrunch-leggings-r",
-      "name": "R Logo Scrunch Leggings",
-      "category": "women",
-      "images": [
-        "scrunch-leggings-r-01-back.jpg",
-        "scrunch-leggings-r-02-front.jpg"
-      ],
-      "variants": [
-        {
-          "name": "White R",
-          "images": [
-            "scrunch-leggings-r-01-back.jpg",
-            "scrunch-leggings-r-02-front.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "tank-17-7",
-      "name": "17.7 Veteran Tank",
-      "category": "tanks",
-      "images": [
-        "tank-17-7-01-front.jpg",
-        "tank-17-7-02-back.jpg"
-      ],
-      "description": "17.7 veterans die by suicide every day (VA, 2024 data). The back carries the Veterans Crisis Line: call 988 and press 1."
-    },
-    {
-      "slug": "shorts-2in1-r",
-      "name": "R Logo 2-in-1 Compression Shorts",
-      "category": "bottoms",
-      "images": [
-        "shorts-2in1-r-01-front.jpg",
-        "shorts-2in1-r-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "shorts-training-r",
-      "name": "R Logo 2-in-1 Training Shorts",
-      "category": "bottoms",
-      "images": [
-        "shorts-training-r-01-front.jpg",
-        "shorts-training-r-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "cropped-hoodie-nobody-cares",
-      "name": "Nobody Cares Cropped Hoodie",
-      "category": "women",
-      "images": [
-        "cropped-hoodie-nobody-cares-01-front.jpg",
-        "cropped-hoodie-nobody-cares-02-back.jpg"
-      ]
-    },
-    {
-      "slug": "wide-leg-sweats-women-r",
-      "name": "R Logo Women's Wide Leg Sweats",
-      "category": "women",
-      "images": [
-        "wide-leg-sweats-women-r-01-front.jpg",
-        "wide-leg-sweats-women-r-02-back.jpg",
-        "wide-leg-sweats-women-r-03-front-lime.jpg",
-        "wide-leg-sweats-women-r-04-back-lime.jpg"
-      ],
-      "variants": [
-        {
-          "name": "White R",
-          "images": [
-            "wide-leg-sweats-women-r-01-front.jpg",
-            "wide-leg-sweats-women-r-02-back.jpg"
-          ]
-        },
-        {
-          "name": "Lime R",
-          "images": [
-            "wide-leg-sweats-women-r-03-front-lime.jpg",
-            "wide-leg-sweats-women-r-04-back-lime.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "crop-long-sleeve-repflow-training",
-      "name": "Repflow Training Layered Crop Long Sleeve",
-      "category": "women",
-      "images": [
-        "crop-long-sleeve-repflow-training-01-front.jpg",
-        "crop-long-sleeve-repflow-training-02-back.jpg",
-        "crop-long-sleeve-repflow-training-03-front-white.jpg",
-        "crop-long-sleeve-repflow-training-04-back-white.jpg"
-      ],
-      "variants": [
-        {
-          "name": "Lime R",
-          "images": [
-            "crop-long-sleeve-repflow-training-01-front.jpg",
-            "crop-long-sleeve-repflow-training-02-back.jpg"
-          ]
-        },
-        {
-          "name": "White R",
-          "images": [
-            "crop-long-sleeve-repflow-training-03-front-white.jpg",
-            "crop-long-sleeve-repflow-training-04-back-white.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "v-neck-tank-repflow-training",
-      "name": "Repflow Training V-Neck Yoga Tank",
-      "category": "women",
-      "images": [
-        "v-neck-tank-repflow-training-01-front.jpg",
-        "v-neck-tank-repflow-training-02-back.jpg",
-        "v-neck-tank-repflow-training-03-front-white.jpg",
-        "v-neck-tank-repflow-training-04-back-white.jpg"
-      ],
-      "variants": [
-        {
-          "name": "Lime R",
-          "images": [
-            "v-neck-tank-repflow-training-01-front.jpg",
-            "v-neck-tank-repflow-training-02-back.jpg"
-          ]
-        },
-        {
-          "name": "White R",
-          "images": [
-            "v-neck-tank-repflow-training-03-front-white.jpg",
-            "v-neck-tank-repflow-training-04-back-white.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "open-front-shrug-r",
-      "name": "R Logo Open Front Yoga Shrug",
-      "category": "women",
-      "images": [
-        "open-front-shrug-r-01-back.jpg",
-        "open-front-shrug-r-02-front.jpg",
-        "open-front-shrug-r-03-back-white.jpg",
-        "open-front-shrug-r-04-front-white.jpg"
-      ],
-      "variants": [
-        {
-          "name": "Lime R",
-          "images": [
-            "open-front-shrug-r-01-back.jpg",
-            "open-front-shrug-r-02-front.jpg"
-          ]
-        },
-        {
-          "name": "White R",
-          "images": [
-            "open-front-shrug-r-03-back-white.jpg",
-            "open-front-shrug-r-04-front-white.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "straight-leg-sweats-women-r",
-      "name": "R Logo Women's Straight Leg Sweats",
-      "category": "women",
-      "images": [
-        "straight-leg-sweats-women-r-01-front.jpg",
-        "straight-leg-sweats-women-r-02-back.jpg"
-      ]
-    },
-    {
       "slug": "hoodie-frosted-r",
       "name": "Frosted R Hoodie",
       "category": "exclusive",
@@ -741,9 +2102,8 @@
   ],
   "sets": [
     {
-      "slug": "set-halter-lime",
-      "name": "Repflow Halter Set: Lime",
-      "variant": "Lime R",
+      "slug": "set-halter",
+      "name": "Repflow Halter Set",
       "products": [
         "halter-tank-r",
         "crop-jacket-r",
@@ -751,32 +2111,8 @@
       ]
     },
     {
-      "slug": "set-halter-black-white",
-      "name": "Repflow Halter Set: Black and White",
-      "variant": "White R",
-      "products": [
-        "halter-tank-r",
-        "crop-jacket-r",
-        "leggings-r"
-      ]
-    },
-    {
-      "slug": "set-yoga-lime",
-      "name": "Repflow Yoga Set: Lime",
-      "variant": "Lime R",
-      "products": [
-        "sports-bra-crossover",
-        "v-neck-tank-repflow-training",
-        "crop-long-sleeve-repflow-training",
-        "open-front-shrug-r",
-        "yoga-shrug-r",
-        "biker-shorts-r"
-      ]
-    },
-    {
-      "slug": "set-yoga-black-white",
-      "name": "Repflow Yoga Set: Black and White",
-      "variant": "White R",
+      "slug": "set-yoga",
+      "name": "Repflow Yoga Set",
       "products": [
         "sports-bra-crossover",
         "v-neck-tank-repflow-training",
@@ -792,6 +2128,14 @@
       "products": [
         "cropped-hoodie-nobody-cares",
         "wide-leg-sweats-women-r"
+      ]
+    },
+    {
+      "slug": "set-kids-track",
+      "name": "Repflow Kids Track Set",
+      "products": [
+        "kids-coach-jacket",
+        "kids-track-pants"
       ]
     }
   ]

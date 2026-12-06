@@ -1,94 +1,158 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductGallery from "@/components/shop/ProductGallery";
 import type { Product } from "@/lib/shop-products";
+import {
+  allColors,
+  byOptions,
+  colorOptions,
+  pickIndex,
+  queryOf,
+  styleOptions,
+  type VariantOption,
+  type VariantQuery,
+} from "@/lib/shop-variants";
+
+/** One row of buttons: "Style: White R" and a button per option. */
+function OptionRow({
+  label,
+  product,
+  options,
+  current,
+  onPick,
+}: {
+  label: string;
+  product: string;
+  options: VariantOption[];
+  current?: string;
+  onPick?: (slug: string) => void;
+}) {
+  const shown = options.find((o) => o.slug === current);
+  return (
+    <div className="mt-5" role="group" aria-label={`${product} ${label.toLowerCase()}`}>
+      <p className="text-xs font-bold uppercase tracking-wide text-zinc-500">
+        {label}:{" "}
+        <span className="normal-case tracking-normal text-zinc-300">
+          {shown?.name}
+        </span>
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {options.map((o) => (
+          <button
+            key={o.slug}
+            type="button"
+            onClick={() => onPick?.(o.slug)}
+            aria-pressed={o.slug === current}
+            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              o.slug === current
+                ? "border-brand bg-brand text-black"
+                : "border-zinc-700 text-zinc-200 hover:border-zinc-500"
+            }`}
+          >
+            {o.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /**
- * A product's images, and for a product with color variants (the
- * manifest's "variants", e.g. White R and Lime R), a button per color that
- * swaps the gallery to that color's images. [initial]: the color shown
- * first (the first one, as on the shop card, unless the address names
- * another). [syncUrl]: picking a color puts it in the address
- * (?variant=white-r), so a copied link opens on that color.
- * [eager]: its first image loads at once (the top of the page).
+ * A product's images and its variant buttons (lib/shop-variants.ts): a
+ * Style row and a Color row (only the selected style's colors), or for
+ * variants with only a name, one row by name. [index]: the variant shown.
+ * [onPick]: what a button asks for; the page puts it in the address.
  */
-export default function ProductImages({
+function ProductImages({
   product,
-  initial = 0,
-  syncUrl = false,
-  eager = true,
+  index = 0,
+  onPick,
 }: {
   product: Product;
-  initial?: number;
-  syncUrl?: boolean;
-  eager?: boolean;
+  index?: number;
+  onPick?: (q: VariantQuery) => void;
 }) {
-  const [active, setActive] = useState(initial);
-  const variants = product.variants;
-  const current = variants[active];
-
-  function pick(i: number) {
-    setActive(i);
-    if (!syncUrl) return;
-    const params = new URLSearchParams(window.location.search);
-    params.set("variant", variants[i].slug);
-    window.history.replaceState(null, "", `?${params.toString()}`);
-  }
+  const vs = product.variants;
+  const current = vs[index] ?? vs[0];
+  const options = byOptions(vs);
+  const styles = options ? styleOptions(vs) : [];
+  const colors = options && allColors(vs).length > 1 ? colorOptions(vs, current?.styleSlug) : [];
 
   return (
     <div>
       <ProductGallery
-        // A new gallery per color: it starts again at the first image.
-        key={current?.name ?? "all"}
+        // A new gallery per variant: it starts again at the first image.
+        key={current?.slug ?? "all"}
         name={current ? `${product.name}, ${current.name}` : product.name}
         images={current?.images ?? product.images}
-        eager={eager}
       />
 
-      {variants.length > 1 ? (
-        <div className="mt-5" role="group" aria-label={`${product.name} colors`}>
-          <p className="text-xs font-bold uppercase tracking-wide text-zinc-500">
-            Color:{" "}
-            <span className="normal-case tracking-normal text-zinc-300">
-              {current.name}
-            </span>
-          </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {variants.map((v, i) => (
-              <button
-                key={v.name}
-                type="button"
-                onClick={() => pick(i)}
-                aria-pressed={i === active}
-                className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-                  i === active
-                    ? "border-brand bg-brand text-black"
-                    : "border-zinc-700 text-zinc-200 hover:border-zinc-500"
-                }`}
-              >
-                {v.name}
-              </button>
-            ))}
-          </div>
-        </div>
+      {styles.length > 1 ? (
+        <OptionRow
+          label="Style"
+          product={product.name}
+          options={styles}
+          current={current?.styleSlug}
+          // The color stays when the new style has it.
+          onPick={(style) => onPick?.({ style, color: current?.colorSlug })}
+        />
+      ) : null}
+
+      {colors.length > 0 ? (
+        <OptionRow
+          label="Color"
+          product={product.name}
+          options={colors}
+          current={current?.colorSlug}
+          onPick={(color) => onPick?.({ style: current?.styleSlug, color })}
+        />
+      ) : null}
+
+      {!options && vs.length > 1 ? (
+        <OptionRow
+          label="Color"
+          product={product.name}
+          options={vs.map((v) => ({ name: v.name, slug: v.slug }))}
+          current={current?.slug}
+          onPick={(variant) => onPick?.({ variant })}
+        />
       ) : null}
     </div>
   );
 }
 
-/** The color the address asks for (?variant=white-r), else the first. */
+/**
+ * The variant the address names (?style=white-r&color=pink), and buttons
+ * that change the address. The address is the only place the choice is
+ * kept, so "Complete the set" on the same page follows it too.
+ */
 function FromAddress({ product }: { product: Product }) {
-  const wanted = useSearchParams().get("variant");
-  const i = product.variants.findIndex((v) => v.slug === wanted);
-  return <ProductImages product={product} initial={Math.max(0, i)} syncUrl />;
+  const params = useSearchParams();
+  const vs = product.variants;
+  const index = pickIndex(vs, {
+    style: params.get("style"),
+    color: params.get("color"),
+    variant: params.get("variant"),
+  });
+
+  function pick(q: VariantQuery) {
+    const next = new URLSearchParams(window.location.search);
+    for (const k of ["style", "color", "variant"]) next.delete(k);
+    for (const [k, v] of Object.entries(queryOf(vs[pickIndex(vs, q)], vs))) {
+      next.set(k, v);
+    }
+    window.history.replaceState(null, "", `?${next.toString()}`);
+  }
+
+  return <ProductImages product={product} index={index} onPick={pick} />;
 }
 
 /**
  * The product page's images. The page is built ahead of time, without the
- * address, so it holds the first color; in the browser the color the
- * address names (a set's link: ?variant=white-r) takes its place.
+ * address, so it holds the first variant; in the browser the variant the
+ * address names takes its place.
  */
 export function ProductImagesFromAddress({ product }: { product: Product }) {
   if (product.variants.length < 2) return <ProductImages product={product} />;

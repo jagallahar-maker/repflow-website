@@ -1,16 +1,22 @@
 import manifest from "@/public/shop/manifest.json";
+import { optionSlug, type VariantKey } from "@/lib/shop-variants";
 
 /**
  * The Repflow apparel line.
  *
- * public/shop/ is the store/ folder of the Tapstitch mockups, copied as is:
- * one folder per product (public/shop/{slug}/{file}) and manifest.json:
+ * public/shop/ holds the store/ folder of the Tapstitch mockups: one folder
+ * per product (public/shop/{slug}/{file}) with only the images
+ * manifest.json names, and manifest.json itself:
  *   products: slug, name, category, images (display order), and optionally
- *     a description and variants ({name, images}: the color buttons on the
- *     product page, the first one on the card);
- *   sets: slug, name, products (slugs), and optionally a variant (a color
- *     name, e.g. "White R"): pieces shown together at /shop/{set slug}, in
- *     that color when there is one.
+ *     a description, exclusive, and variants: {name, images, color?,
+ *     style?} (e.g. color "Pink", style "White R"). The product page picks
+ *     a variant by style and color (lib/shop-variants.ts); variants with
+ *     only a name get one row of buttons by name. The first variant is the
+ *     default, and the card's.
+ *   sets: slug, name, products (slugs): pieces that go together. They have
+ *     no page of their own: each piece's page shows "Complete the set"
+ *     with the others. The old set pages redirect to /shop
+ *     (next.config.ts).
  * The images, their order, variants and descriptions come from the
  * manifest. This file adds what it doesn't have: the order of the
  * products, the names the shop already used, and extra lines.
@@ -22,14 +28,22 @@ import manifest from "@/public/shop/manifest.json";
  * that counts the line or will sell it (the email signup, a future "Shop
  * all" or add to cart) starts from PRODUCTS and checks isSellable().
  *
- * To update the line: replace public/shop/ with the new store/ folder.
- * A product in the manifest but not in LINE still shows, at the end, under
- * its manifest name. A product in LINE but not in the manifest doesn't
- * show (there are no images for it).
+ * To update the line: copy the new store/ folder's manifest.json and the
+ * images it names into public/shop/. A product in the manifest but not in
+ * LINE still shows, at the end of its category, under its manifest name.
+ * A product in LINE but not in the manifest doesn't show (there are no
+ * images for it).
  *
  * No prices here on purpose. Nothing is for sale yet, and a price in the
  * data is a price that leaks onto the page by accident.
  */
+
+type ManifestVariant = {
+  name: string;
+  images: string[];
+  color?: string;
+  style?: string;
+};
 
 type ManifestProduct = {
   slug: string;
@@ -37,7 +51,7 @@ type ManifestProduct = {
   category: string;
   images: string[];
   description?: string;
-  variants?: { name: string; images: string[] }[];
+  variants?: ManifestVariant[];
   exclusive?: boolean;
 };
 
@@ -45,7 +59,6 @@ type ManifestSet = {
   slug: string;
   name: string;
   products: string[];
-  variant?: string;
 };
 
 type Manifest = {
@@ -60,11 +73,7 @@ export type ProductImage = {
   height: number;
 };
 
-export type ProductVariant = {
-  /** The button's label ("White R", "Lime R"). */
-  name: string;
-  /** For links: "white-r" (/shop/{product}?variant=white-r). */
-  slug: string;
+export type ProductVariant = VariantKey & {
   images: ProductImage[];
 };
 
@@ -72,7 +81,7 @@ export type Product = {
   /** The manifest slug; also the page's URL, /shop/{slug}. */
   slug: string;
   name: string;
-  /** The manifest's category ("tees", "tanks"...). Not shown yet. */
+  /** The manifest's category ("tees", "kids"...): the shop's filters. */
   category: string;
   description?: string;
   /** A line under the description, with a link (the 17.7 tank's 988). */
@@ -83,8 +92,8 @@ export type Product = {
    */
   images: ProductImage[];
   /**
-   * Two or more, or none: a product with one color has no buttons, and
-   * its images are that color's.
+   * Every variant, or none. The page has buttons only where there's a
+   * choice (lib/shop-variants.ts); one variant's images are the product's.
    */
   variants: ProductVariant[];
   /**
@@ -94,38 +103,46 @@ export type Product = {
   exclusive: boolean;
 };
 
-/** One piece of a set, as the set shows it. */
-export type SetPiece = {
-  product: Product;
-  /** The set's color of this piece, when the set has one and the piece comes in it. */
-  variant?: ProductVariant;
-  /** That color's images, else the product's (as on its card). */
-  images: ProductImage[];
-  /** Its page, with the set's color selected: /shop/{slug}?variant=white-r. */
-  href: string;
-};
-
+/** Pieces that go together; shown as "Complete the set" on each piece's page. */
 export type ProductSet = {
-  /** The manifest slug; also the page's URL, /shop/{slug}. */
   slug: string;
   name: string;
-  /** The set's color ("White R"), when it has one. */
-  variant?: string;
-  /** Its pieces, in the manifest's order (at least two). */
-  pieces: SetPiece[];
+  /** In the manifest's order (at least two). */
+  products: Product[];
 };
 
+/** A filter on /shop: a manifest category and its label. */
+export type ShopCategory = { slug: string; label: string };
+
 /**
- * Every mockup is a 1400px square JPEG (checked 2026-12-05: all 149). If a
+ * The filters' order and labels (Justin, 2026-12-05). A category the
+ * manifest adds that isn't here goes after the known ones, before
+ * Exclusives, labeled from its slug.
+ */
+const CATEGORY_ORDER: ShopCategory[] = [
+  { slug: "tees", label: "Tees" },
+  { slug: "tanks", label: "Tanks" },
+  { slug: "hoodies", label: "Hoodies" },
+  { slug: "bottoms", label: "Bottoms" },
+  { slug: "women", label: "Women" },
+  { slug: "kids", label: "Kids" },
+  { slug: "headwear", label: "Headwear" },
+  { slug: "accessories", label: "Accessories" },
+  { slug: "exclusive", label: "Exclusives" },
+];
+
+/**
+ * Every mockup is a 1400px square JPEG (checked 2026-12-05: all 351). If a
  * new batch comes in another size, give each image its own size here.
  */
 const IMAGE_SIZE = 1400;
 
 /**
- * The display order, by kind. The products the shop opened with keep the
- * names it used then (sweats-r takes the manifest's new name, since the
- * manifest renamed it); the rest use the manifest's name. A description
- * here is used only when the manifest has none.
+ * The order within each category (the categories' order is above). The
+ * products the shop opened with keep the names it used then (sweats-r
+ * takes the manifest's new name, since the manifest renamed it); the rest
+ * use the manifest's name. A description here is used only when the
+ * manifest has none.
  */
 const LINE: {
   slug: string;
@@ -144,6 +161,7 @@ const LINE: {
   { slug: "tee-only-competing" },
   { slug: "tee-echo-stack" },
   { slug: "tee-rir-0" },
+  { slug: "tee-heavy-flow" },
   { slug: "performance-tee-run", name: "Run Performance Tee" },
   { slug: "performance-tee-r", name: "R Performance Tee" },
   { slug: "polo-quarter-zip-r" },
@@ -158,6 +176,7 @@ const LINE: {
   { slug: "tank-run" },
   { slug: "tank-crewneck-r" },
   { slug: "tank-boxy-french-terry-r" },
+  { slug: "tank-est-2026" },
   {
     slug: "tank-17-7",
     note: { text: "Veterans Crisis Line: call 988, press 1", href: "tel:988" },
@@ -171,19 +190,23 @@ const LINE: {
     slug: "hoodie-performance-repflow-training",
     name: "Repflow Training Performance Pullover",
   },
+  { slug: "hoodie-gramps" },
   { slug: "quarter-zip-r" },
+  { slug: "jacket-soft-hooded-r" },
   // Bottoms
   { slug: "sweats-r" },
   { slug: "shorts-2in1-r" },
   { slug: "shorts-training-r" },
   // Women
   { slug: "leggings-r" },
-  { slug: "scrunch-leggings-r" },
+  { slug: "leggings-lycra-r" },
   { slug: "biker-shorts-r" },
   { slug: "sports-bra-strappy" },
   { slug: "sports-bra-crossover" },
   { slug: "halter-tank-r" },
   { slug: "v-neck-tank-repflow-training" },
+  { slug: "tank-baddie-paneling" },
+  { slug: "tee-baddie-cropped" },
   { slug: "crop-long-sleeve-repflow-training" },
   { slug: "yoga-jacket-r" },
   { slug: "crop-jacket-r" },
@@ -192,6 +215,10 @@ const LINE: {
   { slug: "cropped-hoodie-nobody-cares" },
   { slug: "wide-leg-sweats-women-r" },
   { slug: "straight-leg-sweats-women-r" },
+  // Kids
+  { slug: "kids-crewneck-slime-r" },
+  { slug: "kids-coach-jacket" },
+  { slug: "kids-track-pants" },
   // Headwear
   { slug: "cap-5-panel-r" },
   { slug: "cap-flat-bill-r" },
@@ -207,42 +234,36 @@ const LINE: {
 
 /**
  * The view, from the file name: "cap-flat-bill-r-02-left-front.jpg" is
- * "left front". A trailing number ("front-2") is dropped, and so is the
- * variant's color ("front-lime" in the Lime R variant is "front").
+ * "left front", and "leggings-r-03-white-r-black-back.jpg" (style White R,
+ * color Black) is "back". A trailing number ("front-2") is dropped.
  */
-function viewOf(slug: string, file: string, variant?: string): string {
-  const color = variant?.split(" ")[0]?.toLowerCase();
-  const words = file
+function viewOf(slug: string, file: string, v?: ManifestVariant): string {
+  let rest = file
     .replace(/\.[a-z]+$/i, "")
     .slice(slug.length)
     .replace(/^-\d+-/, "")
-    .replace(/-\d+$/, "")
-    .split("-")
-    .filter((w) => w && w !== color);
-  return words.join(" ");
+    .replace(/-\d+$/, "");
+  for (const part of [v?.style, v?.color, v?.name]) {
+    const s = part ? optionSlug(part) : "";
+    if (s && rest.startsWith(`${s}-`)) rest = rest.slice(s.length + 1);
+  }
+  return rest.split("-").filter(Boolean).join(" ");
 }
 
 function image(
   slug: string,
   name: string,
   file: string,
-  variant?: string,
+  v?: ManifestVariant,
 ): ProductImage {
-  const view = viewOf(slug, file, variant);
+  // "R Logo High-Waisted Leggings, Black, White R, back".
+  const label = v ? (v.color || v.style ? [v.color, v.style] : [v.name]) : [];
   return {
     src: `/shop/${slug}/${file}`,
-    alt: [name, variant, view].filter(Boolean).join(", "),
+    alt: [name, ...label, viewOf(slug, file, v)].filter(Boolean).join(", "),
     width: IMAGE_SIZE,
     height: IMAGE_SIZE,
   };
-}
-
-/** "White R" → "white-r": a color in a link (?variant=white-r). */
-export function variantSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 function toProduct(
@@ -250,25 +271,32 @@ function toProduct(
   extra?: (typeof LINE)[number],
 ): Product {
   const name = extra?.name ?? entry.name;
-  const variants = (entry.variants ?? [])
+  const variants: ProductVariant[] = (entry.variants ?? [])
     .filter((v) => v.images.length > 0)
-    .map((v) => ({
-      name: v.name,
-      slug: variantSlug(v.name),
-      images: v.images.map((f) => image(entry.slug, name, f, v.name)),
-    }));
+    .map((v) => {
+      const style = v.style?.trim() || undefined;
+      const color = v.color?.trim() || undefined;
+      return {
+        name: v.name,
+        slug: optionSlug(v.name),
+        style,
+        styleSlug: style ? optionSlug(style) : undefined,
+        color,
+        colorSlug: color ? optionSlug(color) : undefined,
+        images: v.images.map((f) => image(entry.slug, name, f, v)),
+      };
+    });
   return {
     slug: entry.slug,
     name,
     category: entry.category,
     description: entry.description?.trim() || extra?.description,
     note: extra?.note,
-    // One color: its images, labeled with it, and no buttons.
     images:
       variants.length > 0
         ? variants[0].images
         : entry.images.map((f) => image(entry.slug, name, f)),
-    variants: variants.length > 1 ? variants : [],
+    variants,
     exclusive: entry.exclusive === true,
   };
 }
@@ -278,13 +306,38 @@ const ENTRIES = MANIFEST.products.filter((e) => e.images.length > 0);
 const BY_MANIFEST_SLUG = new Map(ENTRIES.map((e) => [e.slug, e]));
 const LISTED = new Set(LINE.map((l) => l.slug));
 
+/** The filters, in order: the known ones, then any new category, Exclusives last. */
+export const CATEGORIES: ShopCategory[] = (() => {
+  const used = new Set(ENTRIES.map((e) => e.category));
+  const known = new Set(CATEGORY_ORDER.map((c) => c.slug));
+  const added = [...used]
+    .filter((c) => !known.has(c))
+    .map((c) => ({ slug: c, label: c.charAt(0).toUpperCase() + c.slice(1) }));
+  const last = CATEGORY_ORDER[CATEGORY_ORDER.length - 1];
+  return [...CATEGORY_ORDER.slice(0, -1), ...added, last].filter((c) =>
+    used.has(c.slug),
+  );
+})();
+
+const RANK = new Map(CATEGORIES.map((c, i) => [c.slug, i]));
+
 const ALL: Product[] = [
   ...LINE.flatMap((l) => {
     const entry = BY_MANIFEST_SLUG.get(l.slug);
     return entry ? [toProduct(entry, l)] : [];
   }),
   ...ENTRIES.filter((e) => !LISTED.has(e.slug)).map((e) => toProduct(e)),
-];
+]
+  // By category; LINE's order within one (sort is stable).
+  .sort((a, b) => (RANK.get(a.category) ?? 0) - (RANK.get(b.category) ?? 0));
+
+// The old set pages (/shop/set-…) and /shop/sets/… redirect to /shop
+// (next.config.ts), so no product may live there.
+for (const p of ALL) {
+  if (p.slug === "sets" || p.slug.startsWith("set-")) {
+    throw new Error(`Shop: product "${p.slug}" is under the set redirect`);
+  }
+}
 
 /**
  * The line: every product that isn't an exclusive. "All pieces" on /shop,
@@ -308,50 +361,20 @@ export function isSellable(p: Product): boolean {
 
 const BY_SLUG = new Map(ALL_PRODUCTS.map((p) => [p.slug, p]));
 
-/**
- * A set's piece. With the set's color: that color's images and a link that
- * opens the product page on it. A piece that doesn't come in the color (or
- * comes in one color only) shows its own images and links to its page.
- */
-function toPiece(product: Product, color?: string): SetPiece {
-  const variant = color
-    ? product.variants.find((v) => v.slug === variantSlug(color))
-    : undefined;
-  return {
-    product,
-    variant,
-    images: variant?.images ?? product.images,
-    href: variant
-      ? `/shop/${product.slug}?variant=${variant.slug}`
-      : `/shop/${product.slug}`,
-  };
-}
-
-/**
- * The sets, with only the pieces that exist (a set needs two). A set's
- * slug shares /shop/{slug} with the products, so it must not be one of
- * theirs: the build fails rather than hide either page.
- */
+/** The sets, with only the pieces that exist (a set needs two). */
 export const SETS: ProductSet[] = (MANIFEST.sets ?? []).flatMap((s) => {
-  if (BY_SLUG.has(s.slug)) {
-    throw new Error(`Shop: set "${s.slug}" has a product's slug`);
-  }
-  const color = s.variant?.trim() || undefined;
-  const pieces = s.products.flatMap((slug) => {
+  const products = s.products.flatMap((slug) => {
     const p = BY_SLUG.get(slug);
-    return p ? [toPiece(p, color)] : [];
+    return p ? [p] : [];
   });
-  return pieces.length >= 2
-    ? [{ slug: s.slug, name: s.name, variant: color, pieces }]
-    : [];
+  return products.length >= 2 ? [{ slug: s.slug, name: s.name, products }] : [];
 });
-
-const SET_BY_SLUG = new Map(SETS.map((s) => [s.slug, s]));
 
 export function productBySlug(slug: string): Product | undefined {
   return BY_SLUG.get(slug);
 }
 
-export function setBySlug(slug: string): ProductSet | undefined {
-  return SET_BY_SLUG.get(slug);
+/** The sets a product is in ("Complete the set" on its page). */
+export function setsWith(slug: string): ProductSet[] {
+  return SETS.filter((s) => s.products.some((p) => p.slug === slug));
 }

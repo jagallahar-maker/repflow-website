@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import NotifyForm from "@/components/shop/NotifyForm";
-import ProductGrid, { SetGrid } from "@/components/shop/ProductGrid";
-import { EXCLUSIVES, PRODUCTS, SETS } from "@/lib/shop-products";
+import { toCard } from "@/components/shop/ProductGrid";
+import ShopBrowser from "@/components/shop/ShopBrowser";
+import { CATEGORIES, EXCLUSIVES, PRODUCTS } from "@/lib/shop-products";
 
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Repflow apparel is coming soon: tees, tanks, hoodies, sweats, shorts, leggings, sports bras, caps, beanies, a crossbody bag and matching sets. Leave your email to hear when the line drops.",
+    "Repflow apparel is coming soon: tees, tanks, hoodies, sweats, shorts, leggings, sports bras, kids pieces, caps, beanies and a crossbody bag. Leave your email to hear when the line drops.",
   alternates: { canonical: "/shop" },
 };
 
@@ -30,35 +31,15 @@ export default function ShopPage() {
 
       <section className="px-6 pb-24">
         <div className="mx-auto max-w-6xl">
-          {/* Exclusives first (display only: never counted in the line or
-              sold; lib/shop-products.ts), then sets, pieces made to go
-              together. The shop has no category filters, so everything
-              else is one grid below. */}
-          {EXCLUSIVES.length > 0 ? (
-            <div className="mb-16">
-              <h2 className="text-2xl font-black tracking-tight">Exclusives</h2>
-              <div className="mt-6">
-                <ProductGrid products={EXCLUSIVES} eager />
-              </div>
-            </div>
-          ) : null}
-
-          {SETS.length > 0 ? (
-            <div className="mb-16">
-              <h2 className="text-2xl font-black tracking-tight">Sets</h2>
-              <div className="mt-6">
-                <SetGrid sets={SETS} eager={EXCLUSIVES.length === 0} />
-              </div>
-            </div>
-          ) : null}
-
-          <h2 className="text-2xl font-black tracking-tight">All pieces</h2>
-          <div className="mt-6">
-            <ProductGrid
-              products={PRODUCTS}
-              eager={EXCLUSIVES.length === 0 && SETS.length === 0}
-            />
-          </div>
+          {/* Filters by category, Exclusives (display only: never counted
+              in the line or sold; lib/shop-products.ts) above All pieces.
+              Sets have no section: each piece's page shows "Complete the
+              set". */}
+          <ShopBrowser
+            categories={CATEGORIES}
+            exclusives={EXCLUSIVES.map(toCard)}
+            products={PRODUCTS.map(toCard)}
+          />
 
           <p className="mt-14 text-sm text-zinc-600">
             Mockups. Final garments may differ. Nothing on this page is for
