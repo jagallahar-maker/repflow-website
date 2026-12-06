@@ -13,6 +13,11 @@ export const TESTFLIGHT_URL = "https://testflight.apple.com/join/dKUeEjT2";
 // so approval alone isn't enough: the page 404s until it's actually out).
 export const APP_STORE_LIVE = false;
 
+// The apparel store (friends and family early access, with a code; Justin,
+// 2026-12-06). Opens in the same tab. /shop's banner and the early access
+// pieces (lib/shop-products.ts EARLY_ACCESS) link here.
+export const SHOP_STORE_URL = "https://shop.repflow.fitness";
+
 /** Where a download button points. */
 export const downloadUrl = () =>
   APP_STORE_LIVE ? APP_STORE_URL : TESTFLIGHT_URL;

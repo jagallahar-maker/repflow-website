@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import CompleteTheSet, { type SetCards } from "@/components/shop/CompleteTheSet";
 import NotifyForm from "@/components/shop/NotifyForm";
 import { ProductImagesFromAddress } from "@/components/shop/ProductImages";
+import { SHOP_STORE_URL } from "@/lib/app-links";
 import {
   ALL_PRODUCTS,
   productBySlug,
@@ -19,7 +20,8 @@ import type { VariantKey } from "@/lib/shop-variants";
  * when it's in a set. ?style=white-r&color=pink opens it on that variant;
  * that's the same page, so it keeps the product's canonical URL. Sets have
  * no pages any more: the old ones redirect to /shop (next.config.ts).
- * Nothing is for sale yet, so there's no price and no buy button.
+ * Nothing is sold here, so there's no price and no buy button; an early
+ * access piece links to the store (shop.repflow.fitness) instead.
  */
 
 export const dynamicParams = false;
@@ -38,27 +40,33 @@ export async function generateMetadata({
   if (!p) return {};
   return {
     title: p.name,
-    description: [
-      p.description,
-      `${p.name}, from Repflow apparel. Coming soon: leave your email to hear when it drops.`,
-    ]
-      .filter(Boolean)
-      .join(" "),
+    // Early access pieces are on the store now: the name and that, only.
+    description: p.earlyAccess
+      ? `${p.name}. Available now in early access from Repflow.`
+      : [
+          p.description,
+          `${p.name}, from Repflow apparel. Coming soon: leave your email to hear when it drops.`,
+        ]
+          .filter(Boolean)
+          .join(" "),
     alternates: { canonical: `/shop/${p.slug}` },
   };
 }
 
-/** Coming soon, and Exclusive for a display-only exclusive. */
-function ComingSoon({ exclusive = false }: { exclusive?: boolean }) {
+/**
+ * Coming soon, or Early access for a piece released to friends and family;
+ * and Exclusive for a display-only exclusive.
+ */
+function Status({ product: p }: { product: Product }) {
   return (
     <div className="flex flex-wrap gap-2">
-      {exclusive ? (
+      {p.exclusive ? (
         <span className="inline-block rounded-full border border-white/40 bg-black px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
           Exclusive
         </span>
       ) : null}
       <span className="inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">
-        Coming soon
+        {p.earlyAccess ? "Early access" : "Coming soon"}
       </span>
     </div>
   );
@@ -134,18 +142,31 @@ export default async function ShopItemPage({
             <ProductImagesFromAddress product={p} />
 
             <div>
-              <ComingSoon exclusive={p.exclusive} />
+              <Status product={p} />
               <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl">
                 {p.name}
               </h1>
               <Description product={p} />
+
+              {p.earlyAccess ? (
+                // Friends and family early access: sold on the store.
+                <a
+                  href={SHOP_STORE_URL}
+                  className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-bold text-black transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  Shop with access code
+                </a>
+              ) : null}
 
               <div className="mt-8">
                 <NotifyForm />
               </div>
 
               <p className="mt-8 text-sm text-zinc-600">
-                Mockups. The final piece may differ. Not for sale yet.
+                Mockups. The final piece may differ.{" "}
+                {p.earlyAccess
+                  ? "Available now with an early access code."
+                  : "Not for sale yet."}
               </p>
 
               {/* Under the details: the other pieces of its sets, in the

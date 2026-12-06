@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SHOP_STORE_URL } from "@/lib/app-links";
 import type { Product, ProductImage } from "@/lib/shop-products";
 
 /**
@@ -22,6 +23,8 @@ export type ShopCardData = {
   first: ProductImage;
   second?: ProductImage;
   exclusive: boolean;
+  /** Released for friends and family early access (on the store). */
+  earlyAccess: boolean;
 };
 
 export function toCard(p: Product): ShopCardData {
@@ -32,13 +35,17 @@ export function toCard(p: Product): ShopCardData {
     first: p.images[0],
     second: p.images[1],
     exclusive: p.exclusive,
+    earlyAccess: p.earlyAccess,
   };
 }
 
 /**
  * One card: an image, and on hover a second one (when there is one). The
- * whole card links to its page, which has every image. Every card says
- * Coming soon; an exclusive (display only) also says Exclusive.
+ * image and name link to its page, which has every image. A card says
+ * Coming soon, or Early access for a piece released to friends and family,
+ * which also gets a "Shop with access code" button to the store (under the
+ * link: a link can't hold another). An exclusive (display only) also says
+ * Exclusive.
  *
  * The swap is CSS only. Tailwind's hover variants apply only on devices
  * that can hover (@media (hover: hover)), so on a phone a tap just opens
@@ -85,7 +92,7 @@ function ShopCard({ card: c, eager }: { card: ShopCardData; eager: boolean }) {
               </span>
             ) : null}
             <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">
-              Coming soon
+              {c.earlyAccess ? "Early access" : "Coming soon"}
             </span>
           </div>
         </div>
@@ -94,6 +101,17 @@ function ShopCard({ card: c, eager }: { card: ShopCardData; eager: boolean }) {
           {c.name}
         </h3>
       </Link>
+
+      {c.earlyAccess ? (
+        // The card's width; on a phone the label takes two even lines.
+        <a
+          href={SHOP_STORE_URL}
+          aria-label={`Shop ${c.name} with access code`}
+          className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full bg-brand px-4 py-1.5 text-center text-sm leading-tight font-bold text-balance text-black transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          Shop with access code
+        </a>
+      ) : null}
     </li>
   );
 }

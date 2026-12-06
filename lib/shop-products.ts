@@ -29,14 +29,19 @@ import { optionSlug, type VariantKey } from "@/lib/shop-variants";
  * that counts the line or will sell it (the email signup, a future "Shop
  * all" or add to cart) starts from PRODUCTS and checks isSellable().
  *
+ * Early access (EARLY_ACCESS below): the pieces released to friends and
+ * family on the store (shop.repflow.fitness, with a code). Their card and
+ * page say "Early access" in place of Coming soon and link to the store.
+ *
  * To update the line: copy the new store/ folder's manifest.json and the
  * images it names into public/shop/. A product in the manifest but not in
  * LINE still shows, at the end of its category, under its manifest name.
  * A product in LINE but not in the manifest doesn't show (there are no
  * images for it).
  *
- * No prices here on purpose. Nothing is for sale yet, and a price in the
- * data is a price that leaks onto the page by accident.
+ * No prices here on purpose. Nothing is sold on this site (early access
+ * pieces are sold on the store), and a price in the data is a price that
+ * leaks onto the page by accident.
  */
 
 type ManifestVariant = {
@@ -104,6 +109,8 @@ export type Product = {
    * never counted or sold. See isSellable.
    */
   exclusive: boolean;
+  /** Released for friends and family early access (EARLY_ACCESS). */
+  earlyAccess: boolean;
 };
 
 /** Pieces that go together; shown as "Complete the set" on each piece's page. */
@@ -139,6 +146,21 @@ const CATEGORY_ORDER: ShopCategory[] = [
  * new batch comes in another size, give each image its own size here.
  */
 const IMAGE_SIZE = 1400;
+
+/**
+ * Released for friends and family early access (Justin, 2026-12-06): on
+ * the store at shop.repflow.fitness with a code. Everything else stays
+ * Coming soon. A slug here that isn't in the manifest, or is an exclusive
+ * (display only), fails the build.
+ */
+const EARLY_ACCESS = new Set([
+  "tee-strength",
+  "tee-nobody-cares",
+  "tank-crewneck-r",
+  "hoodie-heavyweight-repflow-training",
+  "cropped-hoodie-nobody-cares",
+  "wide-leg-sweats-women-r",
+]);
 
 /**
  * The order within each category (the categories' order is above). Names
@@ -299,6 +321,7 @@ function toProduct(
         : entry.images.map((f) => image(entry.slug, name, f)),
     variants,
     exclusive: entry.exclusive === true,
+    earlyAccess: EARLY_ACCESS.has(entry.slug),
   };
 }
 
@@ -337,6 +360,15 @@ const ALL: Product[] = [
 for (const p of ALL) {
   if (p.slug === "sets" || p.slug.startsWith("set-")) {
     throw new Error(`Shop: product "${p.slug}" is under the set redirect`);
+  }
+  if (p.earlyAccess && p.exclusive) {
+    throw new Error(`Shop: "${p.slug}" is an exclusive (display only), not early access`);
+  }
+}
+// A typo in EARLY_ACCESS would quietly leave a released piece on Coming soon.
+for (const slug of EARLY_ACCESS) {
+  if (!ALL.some((p) => p.slug === slug)) {
+    throw new Error(`Shop: early access "${slug}" isn't in the manifest`);
   }
 }
 
