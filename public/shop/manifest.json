@@ -228,6 +228,15 @@
       ]
     },
     {
+      "slug": "tee-start",
+      "name": ";Start Heavyweight Tee",
+      "category": "tees",
+      "images": [
+        "tee-start-01-classic-black-front.jpg",
+        "tee-start-02-classic-black-back.jpg"
+      ]
+    },
+    {
       "slug": "tee-heavy-flow-pump-cover",
       "name": "Heavy Flow Pump Cover",
       "category": "tees",
@@ -915,6 +924,37 @@
           "style": "White R",
           "color": "Black",
           "hex": "#111111"
+        }
+      ]
+    },
+    {
+      "slug": "hoodie-lock-in",
+      "name": "Lock In Heavyweight Hoodie",
+      "category": "hoodies",
+      "images": [
+        "hoodie-lock-in-01-black-front.jpg",
+        "hoodie-lock-in-02-black-back.jpg",
+        "hoodie-lock-in-03-medium-gray-front.jpg",
+        "hoodie-lock-in-04-medium-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "hoodie-lock-in-01-black-front.jpg",
+            "hoodie-lock-in-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Medium Gray",
+          "images": [
+            "hoodie-lock-in-03-medium-gray-front.jpg",
+            "hoodie-lock-in-04-medium-gray-back.jpg"
+          ],
+          "color": "Medium Gray",
+          "hex": "#a8a39d"
         }
       ]
     },

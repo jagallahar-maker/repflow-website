@@ -147,13 +147,14 @@ const CATEGORY_ORDER: ShopCategory[] = [
 ];
 
 /**
- * Every mockup is a 1400px square JPEG (checked 2026-12-06: all 349). If a
+ * Every mockup is a 1400px square JPEG (checked 2026-12-06: all 355). If a
  * new batch comes in another size, give each image its own size here.
  */
 const IMAGE_SIZE = 1400;
 
 /**
- * Drop 01, on sale on the store (Justin, 2026-12-06): each piece and its
+ * On sale on the store (Drop 01, Justin, 2026-12-06; tee-start and
+ * hoodie-lock-in added the same day): each piece and its
  * product page there. Everything else stays Coming soon. A slug here that
  * isn't in the manifest, is an exclusive (display only), or a link that
  * isn't a product on the store fails the build.
@@ -171,6 +172,9 @@ const AVAILABLE_NOW: Record<string, string> = {
     "https://shop.repflow.fitness/products/essential-cropped-hoodie",
   "wide-leg-sweats-women-r":
     "https://shop.repflow.fitness/products/women-s-wide-leg-sweatpants",
+  "tee-start": "https://shop.repflow.fitness/products/start-heavyweight-tee",
+  "hoodie-lock-in":
+    "https://shop.repflow.fitness/products/lock-in-heavyweight-hoodie",
 };
 
 /**
