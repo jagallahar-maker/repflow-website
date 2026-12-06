@@ -135,7 +135,7 @@ const CATEGORY_ORDER: ShopCategory[] = [
 ];
 
 /**
- * Every mockup is a 1400px square JPEG (checked 2026-12-06: all 341). If a
+ * Every mockup is a 1400px square JPEG (checked 2026-12-06: all 349). If a
  * new batch comes in another size, give each image its own size here.
  */
 const IMAGE_SIZE = 1400;

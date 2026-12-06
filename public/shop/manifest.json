@@ -1511,17 +1511,19 @@
       "name": "Nobody Cares Cropped Hoodie",
       "category": "women",
       "images": [
-        "cropped-hoodie-nobody-cares-01-black-front.jpg",
-        "cropped-hoodie-nobody-cares-02-black-back.jpg",
-        "cropped-hoodie-nobody-cares-03-flower-gray-front.jpg",
-        "cropped-hoodie-nobody-cares-04-flower-gray-back.jpg"
+        "cropped-hoodie-nobody-cares-01-black-back.jpg",
+        "cropped-hoodie-nobody-cares-02-black-front.jpg",
+        "cropped-hoodie-nobody-cares-03-flower-gray-back.jpg",
+        "cropped-hoodie-nobody-cares-04-flower-gray-front.jpg",
+        "cropped-hoodie-nobody-cares-05-oat-gray-back.jpg",
+        "cropped-hoodie-nobody-cares-06-oat-gray-front.jpg"
       ],
       "variants": [
         {
           "name": "Black",
           "images": [
-            "cropped-hoodie-nobody-cares-01-black-front.jpg",
-            "cropped-hoodie-nobody-cares-02-black-back.jpg"
+            "cropped-hoodie-nobody-cares-01-black-back.jpg",
+            "cropped-hoodie-nobody-cares-02-black-front.jpg"
           ],
           "color": "Black",
           "hex": "#111111"
@@ -1529,11 +1531,20 @@
         {
           "name": "Flower Gray",
           "images": [
-            "cropped-hoodie-nobody-cares-03-flower-gray-front.jpg",
-            "cropped-hoodie-nobody-cares-04-flower-gray-back.jpg"
+            "cropped-hoodie-nobody-cares-03-flower-gray-back.jpg",
+            "cropped-hoodie-nobody-cares-04-flower-gray-front.jpg"
           ],
           "color": "Flower Gray",
           "hex": "#b5b5b5"
+        },
+        {
+          "name": "Oat Gray",
+          "images": [
+            "cropped-hoodie-nobody-cares-05-oat-gray-back.jpg",
+            "cropped-hoodie-nobody-cares-06-oat-gray-front.jpg"
+          ],
+          "color": "Oat Gray",
+          "hex": "#dcdad3"
         }
       ]
     },
@@ -1549,7 +1560,11 @@
         "wide-leg-sweats-women-r-05-white-r-black-front.jpg",
         "wide-leg-sweats-women-r-06-white-r-black-back.jpg",
         "wide-leg-sweats-women-r-07-white-r-brown-front.jpg",
-        "wide-leg-sweats-women-r-08-white-r-brown-back.jpg"
+        "wide-leg-sweats-women-r-08-white-r-brown-back.jpg",
+        "wide-leg-sweats-women-r-09-black-r-heather-gray-front.jpg",
+        "wide-leg-sweats-women-r-10-black-r-heather-gray-back.jpg",
+        "wide-leg-sweats-women-r-11-black-r-pink-front.jpg",
+        "wide-leg-sweats-women-r-12-black-r-pink-back.jpg"
       ],
       "variants": [
         {
@@ -1591,6 +1606,26 @@
           "style": "White R",
           "color": "Brown",
           "hex": "#5a4030"
+        },
+        {
+          "name": "Heather Gray / Black R",
+          "images": [
+            "wide-leg-sweats-women-r-09-black-r-heather-gray-front.jpg",
+            "wide-leg-sweats-women-r-10-black-r-heather-gray-back.jpg"
+          ],
+          "style": "Black R",
+          "color": "Heather Gray",
+          "hex": "#8a8a8a"
+        },
+        {
+          "name": "Pink / Black R",
+          "images": [
+            "wide-leg-sweats-women-r-11-black-r-pink-front.jpg",
+            "wide-leg-sweats-women-r-12-black-r-pink-back.jpg"
+          ],
+          "style": "Black R",
+          "color": "Pink",
+          "hex": "#f3b8cc"
         }
       ]
     },
@@ -1807,7 +1842,51 @@
       "category": "women",
       "images": [
         "straight-leg-sweats-women-r-01-black-front.jpg",
-        "straight-leg-sweats-women-r-02-black-back.jpg"
+        "straight-leg-sweats-women-r-02-black-back.jpg",
+        "straight-leg-sweats-women-r-03-flower-gray-front.jpg",
+        "straight-leg-sweats-women-r-04-flower-gray-back.jpg",
+        "straight-leg-sweats-women-r-05-oat-gray-front.jpg",
+        "straight-leg-sweats-women-r-06-oat-gray-back.jpg",
+        "straight-leg-sweats-women-r-07-white-front.jpg",
+        "straight-leg-sweats-women-r-08-white-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "straight-leg-sweats-women-r-01-black-front.jpg",
+            "straight-leg-sweats-women-r-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Flower Gray",
+          "images": [
+            "straight-leg-sweats-women-r-03-flower-gray-front.jpg",
+            "straight-leg-sweats-women-r-04-flower-gray-back.jpg"
+          ],
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
+        },
+        {
+          "name": "Oat Gray",
+          "images": [
+            "straight-leg-sweats-women-r-05-oat-gray-front.jpg",
+            "straight-leg-sweats-women-r-06-oat-gray-back.jpg"
+          ],
+          "color": "Oat Gray",
+          "hex": "#dcdad3"
+        },
+        {
+          "name": "White",
+          "images": [
+            "straight-leg-sweats-women-r-07-white-front.jpg",
+            "straight-leg-sweats-women-r-08-white-back.jpg"
+          ],
+          "color": "White",
+          "hex": "#f7f7f5"
+        }
       ]
     },
     {
