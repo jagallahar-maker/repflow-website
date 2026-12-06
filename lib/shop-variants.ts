@@ -6,10 +6,11 @@
  * variants; this file decides which one the page shows.
  *
  * A manifest variant has a name and images, and optionally a style ("White
- * R", "Lime Shadow") and a color ("Pink"). When any variant has either, the
- * page has a Style row (when there are 2+ styles) and a Color row (when
- * there are 2+ colors) that lists only the selected style's colors.
- * Variants with only a name get one row of buttons by name.
+ * R", "Lime Shadow") and a color ("Pink", with its "hex" for the swatch).
+ * When any variant has either, the page has a Style row of text buttons
+ * (when there are 2+ styles) and a Color row of round swatches (when there
+ * are 2+ colors) that lists only the selected style's colors. Variants
+ * with only a name get one row of text buttons by name.
  *
  * The selection lives in the address: ?style=white-r&color=pink, or
  * ?variant=white-r for variants with only a name. The first variant is the
@@ -28,10 +29,12 @@ export type VariantKey = {
   styleSlug?: string;
   color?: string;
   colorSlug?: string;
+  /** The color's swatch, "#1f2c45" (only with a color). */
+  hex?: string;
 };
 
-/** One button: its label and its value in the address. */
-export type VariantOption = { name: string; slug: string };
+/** One button: its label, its value in the address, and a color's swatch. */
+export type VariantOption = { name: string; slug: string; hex?: string };
 
 /** What the address asks for (each null when it isn't there). */
 export type VariantQuery = {
@@ -70,7 +73,9 @@ function styleOf(v: VariantKey): VariantOption | undefined {
 }
 
 function colorOf(v: VariantKey): VariantOption | undefined {
-  return v.color && v.colorSlug ? { name: v.color, slug: v.colorSlug } : undefined;
+  return v.color && v.colorSlug
+    ? { name: v.color, slug: v.colorSlug, hex: v.hex }
+    : undefined;
 }
 
 /** Every style, in the manifest's order. */

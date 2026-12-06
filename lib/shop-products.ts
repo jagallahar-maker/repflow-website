@@ -42,6 +42,8 @@ type ManifestVariant = {
   name: string;
   images: string[];
   color?: string;
+  /** The color's swatch, "#1f2c45". */
+  hex?: string;
   style?: string;
 };
 
@@ -132,7 +134,7 @@ const CATEGORY_ORDER: ShopCategory[] = [
 ];
 
 /**
- * Every mockup is a 1400px square JPEG (checked 2026-12-05: all 351). If a
+ * Every mockup is a 1400px square JPEG (checked 2026-12-05: all 321). If a
  * new batch comes in another size, give each image its own size here.
  */
 const IMAGE_SIZE = 1400;
@@ -152,6 +154,7 @@ const LINE: {
 }[] = [
   // Tees
   { slug: "tee-nobody-cares", name: "Nobody Cares / Train Harder Tee" },
+  { slug: "tee-dad-bod" },
   { slug: "tee-strength", name: "Strength Tee" },
   { slug: "tee-resilient", name: "Resilient Tee" },
   { slug: "tee-growth", name: "Growth Tee" },
@@ -276,6 +279,10 @@ function toProduct(
     .map((v) => {
       const style = v.style?.trim() || undefined;
       const color = v.color?.trim() || undefined;
+      // Only a real 6-digit hex reaches a style attribute.
+      const hex = color && /^#[0-9a-f]{6}$/i.test(v.hex?.trim() ?? "")
+        ? v.hex!.trim().toLowerCase()
+        : undefined;
       return {
         name: v.name,
         slug: optionSlug(v.name),
@@ -283,6 +290,7 @@ function toProduct(
         styleSlug: style ? optionSlug(style) : undefined,
         color,
         colorSlug: color ? optionSlug(color) : undefined,
+        hex,
         images: v.images.map((f) => image(entry.slug, name, f, v)),
       };
     });

@@ -15,19 +15,25 @@ import {
   type VariantQuery,
 } from "@/lib/shop-variants";
 
-/** One row of buttons: "Style: White R" and a button per option. */
+/**
+ * One row: "Style: White R" and a button per option. [swatches]: round
+ * color swatches (from each option's hex) in place of text buttons; the
+ * label then names the selected color ("Color: Navy Blue").
+ */
 function OptionRow({
   label,
   product,
   options,
   current,
   onPick,
+  swatches = false,
 }: {
   label: string;
   product: string;
   options: VariantOption[];
   current?: string;
   onPick?: (slug: string) => void;
+  swatches?: boolean;
 }) {
   const shown = options.find((o) => o.slug === current);
   return (
@@ -38,31 +44,65 @@ function OptionRow({
           {shown?.name}
         </span>
       </p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {options.map((o) => (
-          <button
-            key={o.slug}
-            type="button"
-            onClick={() => onPick?.(o.slug)}
-            aria-pressed={o.slug === current}
-            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-              o.slug === current
-                ? "border-brand bg-brand text-black"
-                : "border-zinc-700 text-zinc-200 hover:border-zinc-500"
-            }`}
-          >
-            {o.name}
-          </button>
-        ))}
-      </div>
+      {swatches ? (
+        // A 44px tap target around each 28px swatch; -ml-2 lines the
+        // first swatch up with the label.
+        <div className="-ml-2 mt-1 flex flex-wrap">
+          {options.map((o) => {
+            const on = o.slug === current;
+            return (
+              <button
+                key={o.slug}
+                type="button"
+                onClick={() => onPick?.(o.slug)}
+                aria-pressed={on}
+                aria-label={o.name}
+                title={o.name}
+                className="group flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-brand"
+              >
+                <span
+                  aria-hidden="true"
+                  // The neutral edge keeps white and light colors visible.
+                  style={{ backgroundColor: o.hex }}
+                  className={`h-7 w-7 rounded-full border border-zinc-500 transition ${
+                    on
+                      ? "ring-2 ring-brand ring-offset-2 ring-offset-black"
+                      : "group-hover:border-zinc-200"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {options.map((o) => (
+            <button
+              key={o.slug}
+              type="button"
+              onClick={() => onPick?.(o.slug)}
+              aria-pressed={o.slug === current}
+              className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                o.slug === current
+                  ? "border-brand bg-brand text-black"
+                  : "border-zinc-700 text-zinc-200 hover:border-zinc-500"
+              }`}
+            >
+              {o.name}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
 /**
  * A product's images and its variant buttons (lib/shop-variants.ts): a
- * Style row and a Color row (only the selected style's colors), or for
- * variants with only a name, one row by name. [index]: the variant shown.
+ * Style row (text) and a Color row (swatches; only the selected style's
+ * colors), or for variants with only a name, one row by name. A color
+ * without a hex turns its row back into text buttons. [index]: the variant
+ * shown.
  * [onPick]: what a button asks for; the page puts it in the address.
  */
 function ProductImages({
@@ -107,6 +147,7 @@ function ProductImages({
           options={colors}
           current={current?.colorSlug}
           onPick={(color) => onPick?.({ style: current?.styleSlug, color })}
+          swatches={colors.every((c) => c.hex)}
         />
       ) : null}
 

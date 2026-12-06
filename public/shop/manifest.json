@@ -80,7 +80,8 @@
             "performance-tee-run-01-black-front.jpg",
             "performance-tee-run-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flecking Gray",
@@ -88,7 +89,8 @@
             "performance-tee-run-03-flecking-gray-front.jpg",
             "performance-tee-run-04-flecking-gray-back.jpg"
           ],
-          "color": "Flecking Gray"
+          "color": "Flecking Gray",
+          "hex": "#a9a9a9"
         }
       ]
     },
@@ -111,7 +113,8 @@
             "performance-tee-r-01-black-front.jpg",
             "performance-tee-r-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flecking Gray",
@@ -119,7 +122,8 @@
             "performance-tee-r-03-flecking-gray-front.jpg",
             "performance-tee-r-04-flecking-gray-back.jpg"
           ],
-          "color": "Flecking Gray"
+          "color": "Flecking Gray",
+          "hex": "#a9a9a9"
         },
         {
           "name": "White",
@@ -127,7 +131,8 @@
             "performance-tee-r-05-white-front.jpg",
             "performance-tee-r-06-white-back.jpg"
           ],
-          "color": "White"
+          "color": "White",
+          "hex": "#f7f7f5"
         }
       ]
     },
@@ -159,7 +164,8 @@
             "tee-echo-stack-01-classic-black-front.jpg",
             "tee-echo-stack-02-classic-black-back.jpg"
           ],
-          "color": "Classic Black"
+          "color": "Classic Black",
+          "hex": "#111111"
         },
         {
           "name": "Light Gray",
@@ -167,7 +173,8 @@
             "tee-echo-stack-03-light-gray-front.jpg",
             "tee-echo-stack-04-light-gray-back.jpg"
           ],
-          "color": "Light Gray"
+          "color": "Light Gray",
+          "hex": "#cfd0d2"
         },
         {
           "name": "Lucent White",
@@ -175,7 +182,8 @@
             "tee-echo-stack-05-lucent-white-front.jpg",
             "tee-echo-stack-06-lucent-white-back.jpg"
           ],
-          "color": "Lucent White"
+          "color": "Lucent White",
+          "hex": "#f7f7f5"
         }
       ]
     },
@@ -195,6 +203,37 @@
       "images": [
         "polo-quarter-zip-r-01-front.jpg",
         "polo-quarter-zip-r-02-back.jpg"
+      ]
+    },
+    {
+      "slug": "tee-dad-bod",
+      "name": "Not a Dad Bod / Father Figure Tee",
+      "category": "tees",
+      "images": [
+        "tee-dad-bod-01-classic-black-front.jpg",
+        "tee-dad-bod-02-classic-black-back.jpg",
+        "tee-dad-bod-03-light-gray-front.jpg",
+        "tee-dad-bod-04-light-gray-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Classic Black",
+          "images": [
+            "tee-dad-bod-01-classic-black-front.jpg",
+            "tee-dad-bod-02-classic-black-back.jpg"
+          ],
+          "color": "Classic Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Light Gray",
+          "images": [
+            "tee-dad-bod-03-light-gray-front.jpg",
+            "tee-dad-bod-04-light-gray-back.jpg"
+          ],
+          "color": "Light Gray",
+          "hex": "#cfd0d2"
+        }
       ]
     },
     {
@@ -219,7 +258,8 @@
             "tee-heavy-flow-02-lime-r-black-front.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Apricot / Lime R",
@@ -228,7 +268,8 @@
             "tee-heavy-flow-04-lime-r-apricot-front.jpg"
           ],
           "style": "Lime R",
-          "color": "Apricot"
+          "color": "Apricot",
+          "hex": "#e7e1cf"
         },
         {
           "name": "Black / White R",
@@ -237,7 +278,8 @@
             "tee-heavy-flow-06-white-r-black-front.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Apricot / White R",
@@ -246,7 +288,8 @@
             "tee-heavy-flow-08-white-r-apricot-front.jpg"
           ],
           "style": "White R",
-          "color": "Apricot"
+          "color": "Apricot",
+          "hex": "#e7e1cf"
         }
       ]
     },
@@ -267,7 +310,8 @@
             "tank-grind-01-black-front.jpg",
             "tank-grind-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -275,7 +319,8 @@
             "tank-grind-03-flower-gray-front.jpg",
             "tank-grind-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
@@ -302,7 +347,8 @@
             "muscle-tank-repflow-training-01-black-front.jpg",
             "muscle-tank-repflow-training-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Dark Gray",
@@ -310,7 +356,8 @@
             "muscle-tank-repflow-training-03-dark-gray-front.jpg",
             "muscle-tank-repflow-training-04-dark-gray-back.jpg"
           ],
-          "color": "Dark Gray"
+          "color": "Dark Gray",
+          "hex": "#4a4f55"
         },
         {
           "name": "Blue",
@@ -318,7 +365,8 @@
             "muscle-tank-repflow-training-05-blue-front.jpg",
             "muscle-tank-repflow-training-06-blue-back.jpg"
           ],
-          "color": "Blue"
+          "color": "Blue",
+          "hex": "#5a9fe0"
         },
         {
           "name": "Coffee",
@@ -326,7 +374,8 @@
             "muscle-tank-repflow-training-07-coffee-front.jpg",
             "muscle-tank-repflow-training-08-coffee-back.jpg"
           ],
-          "color": "Coffee"
+          "color": "Coffee",
+          "hex": "#5b4a32"
         },
         {
           "name": "Pink",
@@ -334,7 +383,8 @@
             "muscle-tank-repflow-training-09-pink-front.jpg",
             "muscle-tank-repflow-training-10-pink-back.jpg"
           ],
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         }
       ]
     },
@@ -364,7 +414,8 @@
             "tank-crewneck-r-02-lime-r-black-back.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray / Lime R",
@@ -373,7 +424,8 @@
             "tank-crewneck-r-04-lime-r-flower-gray-back.jpg"
           ],
           "style": "Lime R",
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         },
         {
           "name": "Black / White R",
@@ -382,7 +434,8 @@
             "tank-crewneck-r-06-white-r-black-back.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray / White R",
@@ -391,7 +444,8 @@
             "tank-crewneck-r-08-white-r-flower-gray-back.jpg"
           ],
           "style": "White R",
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         },
         {
           "name": "Light Blue / White R",
@@ -400,7 +454,8 @@
             "tank-crewneck-r-10-white-r-light-blue-back.jpg"
           ],
           "style": "White R",
-          "color": "Light Blue"
+          "color": "Light Blue",
+          "hex": "#5f8f97"
         },
         {
           "name": "Apricot / White R",
@@ -409,7 +464,8 @@
             "tank-crewneck-r-12-white-r-apricot-back.jpg"
           ],
           "style": "White R",
-          "color": "Apricot"
+          "color": "Apricot",
+          "hex": "#e7e1cf"
         }
       ]
     },
@@ -430,7 +486,8 @@
             "tank-boxy-french-terry-r-01-black-front.jpg",
             "tank-boxy-french-terry-r-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Gray",
@@ -438,7 +495,8 @@
             "tank-boxy-french-terry-r-03-gray-front.jpg",
             "tank-boxy-french-terry-r-04-gray-back.jpg"
           ],
-          "color": "Gray"
+          "color": "Gray",
+          "hex": "#8e8e8e"
         }
       ]
     },
@@ -459,7 +517,8 @@
             "tank-growth-01-black-front.jpg",
             "tank-growth-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -467,7 +526,8 @@
             "tank-growth-03-flower-gray-front.jpg",
             "tank-growth-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
@@ -488,7 +548,8 @@
             "tank-resilient-01-black-front.jpg",
             "tank-resilient-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -496,7 +557,8 @@
             "tank-resilient-03-flower-gray-front.jpg",
             "tank-resilient-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
@@ -517,7 +579,8 @@
             "tank-strength-01-black-front.jpg",
             "tank-strength-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -525,7 +588,8 @@
             "tank-strength-03-flower-gray-front.jpg",
             "tank-strength-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
@@ -546,7 +610,8 @@
             "tank-results-01-black-front.jpg",
             "tank-results-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -554,7 +619,8 @@
             "tank-results-03-flower-gray-front.jpg",
             "tank-results-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
@@ -584,7 +650,8 @@
             "tank-run-01-black-front.jpg",
             "tank-run-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -592,7 +659,8 @@
             "tank-run-03-flower-gray-front.jpg",
             "tank-run-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
@@ -623,7 +691,8 @@
             "tank-est-2026-01-black-front.jpg",
             "tank-est-2026-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -631,7 +700,8 @@
             "tank-est-2026-03-flower-gray-front.jpg",
             "tank-est-2026-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
@@ -652,7 +722,8 @@
             "hoodie-heavyweight-repflow-training-01-black-front.jpg",
             "hoodie-heavyweight-repflow-training-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Medium Gray",
@@ -660,7 +731,8 @@
             "hoodie-heavyweight-repflow-training-03-medium-gray-front.jpg",
             "hoodie-heavyweight-repflow-training-04-medium-gray-back.jpg"
           ],
-          "color": "Medium Gray"
+          "color": "Medium Gray",
+          "hex": "#a8a39d"
         }
       ]
     },
@@ -681,7 +753,8 @@
             "hoodie-performance-repflow-training-01-black-front.jpg",
             "hoodie-performance-repflow-training-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Heather Gray",
@@ -689,7 +762,8 @@
             "hoodie-performance-repflow-training-03-heather-gray-front.jpg",
             "hoodie-performance-repflow-training-04-heather-gray-back.jpg"
           ],
-          "color": "Heather Gray"
+          "color": "Heather Gray",
+          "hex": "#8a8a8a"
         }
       ]
     },
@@ -713,7 +787,8 @@
             "quarter-zip-r-02-lime-r-black-back.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "White / Lime R",
@@ -722,7 +797,8 @@
             "quarter-zip-r-04-lime-r-white-back.jpg"
           ],
           "style": "Lime R",
-          "color": "White"
+          "color": "White",
+          "hex": "#f7f7f5"
         },
         {
           "name": "Black / White R",
@@ -731,7 +807,8 @@
             "quarter-zip-r-06-white-r-black-back.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         }
       ]
     },
@@ -752,7 +829,8 @@
             "hoodie-gramps-01-black-front.jpg",
             "hoodie-gramps-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Heather Gray",
@@ -760,7 +838,8 @@
             "hoodie-gramps-03-heather-gray-front.jpg",
             "hoodie-gramps-04-heather-gray-back.jpg"
           ],
-          "color": "Heather Gray"
+          "color": "Heather Gray",
+          "hex": "#8a8a8a"
         }
       ]
     },
@@ -781,7 +860,8 @@
             "jacket-soft-hooded-r-01-dark-gray-front.jpg",
             "jacket-soft-hooded-r-02-dark-gray-back.jpg"
           ],
-          "color": "Dark Gray"
+          "color": "Dark Gray",
+          "hex": "#4a4f55"
         },
         {
           "name": "Light Gray",
@@ -789,7 +869,8 @@
             "jacket-soft-hooded-r-03-light-gray-front.jpg",
             "jacket-soft-hooded-r-04-light-gray-back.jpg"
           ],
-          "color": "Light Gray"
+          "color": "Light Gray",
+          "hex": "#cfd0d2"
         }
       ]
     },
@@ -810,7 +891,8 @@
             "sweats-r-01-black-front.jpg",
             "sweats-r-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "White",
@@ -818,7 +900,8 @@
             "sweats-r-03-white-front.jpg",
             "sweats-r-04-white-back.jpg"
           ],
-          "color": "White"
+          "color": "White",
+          "hex": "#f7f7f5"
         }
       ]
     },
@@ -843,7 +926,8 @@
             "shorts-2in1-r-01-black-front.jpg",
             "shorts-2in1-r-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Navy Blue",
@@ -851,7 +935,8 @@
             "shorts-2in1-r-03-navy-blue-front.jpg",
             "shorts-2in1-r-04-navy-blue-back.jpg"
           ],
-          "color": "Navy Blue"
+          "color": "Navy Blue",
+          "hex": "#1f2c45"
         },
         {
           "name": "Light Gray",
@@ -859,7 +944,8 @@
             "shorts-2in1-r-05-light-gray-front.jpg",
             "shorts-2in1-r-06-light-gray-back.jpg"
           ],
-          "color": "Light Gray"
+          "color": "Light Gray",
+          "hex": "#cfd0d2"
         },
         {
           "name": "Khaki",
@@ -867,7 +953,8 @@
             "shorts-2in1-r-07-khaki-front.jpg",
             "shorts-2in1-r-08-khaki-back.jpg"
           ],
-          "color": "Khaki"
+          "color": "Khaki",
+          "hex": "#d8ccb0"
         }
       ]
     },
@@ -892,7 +979,8 @@
             "shorts-training-r-01-black-front.jpg",
             "shorts-training-r-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Dark Gray",
@@ -900,7 +988,8 @@
             "shorts-training-r-03-dark-gray-front.jpg",
             "shorts-training-r-04-dark-gray-back.jpg"
           ],
-          "color": "Dark Gray"
+          "color": "Dark Gray",
+          "hex": "#4a4f55"
         },
         {
           "name": "Army Green",
@@ -908,7 +997,8 @@
             "shorts-training-r-05-army-green-front.jpg",
             "shorts-training-r-06-army-green-back.jpg"
           ],
-          "color": "Army Green"
+          "color": "Army Green",
+          "hex": "#4b5537"
         },
         {
           "name": "Colorful Blue",
@@ -916,7 +1006,8 @@
             "shorts-training-r-07-colorful-blue-front.jpg",
             "shorts-training-r-08-colorful-blue-back.jpg"
           ],
-          "color": "Colorful Blue"
+          "color": "Colorful Blue",
+          "hex": "#1e4fc4"
         }
       ]
     },
@@ -935,30 +1026,8 @@
         "leggings-r-08-white-r-navy-blue-front.jpg",
         "leggings-r-09-white-r-plum-purple-back.jpg",
         "leggings-r-10-white-r-plum-purple-front.jpg",
-        "leggings-r-11-white-r-dark-purple-back.jpg",
-        "leggings-r-12-white-r-dark-purple-front.jpg",
-        "leggings-r-13-white-r-cobalt-back.jpg",
-        "leggings-r-14-white-r-cobalt-front.jpg",
-        "leggings-r-15-white-r-rose-red-back.jpg",
-        "leggings-r-16-white-r-rose-red-front.jpg",
-        "leggings-r-17-white-r-taupe-back.jpg",
-        "leggings-r-18-white-r-taupe-front.jpg",
-        "leggings-r-19-white-r-ash-purple-back.jpg",
-        "leggings-r-20-white-r-ash-purple-front.jpg",
-        "leggings-r-21-white-r-misty-purple-back.jpg",
-        "leggings-r-22-white-r-misty-purple-front.jpg",
-        "leggings-r-23-white-r-haze-blue-back.jpg",
-        "leggings-r-24-white-r-haze-blue-front.jpg",
-        "leggings-r-25-white-r-light-blue-back.jpg",
-        "leggings-r-26-white-r-light-blue-front.jpg",
-        "leggings-r-27-white-r-light-gray-back.jpg",
-        "leggings-r-28-white-r-light-gray-front.jpg",
-        "leggings-r-29-white-r-mint-green-back.jpg",
-        "leggings-r-30-white-r-mint-green-front.jpg",
-        "leggings-r-31-white-r-pink-back.jpg",
-        "leggings-r-32-white-r-pink-front.jpg",
-        "leggings-r-33-white-r-beige-back.jpg",
-        "leggings-r-34-white-r-beige-front.jpg"
+        "leggings-r-11-white-r-rose-red-back.jpg",
+        "leggings-r-12-white-r-rose-red-front.jpg"
       ],
       "variants": [
         {
@@ -968,7 +1037,8 @@
             "leggings-r-02-lime-r-black-front.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Black / White R",
@@ -977,7 +1047,8 @@
             "leggings-r-04-white-r-black-front.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Dark Gray / White R",
@@ -986,7 +1057,8 @@
             "leggings-r-06-white-r-dark-gray-front.jpg"
           ],
           "style": "White R",
-          "color": "Dark Gray"
+          "color": "Dark Gray",
+          "hex": "#4a4f55"
         },
         {
           "name": "Navy Blue / White R",
@@ -995,7 +1067,8 @@
             "leggings-r-08-white-r-navy-blue-front.jpg"
           ],
           "style": "White R",
-          "color": "Navy Blue"
+          "color": "Navy Blue",
+          "hex": "#1f2c45"
         },
         {
           "name": "Plum Purple / White R",
@@ -1004,115 +1077,18 @@
             "leggings-r-10-white-r-plum-purple-front.jpg"
           ],
           "style": "White R",
-          "color": "Plum Purple"
-        },
-        {
-          "name": "Dark Purple / White R",
-          "images": [
-            "leggings-r-11-white-r-dark-purple-back.jpg",
-            "leggings-r-12-white-r-dark-purple-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Dark Purple"
-        },
-        {
-          "name": "Cobalt / White R",
-          "images": [
-            "leggings-r-13-white-r-cobalt-back.jpg",
-            "leggings-r-14-white-r-cobalt-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Cobalt"
+          "color": "Plum Purple",
+          "hex": "#4b2a45"
         },
         {
           "name": "Rose Red / White R",
           "images": [
-            "leggings-r-15-white-r-rose-red-back.jpg",
-            "leggings-r-16-white-r-rose-red-front.jpg"
+            "leggings-r-11-white-r-rose-red-back.jpg",
+            "leggings-r-12-white-r-rose-red-front.jpg"
           ],
           "style": "White R",
-          "color": "Rose Red"
-        },
-        {
-          "name": "Taupe / White R",
-          "images": [
-            "leggings-r-17-white-r-taupe-back.jpg",
-            "leggings-r-18-white-r-taupe-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Taupe"
-        },
-        {
-          "name": "Ash Purple / White R",
-          "images": [
-            "leggings-r-19-white-r-ash-purple-back.jpg",
-            "leggings-r-20-white-r-ash-purple-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Ash Purple"
-        },
-        {
-          "name": "Misty Purple / White R",
-          "images": [
-            "leggings-r-21-white-r-misty-purple-back.jpg",
-            "leggings-r-22-white-r-misty-purple-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Misty Purple"
-        },
-        {
-          "name": "Haze Blue / White R",
-          "images": [
-            "leggings-r-23-white-r-haze-blue-back.jpg",
-            "leggings-r-24-white-r-haze-blue-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Haze Blue"
-        },
-        {
-          "name": "Light Blue / White R",
-          "images": [
-            "leggings-r-25-white-r-light-blue-back.jpg",
-            "leggings-r-26-white-r-light-blue-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Light Blue"
-        },
-        {
-          "name": "Light Gray / White R",
-          "images": [
-            "leggings-r-27-white-r-light-gray-back.jpg",
-            "leggings-r-28-white-r-light-gray-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Light Gray"
-        },
-        {
-          "name": "Mint Green / White R",
-          "images": [
-            "leggings-r-29-white-r-mint-green-back.jpg",
-            "leggings-r-30-white-r-mint-green-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Mint Green"
-        },
-        {
-          "name": "Pink / White R",
-          "images": [
-            "leggings-r-31-white-r-pink-back.jpg",
-            "leggings-r-32-white-r-pink-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Pink"
-        },
-        {
-          "name": "Beige / White R",
-          "images": [
-            "leggings-r-33-white-r-beige-back.jpg",
-            "leggings-r-34-white-r-beige-front.jpg"
-          ],
-          "style": "White R",
-          "color": "Beige"
+          "color": "Rose Red",
+          "hex": "#b3234a"
         }
       ]
     },
@@ -1140,7 +1116,8 @@
             "biker-shorts-r-02-lime-r-black-front.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Black / White R",
@@ -1149,7 +1126,8 @@
             "biker-shorts-r-04-white-r-black-front.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Navy Blue / White R",
@@ -1158,7 +1136,8 @@
             "biker-shorts-r-06-white-r-navy-blue-front.jpg"
           ],
           "style": "White R",
-          "color": "Navy Blue"
+          "color": "Navy Blue",
+          "hex": "#1f2c45"
         },
         {
           "name": "Pink / White R",
@@ -1167,7 +1146,8 @@
             "biker-shorts-r-08-white-r-pink-front.jpg"
           ],
           "style": "White R",
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         },
         {
           "name": "Plum Purple / White R",
@@ -1176,7 +1156,8 @@
             "biker-shorts-r-10-white-r-plum-purple-front.jpg"
           ],
           "style": "White R",
-          "color": "Plum Purple"
+          "color": "Plum Purple",
+          "hex": "#4b2a45"
         }
       ]
     },
@@ -1215,7 +1196,8 @@
             "sports-bra-crossover-02-lime-r-black-back.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Black / White R",
@@ -1224,7 +1206,8 @@
             "sports-bra-crossover-04-white-r-black-back.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Dark Brown / White R",
@@ -1233,7 +1216,8 @@
             "sports-bra-crossover-06-white-r-dark-brown-back.jpg"
           ],
           "style": "White R",
-          "color": "Dark Brown"
+          "color": "Dark Brown",
+          "hex": "#7a5233"
         },
         {
           "name": "Pink / White R",
@@ -1242,7 +1226,8 @@
             "sports-bra-crossover-08-white-r-pink-back.jpg"
           ],
           "style": "White R",
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         },
         {
           "name": "Purple / White R",
@@ -1251,7 +1236,8 @@
             "sports-bra-crossover-10-white-r-purple-back.jpg"
           ],
           "style": "White R",
-          "color": "Purple"
+          "color": "Purple",
+          "hex": "#9b30b8"
         },
         {
           "name": "Sky Blue / White R",
@@ -1260,7 +1246,8 @@
             "sports-bra-crossover-12-white-r-sky-blue-back.jpg"
           ],
           "style": "White R",
-          "color": "Sky Blue"
+          "color": "Sky Blue",
+          "hex": "#a9d3f0"
         }
       ]
     },
@@ -1321,7 +1308,8 @@
             "yoga-shrug-r-02-lime-r-black-back.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "White / Lime R",
@@ -1330,7 +1318,8 @@
             "yoga-shrug-r-04-lime-r-white-back.jpg"
           ],
           "style": "Lime R",
-          "color": "White"
+          "color": "White",
+          "hex": "#f7f7f5"
         },
         {
           "name": "Black / White R",
@@ -1339,7 +1328,8 @@
             "yoga-shrug-r-06-white-r-black-back.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Dark Purple / White R",
@@ -1348,7 +1338,8 @@
             "yoga-shrug-r-08-white-r-dark-purple-back.jpg"
           ],
           "style": "White R",
-          "color": "Dark Purple"
+          "color": "Dark Purple",
+          "hex": "#4a3550"
         },
         {
           "name": "Navy Blue / White R",
@@ -1357,7 +1348,8 @@
             "yoga-shrug-r-10-white-r-navy-blue-back.jpg"
           ],
           "style": "White R",
-          "color": "Navy Blue"
+          "color": "Navy Blue",
+          "hex": "#1f2c45"
         },
         {
           "name": "Pink / White R",
@@ -1366,7 +1358,8 @@
             "yoga-shrug-r-12-white-r-pink-back.jpg"
           ],
           "style": "White R",
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         },
         {
           "name": "Red / White R",
@@ -1375,7 +1368,8 @@
             "yoga-shrug-r-14-white-r-red-back.jpg"
           ],
           "style": "White R",
-          "color": "Red"
+          "color": "Red",
+          "hex": "#7d1424"
         }
       ]
     },
@@ -1454,7 +1448,8 @@
             "cropped-hoodie-nobody-cares-01-black-front.jpg",
             "cropped-hoodie-nobody-cares-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -1462,7 +1457,8 @@
             "cropped-hoodie-nobody-cares-03-flower-gray-front.jpg",
             "cropped-hoodie-nobody-cares-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
@@ -1517,7 +1513,8 @@
             "crop-long-sleeve-repflow-training-02-lime-r-black-back.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Black / White R",
@@ -1526,7 +1523,8 @@
             "crop-long-sleeve-repflow-training-04-white-r-black-back.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Pink / White R",
@@ -1535,7 +1533,8 @@
             "crop-long-sleeve-repflow-training-06-white-r-pink-back.jpg"
           ],
           "style": "White R",
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         },
         {
           "name": "Plum Purple / White R",
@@ -1544,7 +1543,8 @@
             "crop-long-sleeve-repflow-training-08-white-r-plum-purple-back.jpg"
           ],
           "style": "White R",
-          "color": "Plum Purple"
+          "color": "Plum Purple",
+          "hex": "#4b2a45"
         }
       ]
     },
@@ -1572,7 +1572,8 @@
             "v-neck-tank-repflow-training-02-lime-r-black-back.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Black / White R",
@@ -1581,7 +1582,8 @@
             "v-neck-tank-repflow-training-04-white-r-black-back.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Navy Blue / White R",
@@ -1590,7 +1592,8 @@
             "v-neck-tank-repflow-training-06-white-r-navy-blue-back.jpg"
           ],
           "style": "White R",
-          "color": "Navy Blue"
+          "color": "Navy Blue",
+          "hex": "#1f2c45"
         },
         {
           "name": "Pink / White R",
@@ -1599,7 +1602,8 @@
             "v-neck-tank-repflow-training-08-white-r-pink-back.jpg"
           ],
           "style": "White R",
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         },
         {
           "name": "Plum Purple / White R",
@@ -1608,7 +1612,8 @@
             "v-neck-tank-repflow-training-10-white-r-plum-purple-back.jpg"
           ],
           "style": "White R",
-          "color": "Plum Purple"
+          "color": "Plum Purple",
+          "hex": "#4b2a45"
         }
       ]
     },
@@ -1638,7 +1643,8 @@
             "open-front-shrug-r-02-lime-r-black-front.jpg"
           ],
           "style": "Lime R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Black / White R",
@@ -1647,7 +1653,8 @@
             "open-front-shrug-r-04-white-r-black-front.jpg"
           ],
           "style": "White R",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Dark Purple / White R",
@@ -1656,7 +1663,8 @@
             "open-front-shrug-r-06-white-r-dark-purple-front.jpg"
           ],
           "style": "White R",
-          "color": "Dark Purple"
+          "color": "Dark Purple",
+          "hex": "#4a3550"
         },
         {
           "name": "Navy Blue / White R",
@@ -1665,7 +1673,8 @@
             "open-front-shrug-r-08-white-r-navy-blue-front.jpg"
           ],
           "style": "White R",
-          "color": "Navy Blue"
+          "color": "Navy Blue",
+          "hex": "#1f2c45"
         },
         {
           "name": "Pink / White R",
@@ -1674,7 +1683,8 @@
             "open-front-shrug-r-10-white-r-pink-front.jpg"
           ],
           "style": "White R",
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         },
         {
           "name": "Sky Blue / White R",
@@ -1683,7 +1693,8 @@
             "open-front-shrug-r-12-white-r-sky-blue-front.jpg"
           ],
           "style": "White R",
-          "color": "Sky Blue"
+          "color": "Sky Blue",
+          "hex": "#a9d3f0"
         }
       ]
     },
@@ -1730,7 +1741,8 @@
             "tee-baddie-cropped-02-white-black-back.jpg"
           ],
           "style": "White",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Pink / White",
@@ -1739,7 +1751,8 @@
             "tee-baddie-cropped-04-white-pink-back.jpg"
           ],
           "style": "White",
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         },
         {
           "name": "Light Blue / White",
@@ -1748,7 +1761,8 @@
             "tee-baddie-cropped-06-white-light-blue-back.jpg"
           ],
           "style": "White",
-          "color": "Light Blue"
+          "color": "Light Blue",
+          "hex": "#5f8f97"
         },
         {
           "name": "Light Yellow / White",
@@ -1757,7 +1771,8 @@
             "tee-baddie-cropped-08-white-light-yellow-back.jpg"
           ],
           "style": "White",
-          "color": "Light Yellow"
+          "color": "Light Yellow",
+          "hex": "#f6eab0"
         },
         {
           "name": "Apricot / White",
@@ -1766,7 +1781,8 @@
             "tee-baddie-cropped-10-white-apricot-back.jpg"
           ],
           "style": "White",
-          "color": "Apricot"
+          "color": "Apricot",
+          "hex": "#e7e1cf"
         },
         {
           "name": "Black / Lime Shadow",
@@ -1775,7 +1791,8 @@
             "tee-baddie-cropped-12-lime-shadow-black-back.jpg"
           ],
           "style": "Lime Shadow",
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Pink / Lime Shadow",
@@ -1784,7 +1801,8 @@
             "tee-baddie-cropped-14-lime-shadow-pink-back.jpg"
           ],
           "style": "Lime Shadow",
-          "color": "Pink"
+          "color": "Pink",
+          "hex": "#f3b8cc"
         },
         {
           "name": "Light Blue / Lime Shadow",
@@ -1793,7 +1811,8 @@
             "tee-baddie-cropped-16-lime-shadow-light-blue-back.jpg"
           ],
           "style": "Lime Shadow",
-          "color": "Light Blue"
+          "color": "Light Blue",
+          "hex": "#5f8f97"
         },
         {
           "name": "Light Yellow / Lime Shadow",
@@ -1802,7 +1821,8 @@
             "tee-baddie-cropped-18-lime-shadow-light-yellow-back.jpg"
           ],
           "style": "Lime Shadow",
-          "color": "Light Yellow"
+          "color": "Light Yellow",
+          "hex": "#f6eab0"
         },
         {
           "name": "Apricot / Lime Shadow",
@@ -1811,7 +1831,8 @@
             "tee-baddie-cropped-20-lime-shadow-apricot-back.jpg"
           ],
           "style": "Lime Shadow",
-          "color": "Apricot"
+          "color": "Apricot",
+          "hex": "#e7e1cf"
         }
       ]
     },
@@ -1832,7 +1853,8 @@
             "tank-baddie-paneling-01-black-front.jpg",
             "tank-baddie-paneling-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Rose Pink",
@@ -1840,7 +1862,8 @@
             "tank-baddie-paneling-03-rose-pink-front.jpg",
             "tank-baddie-paneling-04-rose-pink-back.jpg"
           ],
-          "color": "Rose Pink"
+          "color": "Rose Pink",
+          "hex": "#e8337a"
         }
       ]
     },
@@ -1849,61 +1872,53 @@
       "name": "R Logo Lycra Leggings",
       "category": "women",
       "images": [
-        "leggings-lycra-r-01-dark-gray-back.jpg",
-        "leggings-lycra-r-02-dark-gray-front.jpg",
-        "leggings-lycra-r-03-navy-blue-back.jpg",
-        "leggings-lycra-r-04-navy-blue-front.jpg",
-        "leggings-lycra-r-05-blue-back.jpg",
-        "leggings-lycra-r-06-blue-front.jpg",
-        "leggings-lycra-r-07-sky-blue-back.jpg",
-        "leggings-lycra-r-08-sky-blue-front.jpg",
+        "leggings-lycra-r-01-black-back.jpg",
+        "leggings-lycra-r-02-black-front.jpg",
+        "leggings-lycra-r-03-dark-gray-back.jpg",
+        "leggings-lycra-r-04-dark-gray-front.jpg",
+        "leggings-lycra-r-05-navy-blue-back.jpg",
+        "leggings-lycra-r-06-navy-blue-front.jpg",
+        "leggings-lycra-r-07-blue-back.jpg",
+        "leggings-lycra-r-08-blue-front.jpg",
         "leggings-lycra-r-09-purple-back.jpg",
-        "leggings-lycra-r-10-purple-front.jpg",
-        "leggings-lycra-r-11-pink-back.jpg",
-        "leggings-lycra-r-12-pink-front.jpg",
-        "leggings-lycra-r-13-light-pink-back.jpg",
-        "leggings-lycra-r-14-light-pink-front.jpg",
-        "leggings-lycra-r-15-mint-green-back.jpg",
-        "leggings-lycra-r-16-mint-green-front.jpg",
-        "leggings-lycra-r-17-lemon-yellow-back.jpg",
-        "leggings-lycra-r-18-lemon-yellow-front.jpg",
-        "leggings-lycra-r-19-gray-apricot-back.jpg",
-        "leggings-lycra-r-20-gray-apricot-front.jpg",
-        "leggings-lycra-r-21-taupe-back.jpg",
-        "leggings-lycra-r-22-taupe-front.jpg"
+        "leggings-lycra-r-10-purple-front.jpg"
       ],
       "variants": [
         {
+          "name": "Black",
+          "images": [
+            "leggings-lycra-r-01-black-back.jpg",
+            "leggings-lycra-r-02-black-front.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
           "name": "Dark Gray",
           "images": [
-            "leggings-lycra-r-01-dark-gray-back.jpg",
-            "leggings-lycra-r-02-dark-gray-front.jpg"
+            "leggings-lycra-r-03-dark-gray-back.jpg",
+            "leggings-lycra-r-04-dark-gray-front.jpg"
           ],
-          "color": "Dark Gray"
+          "color": "Dark Gray",
+          "hex": "#4a4f55"
         },
         {
           "name": "Navy Blue",
           "images": [
-            "leggings-lycra-r-03-navy-blue-back.jpg",
-            "leggings-lycra-r-04-navy-blue-front.jpg"
+            "leggings-lycra-r-05-navy-blue-back.jpg",
+            "leggings-lycra-r-06-navy-blue-front.jpg"
           ],
-          "color": "Navy Blue"
+          "color": "Navy Blue",
+          "hex": "#1f2c45"
         },
         {
           "name": "Blue",
           "images": [
-            "leggings-lycra-r-05-blue-back.jpg",
-            "leggings-lycra-r-06-blue-front.jpg"
+            "leggings-lycra-r-07-blue-back.jpg",
+            "leggings-lycra-r-08-blue-front.jpg"
           ],
-          "color": "Blue"
-        },
-        {
-          "name": "Sky Blue",
-          "images": [
-            "leggings-lycra-r-07-sky-blue-back.jpg",
-            "leggings-lycra-r-08-sky-blue-front.jpg"
-          ],
-          "color": "Sky Blue"
+          "color": "Blue",
+          "hex": "#5a9fe0"
         },
         {
           "name": "Purple",
@@ -1911,55 +1926,8 @@
             "leggings-lycra-r-09-purple-back.jpg",
             "leggings-lycra-r-10-purple-front.jpg"
           ],
-          "color": "Purple"
-        },
-        {
-          "name": "Pink",
-          "images": [
-            "leggings-lycra-r-11-pink-back.jpg",
-            "leggings-lycra-r-12-pink-front.jpg"
-          ],
-          "color": "Pink"
-        },
-        {
-          "name": "Light Pink",
-          "images": [
-            "leggings-lycra-r-13-light-pink-back.jpg",
-            "leggings-lycra-r-14-light-pink-front.jpg"
-          ],
-          "color": "Light Pink"
-        },
-        {
-          "name": "Mint Green",
-          "images": [
-            "leggings-lycra-r-15-mint-green-back.jpg",
-            "leggings-lycra-r-16-mint-green-front.jpg"
-          ],
-          "color": "Mint Green"
-        },
-        {
-          "name": "Lemon Yellow",
-          "images": [
-            "leggings-lycra-r-17-lemon-yellow-back.jpg",
-            "leggings-lycra-r-18-lemon-yellow-front.jpg"
-          ],
-          "color": "Lemon Yellow"
-        },
-        {
-          "name": "Gray Apricot",
-          "images": [
-            "leggings-lycra-r-19-gray-apricot-back.jpg",
-            "leggings-lycra-r-20-gray-apricot-front.jpg"
-          ],
-          "color": "Gray Apricot"
-        },
-        {
-          "name": "Taupe",
-          "images": [
-            "leggings-lycra-r-21-taupe-back.jpg",
-            "leggings-lycra-r-22-taupe-front.jpg"
-          ],
-          "color": "Taupe"
+          "color": "Purple",
+          "hex": "#9b30b8"
         }
       ]
     },
@@ -1980,7 +1948,8 @@
             "kids-crewneck-slime-r-01-black-front.jpg",
             "kids-crewneck-slime-r-02-black-back.jpg"
           ],
-          "color": "Black"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
           "name": "Flower Gray",
@@ -1988,7 +1957,8 @@
             "kids-crewneck-slime-r-03-flower-gray-front.jpg",
             "kids-crewneck-slime-r-04-flower-gray-back.jpg"
           ],
-          "color": "Flower Gray"
+          "color": "Flower Gray",
+          "hex": "#b5b5b5"
         }
       ]
     },
