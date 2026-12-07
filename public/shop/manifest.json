@@ -1493,27 +1493,40 @@
       "name": "R Logo Ruched Halter Tank",
       "category": "women",
       "images": [
-        "halter-tank-r-01-lime-r-front.jpg",
-        "halter-tank-r-02-lime-r-back.jpg",
-        "halter-tank-r-03-white-r-front.jpg",
-        "halter-tank-r-04-white-r-back.jpg"
+        "halter-tank-r-01-black-front.jpg",
+        "halter-tank-r-02-black-back.jpg",
+        "halter-tank-r-03-pink-front.jpg",
+        "halter-tank-r-04-pink-back.jpg",
+        "halter-tank-r-05-yellow-front.jpg",
+        "halter-tank-r-06-yellow-back.jpg"
       ],
       "variants": [
         {
-          "name": "Lime R",
+          "name": "Black",
           "images": [
-            "halter-tank-r-01-lime-r-front.jpg",
-            "halter-tank-r-02-lime-r-back.jpg"
+            "halter-tank-r-01-black-front.jpg",
+            "halter-tank-r-02-black-back.jpg"
           ],
-          "style": "Lime R"
+          "color": "Black",
+          "hex": "#111111"
         },
         {
-          "name": "White R",
+          "name": "Pink",
           "images": [
-            "halter-tank-r-03-white-r-front.jpg",
-            "halter-tank-r-04-white-r-back.jpg"
+            "halter-tank-r-03-pink-front.jpg",
+            "halter-tank-r-04-pink-back.jpg"
           ],
-          "style": "White R"
+          "color": "Pink",
+          "hex": "#f3b8cc"
+        },
+        {
+          "name": "Yellow",
+          "images": [
+            "halter-tank-r-05-yellow-front.jpg",
+            "halter-tank-r-06-yellow-back.jpg"
+          ],
+          "color": "Yellow",
+          "hex": "#f2d34a"
         }
       ]
     },
@@ -1731,65 +1744,49 @@
       "name": "Repflow Training V-Neck Yoga Tank",
       "category": "women",
       "images": [
-        "v-neck-tank-repflow-training-01-lime-r-black-front.jpg",
-        "v-neck-tank-repflow-training-02-lime-r-black-back.jpg",
-        "v-neck-tank-repflow-training-03-white-r-black-front.jpg",
-        "v-neck-tank-repflow-training-04-white-r-black-back.jpg",
-        "v-neck-tank-repflow-training-05-white-r-navy-blue-front.jpg",
-        "v-neck-tank-repflow-training-06-white-r-navy-blue-back.jpg",
-        "v-neck-tank-repflow-training-07-white-r-pink-front.jpg",
-        "v-neck-tank-repflow-training-08-white-r-pink-back.jpg",
-        "v-neck-tank-repflow-training-09-white-r-plum-purple-front.jpg",
-        "v-neck-tank-repflow-training-10-white-r-plum-purple-back.jpg"
+        "v-neck-tank-repflow-training-01-black-front.jpg",
+        "v-neck-tank-repflow-training-02-black-back.jpg",
+        "v-neck-tank-repflow-training-03-navy-blue-front.jpg",
+        "v-neck-tank-repflow-training-04-navy-blue-back.jpg",
+        "v-neck-tank-repflow-training-05-pink-front.jpg",
+        "v-neck-tank-repflow-training-06-pink-back.jpg",
+        "v-neck-tank-repflow-training-07-plum-purple-front.jpg",
+        "v-neck-tank-repflow-training-08-plum-purple-back.jpg"
       ],
       "variants": [
         {
-          "name": "Black / Lime R",
+          "name": "Black",
           "images": [
-            "v-neck-tank-repflow-training-01-lime-r-black-front.jpg",
-            "v-neck-tank-repflow-training-02-lime-r-black-back.jpg"
+            "v-neck-tank-repflow-training-01-black-front.jpg",
+            "v-neck-tank-repflow-training-02-black-back.jpg"
           ],
-          "style": "Lime R",
           "color": "Black",
           "hex": "#111111"
         },
         {
-          "name": "Black / White R",
+          "name": "Navy Blue",
           "images": [
-            "v-neck-tank-repflow-training-03-white-r-black-front.jpg",
-            "v-neck-tank-repflow-training-04-white-r-black-back.jpg"
+            "v-neck-tank-repflow-training-03-navy-blue-front.jpg",
+            "v-neck-tank-repflow-training-04-navy-blue-back.jpg"
           ],
-          "style": "White R",
-          "color": "Black",
-          "hex": "#111111"
-        },
-        {
-          "name": "Navy Blue / White R",
-          "images": [
-            "v-neck-tank-repflow-training-05-white-r-navy-blue-front.jpg",
-            "v-neck-tank-repflow-training-06-white-r-navy-blue-back.jpg"
-          ],
-          "style": "White R",
           "color": "Navy Blue",
           "hex": "#1f2c45"
         },
         {
-          "name": "Pink / White R",
+          "name": "Pink",
           "images": [
-            "v-neck-tank-repflow-training-07-white-r-pink-front.jpg",
-            "v-neck-tank-repflow-training-08-white-r-pink-back.jpg"
+            "v-neck-tank-repflow-training-05-pink-front.jpg",
+            "v-neck-tank-repflow-training-06-pink-back.jpg"
           ],
-          "style": "White R",
           "color": "Pink",
           "hex": "#f3b8cc"
         },
         {
-          "name": "Plum Purple / White R",
+          "name": "Plum Purple",
           "images": [
-            "v-neck-tank-repflow-training-09-white-r-plum-purple-front.jpg",
-            "v-neck-tank-repflow-training-10-white-r-plum-purple-back.jpg"
+            "v-neck-tank-repflow-training-07-plum-purple-front.jpg",
+            "v-neck-tank-repflow-training-08-plum-purple-back.jpg"
           ],
-          "style": "White R",
           "color": "Plum Purple",
           "hex": "#4b2a45"
         }
@@ -1926,6 +1923,337 @@
           ],
           "color": "White",
           "hex": "#f7f7f5"
+        }
+      ]
+    },
+    {
+      "slug": "sports-bra-v-neck",
+      "name": "Repflow Training V-Neck Sports Bra",
+      "category": "women",
+      "images": [
+        "sports-bra-v-neck-01-black-front.jpg",
+        "sports-bra-v-neck-02-black-back.jpg",
+        "sports-bra-v-neck-03-charcoal-gray-front.jpg",
+        "sports-bra-v-neck-04-charcoal-gray-back.jpg",
+        "sports-bra-v-neck-05-navy-blue-front.jpg",
+        "sports-bra-v-neck-06-navy-blue-back.jpg",
+        "sports-bra-v-neck-07-wine-red-front.jpg",
+        "sports-bra-v-neck-08-wine-red-back.jpg",
+        "sports-bra-v-neck-09-dark-green-front.jpg",
+        "sports-bra-v-neck-10-dark-green-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "sports-bra-v-neck-01-black-front.jpg",
+            "sports-bra-v-neck-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Charcoal Gray",
+          "images": [
+            "sports-bra-v-neck-03-charcoal-gray-front.jpg",
+            "sports-bra-v-neck-04-charcoal-gray-back.jpg"
+          ],
+          "color": "Charcoal Gray",
+          "hex": "#3d3f43"
+        },
+        {
+          "name": "Navy Blue",
+          "images": [
+            "sports-bra-v-neck-05-navy-blue-front.jpg",
+            "sports-bra-v-neck-06-navy-blue-back.jpg"
+          ],
+          "color": "Navy Blue",
+          "hex": "#1f2c45"
+        },
+        {
+          "name": "Wine Red",
+          "images": [
+            "sports-bra-v-neck-07-wine-red-front.jpg",
+            "sports-bra-v-neck-08-wine-red-back.jpg"
+          ],
+          "color": "Wine Red",
+          "hex": "#5e1a2a"
+        },
+        {
+          "name": "Dark Green",
+          "images": [
+            "sports-bra-v-neck-09-dark-green-front.jpg",
+            "sports-bra-v-neck-10-dark-green-back.jpg"
+          ],
+          "color": "Dark Green",
+          "hex": "#1f3b2c"
+        }
+      ]
+    },
+    {
+      "slug": "crop-tank-yoga-r",
+      "name": "R Logo Cropped Yoga Tank",
+      "category": "women",
+      "images": [
+        "crop-tank-yoga-r-01-black-front.jpg",
+        "crop-tank-yoga-r-02-black-back.jpg",
+        "crop-tank-yoga-r-03-dark-gray-front.jpg",
+        "crop-tank-yoga-r-04-dark-gray-back.jpg",
+        "crop-tank-yoga-r-05-dark-purple-front.jpg",
+        "crop-tank-yoga-r-06-dark-purple-back.jpg",
+        "crop-tank-yoga-r-07-light-blue-front.jpg",
+        "crop-tank-yoga-r-08-light-blue-back.jpg",
+        "crop-tank-yoga-r-09-light-gray-front.jpg",
+        "crop-tank-yoga-r-10-light-gray-back.jpg",
+        "crop-tank-yoga-r-11-pink-front.jpg",
+        "crop-tank-yoga-r-12-pink-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "crop-tank-yoga-r-01-black-front.jpg",
+            "crop-tank-yoga-r-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Dark Gray",
+          "images": [
+            "crop-tank-yoga-r-03-dark-gray-front.jpg",
+            "crop-tank-yoga-r-04-dark-gray-back.jpg"
+          ],
+          "color": "Dark Gray",
+          "hex": "#4a4f55"
+        },
+        {
+          "name": "Dark Purple",
+          "images": [
+            "crop-tank-yoga-r-05-dark-purple-front.jpg",
+            "crop-tank-yoga-r-06-dark-purple-back.jpg"
+          ],
+          "color": "Dark Purple",
+          "hex": "#4a3550"
+        },
+        {
+          "name": "Light Blue",
+          "images": [
+            "crop-tank-yoga-r-07-light-blue-front.jpg",
+            "crop-tank-yoga-r-08-light-blue-back.jpg"
+          ],
+          "color": "Light Blue",
+          "hex": "#5f8f97"
+        },
+        {
+          "name": "Light Gray",
+          "images": [
+            "crop-tank-yoga-r-09-light-gray-front.jpg",
+            "crop-tank-yoga-r-10-light-gray-back.jpg"
+          ],
+          "color": "Light Gray",
+          "hex": "#cfd0d2"
+        },
+        {
+          "name": "Pink",
+          "images": [
+            "crop-tank-yoga-r-11-pink-front.jpg",
+            "crop-tank-yoga-r-12-pink-back.jpg"
+          ],
+          "color": "Pink",
+          "hex": "#f3b8cc"
+        }
+      ]
+    },
+    {
+      "slug": "bomber-cropped-r",
+      "name": "R Logo Cropped Bomber Jacket",
+      "category": "women",
+      "images": [
+        "bomber-cropped-r-01-black-front.jpg",
+        "bomber-cropped-r-02-black-back.jpg",
+        "bomber-cropped-r-03-dark-brown-front.jpg",
+        "bomber-cropped-r-04-dark-brown-back.jpg",
+        "bomber-cropped-r-05-dark-purple-front.jpg",
+        "bomber-cropped-r-06-dark-purple-back.jpg",
+        "bomber-cropped-r-07-light-gray-front.jpg",
+        "bomber-cropped-r-08-light-gray-back.jpg",
+        "bomber-cropped-r-09-pink-front.jpg",
+        "bomber-cropped-r-10-pink-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "bomber-cropped-r-01-black-front.jpg",
+            "bomber-cropped-r-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Dark Brown",
+          "images": [
+            "bomber-cropped-r-03-dark-brown-front.jpg",
+            "bomber-cropped-r-04-dark-brown-back.jpg"
+          ],
+          "color": "Dark Brown",
+          "hex": "#7a5233"
+        },
+        {
+          "name": "Dark Purple",
+          "images": [
+            "bomber-cropped-r-05-dark-purple-front.jpg",
+            "bomber-cropped-r-06-dark-purple-back.jpg"
+          ],
+          "color": "Dark Purple",
+          "hex": "#4a3550"
+        },
+        {
+          "name": "Light Gray",
+          "images": [
+            "bomber-cropped-r-07-light-gray-front.jpg",
+            "bomber-cropped-r-08-light-gray-back.jpg"
+          ],
+          "color": "Light Gray",
+          "hex": "#cfd0d2"
+        },
+        {
+          "name": "Pink",
+          "images": [
+            "bomber-cropped-r-09-pink-front.jpg",
+            "bomber-cropped-r-10-pink-back.jpg"
+          ],
+          "color": "Pink",
+          "hex": "#f3b8cc"
+        }
+      ]
+    },
+    {
+      "slug": "quarter-zip-women-r",
+      "name": "R Logo Women's Quarter-Zip Pullover",
+      "category": "women",
+      "images": [
+        "quarter-zip-women-r-01-black-front.jpg",
+        "quarter-zip-women-r-02-black-back.jpg",
+        "quarter-zip-women-r-03-dark-brown-front.jpg",
+        "quarter-zip-women-r-04-dark-brown-back.jpg",
+        "quarter-zip-women-r-05-dark-purple-front.jpg",
+        "quarter-zip-women-r-06-dark-purple-back.jpg",
+        "quarter-zip-women-r-07-light-gray-front.jpg",
+        "quarter-zip-women-r-08-light-gray-back.jpg",
+        "quarter-zip-women-r-09-pink-front.jpg",
+        "quarter-zip-women-r-10-pink-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "quarter-zip-women-r-01-black-front.jpg",
+            "quarter-zip-women-r-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Dark Brown",
+          "images": [
+            "quarter-zip-women-r-03-dark-brown-front.jpg",
+            "quarter-zip-women-r-04-dark-brown-back.jpg"
+          ],
+          "color": "Dark Brown",
+          "hex": "#7a5233"
+        },
+        {
+          "name": "Dark Purple",
+          "images": [
+            "quarter-zip-women-r-05-dark-purple-front.jpg",
+            "quarter-zip-women-r-06-dark-purple-back.jpg"
+          ],
+          "color": "Dark Purple",
+          "hex": "#4a3550"
+        },
+        {
+          "name": "Light Gray",
+          "images": [
+            "quarter-zip-women-r-07-light-gray-front.jpg",
+            "quarter-zip-women-r-08-light-gray-back.jpg"
+          ],
+          "color": "Light Gray",
+          "hex": "#cfd0d2"
+        },
+        {
+          "name": "Pink",
+          "images": [
+            "quarter-zip-women-r-09-pink-front.jpg",
+            "quarter-zip-women-r-10-pink-back.jpg"
+          ],
+          "color": "Pink",
+          "hex": "#f3b8cc"
+        }
+      ]
+    },
+    {
+      "slug": "flare-pants-r",
+      "name": "R Logo Flare Yoga Pants",
+      "category": "women",
+      "images": [
+        "flare-pants-r-01-black-front.jpg",
+        "flare-pants-r-02-black-back.jpg",
+        "flare-pants-r-03-dark-brown-front.jpg",
+        "flare-pants-r-04-dark-brown-back.jpg",
+        "flare-pants-r-05-dark-purple-front.jpg",
+        "flare-pants-r-06-dark-purple-back.jpg",
+        "flare-pants-r-07-light-gray-front.jpg",
+        "flare-pants-r-08-light-gray-back.jpg",
+        "flare-pants-r-09-pink-front.jpg",
+        "flare-pants-r-10-pink-back.jpg"
+      ],
+      "variants": [
+        {
+          "name": "Black",
+          "images": [
+            "flare-pants-r-01-black-front.jpg",
+            "flare-pants-r-02-black-back.jpg"
+          ],
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Dark Brown",
+          "images": [
+            "flare-pants-r-03-dark-brown-front.jpg",
+            "flare-pants-r-04-dark-brown-back.jpg"
+          ],
+          "color": "Dark Brown",
+          "hex": "#7a5233"
+        },
+        {
+          "name": "Dark Purple",
+          "images": [
+            "flare-pants-r-05-dark-purple-front.jpg",
+            "flare-pants-r-06-dark-purple-back.jpg"
+          ],
+          "color": "Dark Purple",
+          "hex": "#4a3550"
+        },
+        {
+          "name": "Light Gray",
+          "images": [
+            "flare-pants-r-07-light-gray-front.jpg",
+            "flare-pants-r-08-light-gray-back.jpg"
+          ],
+          "color": "Light Gray",
+          "hex": "#cfd0d2"
+        },
+        {
+          "name": "Pink",
+          "images": [
+            "flare-pants-r-09-pink-front.jpg",
+            "flare-pants-r-10-pink-back.jpg"
+          ],
+          "color": "Pink",
+          "hex": "#f3b8cc"
         }
       ]
     },
@@ -2342,6 +2670,15 @@
       "products": [
         "cropped-hoodie-nobody-cares",
         "wide-leg-sweats-women-r"
+      ]
+    },
+    {
+      "slug": "set-lounge",
+      "name": "R Logo Lounge Set",
+      "products": [
+        "bomber-cropped-r",
+        "quarter-zip-women-r",
+        "flare-pants-r"
       ]
     },
     {
