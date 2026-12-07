@@ -147,31 +147,43 @@ const CATEGORY_ORDER: ShopCategory[] = [
 ];
 
 /**
- * Every mockup is a 1400px square JPEG (checked 2026-12-06: all 407). If a
+ * Every mockup is a 1400px square JPEG (checked 2026-12-06: all 411). If a
  * new batch comes in another size, give each image its own size here.
  */
 const IMAGE_SIZE = 1400;
 
 /**
+ * A fingerprint of every file in public/shop/, worked out by next.config.ts
+ * at build time. Each image's address ends in ?v={it}, so a mockup redrawn
+ * under its old file name gets a new address and no cache (the image
+ * optimizer's, Vercel's or a browser's) can show the old one.
+ * next.config.ts's images.localPatterns allows exactly this query.
+ */
+const IMAGE_VERSION = process.env.SHOP_IMAGE_VERSION;
+if (!IMAGE_VERSION) {
+  throw new Error("SHOP_IMAGE_VERSION is missing: next.config.ts sets it.");
+}
+
+/**
  * On sale on the store (Drop 01, Justin, 2026-12-06; tee-start and
- * hoodie-lock-in added the same day): each piece and its
- * product page there. Everything else stays Coming soon. A slug here that
- * isn't in the manifest, is an exclusive (display only), or a link that
- * isn't a product on the store fails the build.
+ * hoodie-lock-in added the same day, the first six's links renamed the
+ * same day): each piece and its product page there. Everything else stays
+ * Coming soon. A slug here that isn't in the manifest, is an exclusive
+ * (display only), or a link that isn't a product on the store fails the
+ * build.
  */
 const AVAILABLE_NOW: Record<string, string> = {
   "tee-strength":
-    "https://shop.repflow.fitness/products/heavyweight-drop-shoulder-cotton-t-shirt-9",
+    "https://shop.repflow.fitness/products/strength-heavyweight-tee",
   "tee-nobody-cares":
-    "https://shop.repflow.fitness/products/heavyweight-drop-shoulder-cotton-t-shirt-5",
-  "tank-crewneck-r":
-    "https://shop.repflow.fitness/products/men-s-solid-color-crewneck-tank-top",
+    "https://shop.repflow.fitness/products/nobody-cares-heavyweight-tee",
+  "tank-crewneck-r": "https://shop.repflow.fitness/products/r-logo-crewneck-tank",
   "hoodie-heavyweight-repflow-training":
-    "https://shop.repflow.fitness/products/essential-boxy-heavyweight-drop-shoulder-hoodie",
+    "https://shop.repflow.fitness/products/repflow-training-heavyweight-hoodie",
   "cropped-hoodie-nobody-cares":
-    "https://shop.repflow.fitness/products/essential-cropped-hoodie",
+    "https://shop.repflow.fitness/products/nobody-cares-cropped-hoodie",
   "wide-leg-sweats-women-r":
-    "https://shop.repflow.fitness/products/women-s-wide-leg-sweatpants",
+    "https://shop.repflow.fitness/products/womens-wide-leg-sweats",
   "tee-start": "https://shop.repflow.fitness/products/start-heavyweight-tee",
   "hoodie-lock-in":
     "https://shop.repflow.fitness/products/lock-in-heavyweight-hoodie",
@@ -292,7 +304,7 @@ function image(
   // "R Logo High-Waisted Leggings, Black, White R, back".
   const label = v ? (v.color || v.style ? [v.color, v.style] : [v.name]) : [];
   return {
-    src: `/shop/${slug}/${file}`,
+    src: `/shop/${slug}/${file}?v=${IMAGE_VERSION}`,
     alt: [name, ...label, viewOf(slug, file, v)].filter(Boolean).join(", "),
     width: IMAGE_SIZE,
     height: IMAGE_SIZE,

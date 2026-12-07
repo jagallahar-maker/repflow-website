@@ -5,8 +5,8 @@
       "name": "Strength Heavyweight Tee",
       "category": "tees",
       "images": [
-        "tee-strength-01-front.jpg",
-        "tee-strength-02-back.jpg"
+        "tee-strength-01-clasic-black-front.jpg",
+        "tee-strength-02-clasic-black-back.jpg"
       ]
     },
     {
@@ -59,8 +59,8 @@
       "name": "Nobody Cares Heavyweight Tee",
       "category": "tees",
       "images": [
-        "tee-nobody-cares-01-front.jpg",
-        "tee-nobody-cares-02-back.jpg"
+        "tee-nobody-cares-01-clasic-black-back.jpg",
+        "tee-nobody-cares-02-clasic-black-front.jpg"
       ]
     },
     {
@@ -232,8 +232,8 @@
       "name": ";Start Heavyweight Tee",
       "category": "tees",
       "images": [
-        "tee-start-01-classic-black-front.jpg",
-        "tee-start-02-classic-black-back.jpg"
+        "tee-start-01-clasic-black-front.jpg",
+        "tee-start-02-clasic-black-back.jpg"
       ]
     },
     {
@@ -1493,38 +1493,53 @@
       "name": "R Logo Ruched Halter Tank",
       "category": "women",
       "images": [
-        "halter-tank-r-01-black-front.jpg",
-        "halter-tank-r-02-black-back.jpg",
-        "halter-tank-r-03-pink-front.jpg",
-        "halter-tank-r-04-pink-back.jpg",
-        "halter-tank-r-05-yellow-front.jpg",
-        "halter-tank-r-06-yellow-back.jpg"
+        "halter-tank-r-01-lime-r-black-front.jpg",
+        "halter-tank-r-02-lime-r-black-back.jpg",
+        "halter-tank-r-03-white-r-black-front.jpg",
+        "halter-tank-r-04-white-r-black-back.jpg",
+        "halter-tank-r-05-white-r-pink-front.jpg",
+        "halter-tank-r-06-white-r-pink-back.jpg",
+        "halter-tank-r-07-white-r-yellow-front.jpg",
+        "halter-tank-r-08-white-r-yellow-back.jpg"
       ],
       "variants": [
         {
-          "name": "Black",
+          "name": "Black / Lime R",
           "images": [
-            "halter-tank-r-01-black-front.jpg",
-            "halter-tank-r-02-black-back.jpg"
+            "halter-tank-r-01-lime-r-black-front.jpg",
+            "halter-tank-r-02-lime-r-black-back.jpg"
           ],
+          "style": "Lime R",
           "color": "Black",
           "hex": "#111111"
         },
         {
-          "name": "Pink",
+          "name": "Black / White R",
           "images": [
-            "halter-tank-r-03-pink-front.jpg",
-            "halter-tank-r-04-pink-back.jpg"
+            "halter-tank-r-03-white-r-black-front.jpg",
+            "halter-tank-r-04-white-r-black-back.jpg"
           ],
+          "style": "White R",
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Pink / White R",
+          "images": [
+            "halter-tank-r-05-white-r-pink-front.jpg",
+            "halter-tank-r-06-white-r-pink-back.jpg"
+          ],
+          "style": "White R",
           "color": "Pink",
           "hex": "#f3b8cc"
         },
         {
-          "name": "Yellow",
+          "name": "Yellow / White R",
           "images": [
-            "halter-tank-r-05-yellow-front.jpg",
-            "halter-tank-r-06-yellow-back.jpg"
+            "halter-tank-r-07-white-r-yellow-front.jpg",
+            "halter-tank-r-08-white-r-yellow-back.jpg"
           ],
+          "style": "White R",
           "color": "Yellow",
           "hex": "#f2d34a"
         }
@@ -1744,49 +1759,65 @@
       "name": "Repflow Training V-Neck Yoga Tank",
       "category": "women",
       "images": [
-        "v-neck-tank-repflow-training-01-black-front.jpg",
-        "v-neck-tank-repflow-training-02-black-back.jpg",
-        "v-neck-tank-repflow-training-03-navy-blue-front.jpg",
-        "v-neck-tank-repflow-training-04-navy-blue-back.jpg",
-        "v-neck-tank-repflow-training-05-pink-front.jpg",
-        "v-neck-tank-repflow-training-06-pink-back.jpg",
-        "v-neck-tank-repflow-training-07-plum-purple-front.jpg",
-        "v-neck-tank-repflow-training-08-plum-purple-back.jpg"
+        "v-neck-tank-repflow-training-01-lime-r-black-front.jpg",
+        "v-neck-tank-repflow-training-02-lime-r-black-back.jpg",
+        "v-neck-tank-repflow-training-03-white-r-black-front.jpg",
+        "v-neck-tank-repflow-training-04-white-r-black-back.jpg",
+        "v-neck-tank-repflow-training-05-white-r-navy-blue-front.jpg",
+        "v-neck-tank-repflow-training-06-white-r-navy-blue-back.jpg",
+        "v-neck-tank-repflow-training-07-white-r-pink-front.jpg",
+        "v-neck-tank-repflow-training-08-white-r-pink-back.jpg",
+        "v-neck-tank-repflow-training-09-white-r-plum-purple-front.jpg",
+        "v-neck-tank-repflow-training-10-white-r-plum-purple-back.jpg"
       ],
       "variants": [
         {
-          "name": "Black",
+          "name": "Black / Lime R",
           "images": [
-            "v-neck-tank-repflow-training-01-black-front.jpg",
-            "v-neck-tank-repflow-training-02-black-back.jpg"
+            "v-neck-tank-repflow-training-01-lime-r-black-front.jpg",
+            "v-neck-tank-repflow-training-02-lime-r-black-back.jpg"
           ],
+          "style": "Lime R",
           "color": "Black",
           "hex": "#111111"
         },
         {
-          "name": "Navy Blue",
+          "name": "Black / White R",
           "images": [
-            "v-neck-tank-repflow-training-03-navy-blue-front.jpg",
-            "v-neck-tank-repflow-training-04-navy-blue-back.jpg"
+            "v-neck-tank-repflow-training-03-white-r-black-front.jpg",
+            "v-neck-tank-repflow-training-04-white-r-black-back.jpg"
           ],
+          "style": "White R",
+          "color": "Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Navy Blue / White R",
+          "images": [
+            "v-neck-tank-repflow-training-05-white-r-navy-blue-front.jpg",
+            "v-neck-tank-repflow-training-06-white-r-navy-blue-back.jpg"
+          ],
+          "style": "White R",
           "color": "Navy Blue",
           "hex": "#1f2c45"
         },
         {
-          "name": "Pink",
+          "name": "Pink / White R",
           "images": [
-            "v-neck-tank-repflow-training-05-pink-front.jpg",
-            "v-neck-tank-repflow-training-06-pink-back.jpg"
+            "v-neck-tank-repflow-training-07-white-r-pink-front.jpg",
+            "v-neck-tank-repflow-training-08-white-r-pink-back.jpg"
           ],
+          "style": "White R",
           "color": "Pink",
           "hex": "#f3b8cc"
         },
         {
-          "name": "Plum Purple",
+          "name": "Plum Purple / White R",
           "images": [
-            "v-neck-tank-repflow-training-07-plum-purple-front.jpg",
-            "v-neck-tank-repflow-training-08-plum-purple-back.jpg"
+            "v-neck-tank-repflow-training-09-white-r-plum-purple-front.jpg",
+            "v-neck-tank-repflow-training-10-white-r-plum-purple-back.jpg"
           ],
+          "style": "White R",
           "color": "Plum Purple",
           "hex": "#4b2a45"
         }
