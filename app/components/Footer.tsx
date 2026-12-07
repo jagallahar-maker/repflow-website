@@ -1,6 +1,6 @@
 import Link from "next/link";
 import RepflowLogo from "@/components/brand/RepflowLogo";
-import { downloadUrl } from "@/lib/app-links";
+import { SHOP_STORE_URL, downloadUrl } from "@/lib/app-links";
 
 /**
  * Site footer. Columns, not one long line of legal links, so there's room
@@ -9,9 +9,8 @@ import { downloadUrl } from "@/lib/app-links";
  * Planned, not yet built (add the link when the page exists): /programs,
  * /team, /journal, /whats-new, /press.
  *
- * /shop is the apparel coming-soon page. The real store will live at
- * shop.repflow.fitness on Shopify once there's something to sell; then
- * /shop needs a redirect there (next.config) and this link can point at it.
+ * Shop goes straight to the store on Shopify (SHOP_STORE_URL), in the
+ * same tab.
  */
 
 const COACHES: { href: string; label: string }[] = [
@@ -107,9 +106,9 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="transition hover:text-lime-400">
+                <a href={SHOP_STORE_URL} className="transition hover:text-lime-400">
                   Shop
-                </Link>
+                </a>
               </li>
             </ul>
           </div>

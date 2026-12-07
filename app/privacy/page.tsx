@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-zinc-500">
-          Effective date: May 3, 2026 · Last updated: December 3, 2026
+          Effective date: May 3, 2026 · Last updated: December 7, 2026
         </p>
 
         <div className="mt-10 space-y-6 text-zinc-300 leading-relaxed">
@@ -513,8 +513,10 @@ export default function PrivacyPage() {
 
         <Section id="apparel" title="7. Apparel email list">
           <p>
-            On the Shop page you can leave your email address to hear about
-            Repflow apparel. You don&apos;t need a Repflow account for this.
+            Before December 2026, the Repflow website had a form where you
+            could leave your email address to hear about apparel drops. That
+            form is closed and no longer collects addresses. You don&apos;t
+            need a Repflow account for this.
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li>

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import RepflowLogo from "@/components/brand/RepflowLogo";
-import { downloadUrl } from "@/lib/app-links";
+import { SHOP_STORE_URL, downloadUrl } from "@/lib/app-links";
 
 /** Pages with their own top: the coach portal (CoachHeader) and sign-in. */
 const OWN_HEADER = ["/sign-in", "/clients", "/leads", "/library", "/billing"];
@@ -19,9 +19,8 @@ const CLIENT_FACING = ["/c/", "/intake/", "/pay/"];
  * that isn't built yet is a 404 in the top bar of every page on the site.
  * Planned, not yet built: /programs, /team, /journal.
  *
- * /shop is the apparel coming-soon page. The real store will live at
- * shop.repflow.fitness on Shopify once there's something to sell; then
- * /shop needs a redirect there (next.config) and this link can point at it.
+ * Shop goes straight to the store on Shopify (SHOP_STORE_URL), in the
+ * same tab. The site has no shop pages of its own.
  *
  * The full nav shows from lg (1024px); below that, the menu button. Six
  * links plus the two buttons need about 780px, so at md (768px) the
@@ -33,7 +32,7 @@ const NAV: { href: string; label: string }[] = [
   { href: "/coaches", label: "Coaches" },
   { href: "/about", label: "About" },
   { href: "/support", label: "Support" },
-  { href: "/shop", label: "Shop" },
+  { href: SHOP_STORE_URL, label: "Shop" },
 ];
 
 function under(pathname: string, prefixes: string[]) {

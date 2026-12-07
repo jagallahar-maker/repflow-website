@@ -13,9 +13,9 @@ export const TESTFLIGHT_URL = "https://testflight.apple.com/join/dKUeEjT2";
 // so approval alone isn't enough: the page 404s until it's actually out).
 export const APP_STORE_LIVE = false;
 
-// The apparel store (public since 2026-12-06, Drop 01). Opens in the same
-// tab. /shop's banner links here; each Drop 01 piece links to its own page
-// on it (lib/shop-products.ts AVAILABLE_NOW).
+// The apparel store on Shopify, the site's only shop (since 2026-12-07).
+// Opens in the same tab: the nav and footer Shop links point here, and
+// /shop and everything under it redirect here (next.config.ts).
 export const SHOP_STORE_URL = "https://shop.repflow.fitness";
 
 /** Where a download button points. */
