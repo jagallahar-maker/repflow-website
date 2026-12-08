@@ -104,10 +104,11 @@ import LeadAnswers from "@/components/intake/LeadAnswers";
 import ClientBillingPanel from "@/components/billing/ClientBillingPanel";
 import { getClientBillingView } from "@/lib/coach-billing-data";
 import { getClientIntake } from "@/lib/coach-leads-data";
+import { intakeOpenByDefault } from "@/lib/intake-link";
 
 type ClientPageProps = {
   params: Promise<{ clientId: string }>;
-  searchParams: Promise<{ reply?: string }>;
+  searchParams: Promise<{ reply?: string; intake?: string }>;
 };
 
 const CARD = "rounded-2xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5";
@@ -115,7 +116,7 @@ const LIME = "text-[#9EFD06]";
 
 export default async function ClientDetailPage({ params, searchParams }: ClientPageProps) {
   const { clientId } = await params;
-  const { reply } = await searchParams;
+  const { reply, intake: intakeParam } = await searchParams;
   const session = await requireCoach();
 
   if (!(await verifyClientBelongsToCoach(session.coachId, clientId))) {
@@ -354,6 +355,28 @@ export default async function ClientDetailPage({ params, searchParams }: ClientP
           </div>
         </div>
 
+        {/* ── Intake form they joined with (coach intake) ─────────────── */}
+        {/* Near the top, open for a new client or when an old /leads link
+            sent the coach here (lib/intake-link.ts). */}
+        {intakeForm && (
+          <details
+            id="intake"
+            open={intakeOpenByDefault({ asked: intakeParam === "1", joinedAt: intakeForm.joinedAt })}
+            className={`mt-6 scroll-mt-6 ${CARD}`}
+          >
+            <summary className="cursor-pointer select-none flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-lg font-semibold">Intake form</span>
+              <span className="text-xs text-zinc-500">
+                {intakeForm.clearanceRecommended ? "Medical clearance recommended · " : ""}
+                {intakeForm.submittedAt ? `sent ${new Date(intakeForm.submittedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}` : ""}
+              </span>
+            </summary>
+            <div className="mt-4">
+              <LeadAnswers answers={intakeForm.answers} clearanceRecommended={intakeForm.clearanceRecommended} showContact={false} />
+            </div>
+          </details>
+        )}
+
         {/* ── Weight chart ───────────────────────────────────────────── */}
         {sharing.body ? (
         <section className={`mt-6 ${CARD}`}>
@@ -460,22 +483,6 @@ export default async function ClientDetailPage({ params, searchParams }: ClientP
               ]}
             />
           </section>
-        )}
-
-        {/* ── Intake form they joined with (coach intake) ─────────────── */}
-        {intakeForm && (
-          <details className={`mt-6 ${CARD}`}>
-            <summary className="cursor-pointer select-none flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-lg font-semibold">Intake form</span>
-              <span className="text-xs text-zinc-500">
-                {intakeForm.clearanceRecommended ? "Medical clearance recommended · " : ""}
-                {intakeForm.submittedAt ? `sent ${new Date(intakeForm.submittedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}` : ""}
-              </span>
-            </summary>
-            <div className="mt-4">
-              <LeadAnswers answers={intakeForm.answers} clearanceRecommended={intakeForm.clearanceRecommended} showContact={false} />
-            </div>
-          </details>
         )}
 
         {/* ── Payments: client plans by email link (coach payments step 4) ── */}

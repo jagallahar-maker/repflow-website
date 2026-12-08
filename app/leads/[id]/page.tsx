@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import CoachHeader from "@/components/CoachHeader";
 import LeadActions from "@/components/intake/LeadActions";
 import LeadAnswers from "@/components/intake/LeadAnswers";
 import { requireCoach } from "@/lib/coach-session";
-import { getLead } from "@/lib/coach-leads-data";
+import { findClientForLead, getLead } from "@/lib/coach-leads-data";
 import { listCoachPrograms } from "@/lib/coach-library-data";
+import { clientIntakeHref } from "@/lib/intake-link";
 
-/** /leads/{id}: one intake form, its answers and the coach's actions. */
+/**
+ * /leads/{id}: one intake form, its answers and the coach's actions. Once
+ * its person joined with the lead's code, the lead is gone and this sends
+ * the coach to their client page, where the answers are now.
+ */
 export default async function LeadPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await requireCoach();
   const { id } = await params;
@@ -15,7 +20,11 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     getLead(session.coachId, id),
     listCoachPrograms(session.coachId),
   ]);
-  if (!lead) notFound();
+  if (!lead) {
+    const clientId = await findClientForLead(session.coachId, id);
+    if (clientId) redirect(clientIntakeHref(clientId));
+    notFound();
+  }
   const a = lead.answers;
   const firstName = a.name.split(/\s+/)[0] || a.name;
   const sent = lead.createdAt

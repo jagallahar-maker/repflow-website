@@ -1,5 +1,6 @@
 import { adminDb } from "@/lib/firebase-admin";
 import { intakeTermsCurrent, type IntakeAnswers } from "@/lib/intake-format";
+import { clientIdFromIntakePath } from "@/lib/intake-link";
 
 /**
  * Intake leads for the coach portal (New clients), read with the Admin
@@ -106,6 +107,27 @@ export async function countNewLeads(coachId: string): Promise<number> {
 export async function intakeSettings(coachId: string): Promise<{ enabled: boolean; termsAgreed: boolean }> {
   const d = await adminDb.collection("coaches").doc(coachId).get();
   return { enabled: d.get("intakeEnabled") === true, termsAgreed: intakeTermsCurrent(d.get("intakeTerms")) };
+}
+
+/**
+ * The client a lead became, for /leads/{id} after its person joined (the
+ * lead is gone, its answers are on the client's page). Reads the intake
+ * copies by `leadId` (collection-group index intake.leadId) and keeps only
+ * one under this coach. Null when there's none, and when the index isn't
+ * built yet (the page then 404s as before).
+ */
+export async function findClientForLead(coachId: string, leadId: string): Promise<string | null> {
+  if (!/^[A-Za-z0-9]{10,40}$/.test(leadId)) return null;
+  try {
+    const snap = await adminDb.collectionGroup("intake").where("leadId", "==", leadId).limit(5).get();
+    for (const d of snap.docs) {
+      const clientId = clientIdFromIntakePath(d.ref.path, coachId);
+      if (clientId) return clientId;
+    }
+  } catch (e) {
+    console.error("findClientForLead failed", e);
+  }
+  return null;
 }
 
 /** The intake a client joined with (linkCoachByInviteCode), if any. */
