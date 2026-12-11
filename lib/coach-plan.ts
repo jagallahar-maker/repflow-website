@@ -28,18 +28,24 @@ export type TierInfo = {
   /** Shown on the Billing tab. Stripe charges its own price (lookup key). */
   monthlyUsd: number;
   yearlyUsd: number;
+  /**
+   * The coach's AI drafts a month (portal Build with AI and weekly
+   * summaries together; subscriptions decision 15, 2026-12-11). Applies
+   * only where limits apply ([coachAiDrafts]).
+   */
+  aiDraftsPerMonth: number;
 };
 
 /** The approved plans. Never name one "Pro" (that's the app's tier). */
 export const DEFAULT_TIERS: Record<PlanTier, TierInfo> = {
   free: {name: "Free", clientLimit: 2, feePercent: 8, monthlyUsd: 0,
-    yearlyUsd: 0},
+    yearlyUsd: 0, aiDraftsPerMonth: 20},
   starter: {name: "Starter", clientLimit: 10, feePercent: 3, monthlyUsd: 19,
-    yearlyUsd: 190},
+    yearlyUsd: 190, aiDraftsPerMonth: 50},
   growth: {name: "Growth", clientLimit: 30, feePercent: 3, monthlyUsd: 49,
-    yearlyUsd: 490},
+    yearlyUsd: 490, aiDraftsPerMonth: 100},
   studio: {name: "Studio", clientLimit: 75, feePercent: 3, monthlyUsd: 99,
-    yearlyUsd: 990},
+    yearlyUsd: 990, aiDraftsPerMonth: 100},
 };
 
 /** config/billing merged over these defaults (mergeBillingConfig). */
@@ -101,6 +107,8 @@ export function mergeBillingConfig(raw: unknown): BillingConfig {
       feePercent: num(o.feePercent, def.feePercent, 0, 20),
       monthlyUsd: num(o.monthlyUsd, def.monthlyUsd, 0, 100000),
       yearlyUsd: num(o.yearlyUsd, def.yearlyUsd, 0, 1000000),
+      aiDraftsPerMonth: Math.floor(num(o.aiDraftsPerMonth,
+        def.aiDraftsPerMonth, 0, 10000)),
     };
   }
   return {
@@ -238,6 +246,8 @@ export type EffectivePlan = {
   name: string;
   clientLimit: number;
   feePercent: number;
+  /** AI drafts a month on this plan (TierInfo.aiDraftsPerMonth). */
+  aiDraftsPerMonth: number;
   /** comp = granted by Justin (planComp); stripe = a paid subscription. */
   source: "comp" | "stripe" | "free";
   /** Clients of this coach get Pro (entitlements.pro, step 5). */
@@ -285,6 +295,7 @@ export function effectivePlan(coach: CoachPlanFields, config: BillingConfig,
     name: info.name,
     clientLimit: info.clientLimit,
     feePercent: info.feePercent,
+    aiDraftsPerMonth: info.aiDraftsPerMonth,
     source,
     clientsGetPro: tier !== "free",
     stripe,
@@ -434,6 +445,26 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 export function limitsApply(coachId: string, config: BillingConfig):
   boolean {
   return billingOpenFor(coachId, config);
+}
+
+/**
+ * A coach's AI drafts a month (aiBuildCoachDraft and aiCoachSummary
+ * together): their plan's [TierInfo.aiDraftsPerMonth] (Free 20, Starter
+ * 50, Growth and Studio 100) where limits apply. Elsewhere (before the
+ * switch, when coaches can't buy a plan yet) the most any plan gives, so
+ * nobody loses drafts they couldn't buy back.
+ * @param {string} coachId Coach id (handle).
+ * @param {CoachPlanFields} coach The coach doc's plan fields.
+ * @param {BillingConfig} config Config.
+ * @param {number} nowMs Now.
+ * @return {number} Drafts a month.
+ */
+export function coachAiDrafts(coachId: string, coach: CoachPlanFields,
+  config: BillingConfig, nowMs: number): number {
+  if (!limitsApply(coachId, config)) {
+    return Math.max(...PLAN_TIERS.map((t) => config.tiers[t].aiDraftsPerMonth));
+  }
+  return effectivePlan(coach, config, nowMs).aiDraftsPerMonth;
 }
 
 /**

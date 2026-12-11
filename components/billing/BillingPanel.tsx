@@ -315,6 +315,9 @@ export default function BillingPanel({
                 <div className="mt-3 text-sm text-zinc-300">
                   Up to {info.clientLimit} active clients
                 </div>
+                <div className="mt-1 text-sm text-zinc-400">
+                  {info.aiDraftsPerMonth} AI drafts a month
+                </div>
                 <div className="mt-auto pt-4">
                   {a.kind === "current" && (
                     <div className="text-sm text-[#9EFD06] font-semibold">{a.label}</div>
