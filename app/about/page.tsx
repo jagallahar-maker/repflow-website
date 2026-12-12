@@ -19,9 +19,8 @@ export default function AboutPage() {
 
           <div className="mt-10 space-y-6 text-lg leading-relaxed text-zinc-300">
             <p>
-              My name is Justin. I&apos;m a father of two boys. They are my
-              pride and joy. I&apos;m also an Army veteran and a registered
-              nurse.
+              My name is Justin. I&apos;m a father of two boys; they are my
+              why. I&apos;m also an Army veteran and a registered nurse.
             </p>
             <p>
               I built Repflow for myself, shortly after starting my fitness
@@ -29,15 +28,15 @@ export default function AboutPage() {
             </p>
             <p>
               I wanted one app that tracked everything: diet, cardio, weight
-              training. I tried a few. Most did two of the three well and left
-              me opening something else for the rest. I didn&apos;t love any of
-              them.
+              training. I tried a few. Some did one excellently, others did two
+              of the three well and left me opening something else for the
+              rest. I didn&apos;t love any of them.
             </p>
             <p>
               Some had too much fluff. Avatars, rewards for showing up. Others
               didn&apos;t have enough; a log, and that&apos;s it. I wanted the
-              balance: hard work, an interface that stays out of the way, and
-              everything in one place.
+              balance: hard work, an interface that stays out of the way and is
+              easy to navigate, and everything in one place.
             </p>
             <p>
               I also have a busy schedule at times, and I wanted an app that
