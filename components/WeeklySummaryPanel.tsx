@@ -135,8 +135,10 @@ export default function WeeklySummaryPanel({
             </button>
             <button
               onClick={() => {
-                prefillMessage(text);
-                setDone("Added to the message box below. Check it, then press Send.");
+                // The message box is on the Messages tab: hand the draft
+                // over and go there (the coach checks it, then presses Send).
+                prefillMessage(clientId, text);
+                router.push(`/clients/${clientId}/messages`);
               }}
               disabled={busy || tooLong || !text.trim()}
               title={tooLong ? `Messages are up to ${MESSAGE_MAX} characters` : undefined}

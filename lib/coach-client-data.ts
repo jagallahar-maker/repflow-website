@@ -322,6 +322,17 @@ export async function getCheckins(clientId: string, limit = 12): Promise<Checkin
   return snap.docs.map((d) => toCheckin(d.id, d.data())).filter((c): c is CheckinDoc => c != null);
 }
 
+/**
+ * One check-in by id, or null (the Messages tab's "Replying to the
+ * check-in of …"). The id comes from the URL, so anything that isn't a
+ * plain document id is null rather than a path.
+ */
+export async function getCheckin(clientId: string, id: string): Promise<CheckinDoc | null> {
+  if (!id || id.length > 200 || id.includes("/")) return null;
+  const d = await userCol(clientId, "checkins").doc(id).get();
+  return d.exists ? toCheckin(d.id, d.data()!) : null;
+}
+
 /** Signed links (1 h) for a check-in's photos that are shared with the coach. */
 export async function getCheckinPhotoUrls(
   clientId: string,

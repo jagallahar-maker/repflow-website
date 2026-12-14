@@ -69,8 +69,29 @@ export async function aiCoachSummary(clientId: string): Promise<{
   return (await _aiCoachSummary({ clientId })).data as never;
 }
 
-/** Fills the client page's message composer (CoachMessagesPanel). */
-export const COMPOSE_EVENT = "repflow:compose";
-export function prefillMessage(text: string) {
-  window.dispatchEvent(new CustomEvent(COMPOSE_EVENT, { detail: text }));
+/**
+ * "Send as message" from the AI weekly summary (Plan tab) to the message
+ * box (CoachMessagesPanel, Messages tab). They're on different routes
+ * since the client page split into tabs, so the draft waits in this
+ * browser tab's sessionStorage, per client, until the box takes it.
+ */
+const draftKey = (clientId: string) => `repflow:compose:${clientId}`;
+
+export function prefillMessage(clientId: string, text: string) {
+  try {
+    sessionStorage.setItem(draftKey(clientId), text);
+  } catch {
+    // Storage off (private mode limits): the coach can still Copy.
+  }
+}
+
+/** The waiting draft for this client, once (it's removed as it's read). */
+export function takeMessageDraft(clientId: string): string | null {
+  try {
+    const text = sessionStorage.getItem(draftKey(clientId));
+    if (text != null) sessionStorage.removeItem(draftKey(clientId));
+    return text;
+  } catch {
+    return null;
+  }
 }

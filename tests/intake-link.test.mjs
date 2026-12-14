@@ -17,7 +17,7 @@ test("intake copy path: this coach's client only", () => {
 });
 
 test("redirect target opens the card", () => {
-  assert.equal(clientIntakeHref("u1"), "/clients/u1?intake=1#intake");
+  assert.equal(clientIntakeHref("u1"), "/clients/u1/plan?intake=1");
 });
 
 test("card open: asked for, or joined in the last two weeks", () => {

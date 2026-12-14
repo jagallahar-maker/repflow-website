@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { COMPOSE_EVENT } from "@/lib/coach-library-client";
+import { takeMessageDraft } from "@/lib/coach-library-client";
 import type { MessageDoc } from "@/lib/coach-client-data.ts";
 import { callableError, markThreadRead, sendCoachMessage } from "@/lib/coach-messages-client";
 
@@ -29,17 +29,19 @@ export default function CoachMessagesPanel({
   const [text, setText] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
 
-  // "Send as message" from the AI summary: fill the composer (the coach
-  // still presses Send).
+  // "Send as message" from the AI summary on the Plan tab leaves the
+  // draft for this client and opens Messages: fill the composer (the
+  // coach still presses Send).
   useEffect(() => {
-    const fill = (e: Event) => {
-      setText(String((e as CustomEvent).detail ?? "").slice(0, 2000));
-      box.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      box.current?.focus();
-    };
-    window.addEventListener(COMPOSE_EVENT, fill);
-    return () => window.removeEventListener(COMPOSE_EVENT, fill);
-  }, []);
+    const draft = takeMessageDraft(clientId);
+    if (draft == null) return;
+    // sessionStorage only exists in the browser, so this can't be the
+    // initial state (the server render would differ).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setText(draft.slice(0, 2000));
+    box.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    box.current?.focus();
+  }, [clientId]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -56,7 +58,7 @@ export default function CoachMessagesPanel({
     try {
       await sendCoachMessage({ clientId, text: t, ...(replyTo ? { checkinId: replyTo.checkinId } : {}) });
       setText("");
-      if (replyTo) router.replace(`/clients/${clientId}#messages`);
+      if (replyTo) router.replace(`/clients/${clientId}/messages`);
       router.refresh();
     } catch (err) {
       setError(callableError(err, "Couldn't send the message."));
@@ -94,7 +96,7 @@ export default function CoachMessagesPanel({
         {replyTo && (
           <div className="mb-2 flex items-center justify-between gap-2 text-xs text-[#9EFD06]">
             <span>Replying to the check-in of {replyTo.label}</span>
-            <Link href={`/clients/${clientId}#messages`} className="text-zinc-400 hover:text-white">
+            <Link href={`/clients/${clientId}/messages`} className="text-zinc-400 hover:text-white">
               Cancel
             </Link>
           </div>

@@ -25,9 +25,13 @@ export function clientIdFromIntakePath(path: string, coachId: string): string | 
   return uid || null;
 }
 
-/** Where /leads/{id} sends a converted lead: their page, the card open. */
+/**
+ * Where /leads/{id} sends a converted lead: their page's Plan tab (the
+ * Intake form lives there since the client page split into tabs), the
+ * card open.
+ */
 export function clientIntakeHref(clientId: string): string {
-  return `/clients/${encodeURIComponent(clientId)}?intake=1#intake`;
+  return `/clients/${encodeURIComponent(clientId)}/plan?intake=1`;
 }
 
 /**
