@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AppStoreButton from "@/components/AppStoreButton";
 import RepflowMark from "@/components/brand/RepflowMark";
+import DropSequence from "@/components/home/DropSequence";
+import ProgressLoop from "@/components/home/ProgressLoop";
 
 export const metadata: Metadata = {
   title: { absolute: "Repflow: the training app for everybody" },
@@ -69,6 +71,9 @@ export default function HomePage() {
           <p className="mt-5 text-sm text-zinc-500">iPhone. Dark by default.</p>
         </div>
       </section>
+
+      <DropSequence />
+      <ProgressLoop />
 
       {/* What it does */}
       <section className="border-t border-zinc-900 px-6 py-20">
