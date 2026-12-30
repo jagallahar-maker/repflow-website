@@ -22,7 +22,7 @@ import { EXERCISE_CATALOG } from "@/lib/exercise-catalog";
 
 const BASE = "https://www.repflow.fitness";
 
-const SITE_UPDATED = new Date("2026-12-02");
+const SITE_UPDATED = new Date("2026-12-30");
 
 /** The exercise pages (the index and one per catalog entry). */
 const EXERCISES_UPDATED = new Date("2026-12-03");

@@ -11,7 +11,7 @@ export const TESTFLIGHT_URL = "https://testflight.apple.com/join/dKUeEjT2";
 // true: they go to the App Store page.
 // Flip it once the App Store build is approved AND released (manual release,
 // so approval alone isn't enough: the page 404s until it's actually out).
-export const APP_STORE_LIVE = false;
+export const APP_STORE_LIVE = true;
 
 // The apparel store on Shopify, the site's only shop (since 2026-12-07).
 // Opens in the same tab: the nav and footer Shop links point here, and
