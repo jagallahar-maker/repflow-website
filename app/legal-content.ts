@@ -13,7 +13,7 @@ export type LegalDoc = {
 export const termsOfService: LegalDoc = {
   "title": "Terms of Service",
   "version": 1,
-  "updated": "November 20, 2026",
+  "updated": "December 30, 2026",
   "intro": [
     "These Terms of Service (\"Terms\") are an agreement between you and Repflow (\"Repflow\", \"we\", \"us\") about your use of the Repflow app, the Repflow coach website, and related services (together, the \"Service\"). By creating an account or using the Service, you agree to these Terms and to our Community Guidelines and Privacy Policy. If you don't agree, don't use the Service."
   ],
@@ -79,43 +79,37 @@ export const termsOfService: LegalDoc = {
       ]
     },
     {
-      "heading": "9. Purchases",
-      "paragraphs": [
-        "Paid features (such as Repflow Elite) are billed through the App Store and governed by Apple's terms, including refunds and cancellation. Prices and features may change; we'll tell you before a change affects a subscription you already have."
-      ]
-    },
-    {
-      "heading": "10. Acceptable use",
+      "heading": "9. Acceptable use",
       "paragraphs": [
         "Don't misuse the Service: no hacking, scraping, automated accounts, spam, interfering with the app or other users, selling accounts, or using the Service for anything illegal."
       ]
     },
     {
-      "heading": "11. Ending your use",
+      "heading": "10. Ending your use",
       "paragraphs": [
         "You can stop using Repflow and delete your account at any time. We may suspend or end your access if you break these Terms, if the law requires it, or to protect other users. Sections that by their nature should survive (such as ownership, disclaimers, and limits of liability) survive termination."
       ]
     },
     {
-      "heading": "12. Disclaimers and limits of liability",
+      "heading": "11. Disclaimers and limits of liability",
       "paragraphs": [
         "The Service is provided \"as is\" and \"as available\", without warranties of any kind, to the extent the law allows. To the extent the law allows, Repflow won't be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of data or profits, and our total liability for any claim is limited to the amount you paid us in the 12 months before the claim (or $50 if you paid nothing)."
       ]
     },
     {
-      "heading": "13. Changes to these Terms",
+      "heading": "12. Changes to these Terms",
       "paragraphs": [
         "We may update these Terms. If a change is significant, we'll ask you to review and accept the new version in the app before you post or comment again. Continuing to use the Service after a change means you accept it."
       ]
     },
     {
-      "heading": "14. Governing law",
+      "heading": "13. Governing law",
       "paragraphs": [
         "These Terms are governed by the laws of the State of Indiana."
       ]
     },
     {
-      "heading": "15. Contact",
+      "heading": "14. Contact",
       "paragraphs": [
         "Questions about these Terms: repflowtraining@gmail.com."
       ]
