@@ -70,7 +70,7 @@ export default function DropSequence() {
           <h2 id="drop-01" className="text-4xl font-black tracking-tight sm:text-5xl">
             Drop 01
           </h2>
-          <p className="mt-4 text-lg text-zinc-400">Two pieces. On the shop now.</p>
+          <p className="mt-4 text-lg text-zinc-400">Two pieces. On the shop soon.</p>
         </div>
       </div>
 
