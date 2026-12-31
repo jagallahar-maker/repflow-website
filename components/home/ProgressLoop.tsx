@@ -10,7 +10,7 @@ import {
 } from "@/lib/repflow-loop-paths";
 
 /**
- * Progress is not linear.
+ * Progress isn't linear.
  *
  * The Loop mark draws itself as the section crosses the viewport: the
  * off-white line first, in and around the loop, then the lime tail
@@ -189,7 +189,7 @@ export default function ProgressLoop() {
         </svg>
 
         <h2 id="progress-not-linear" className={`mt-14 text-4xl font-black tracking-tight sm:text-5xl ${fade}`}>
-          Progress is not linear.
+          Progress isn&apos;t linear.
         </h2>
 
         <div className="mt-8 space-y-4 text-lg leading-relaxed text-zinc-400 sm:text-xl">
