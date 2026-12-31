@@ -25,7 +25,7 @@ export const DROP_PIECES: DropPiece[] = [
   {
     id: "tee",
     name: "Nobody Cares Heavyweight Tee",
-    price: "$35",
+    price: "$40",
     badge: "Available now",
     front: "/drop/tee-front.png",
     back: "/drop/tee-back.png",
@@ -35,7 +35,7 @@ export const DROP_PIECES: DropPiece[] = [
   {
     id: "sweats",
     name: "R Logo Wide Leg Sweatpants",
-    price: "$45",
+    price: "$70",
     badge: "Available now",
     front: "/drop/sweats-front.png",
     back: "/drop/sweats-back.png",
